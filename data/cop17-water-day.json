@@ -1,0 +1,982 @@
+{
+  "meta": {
+    "conference": "UNCCD COP17",
+    "location": "Ulaanbaatar, Mongolia",
+    "thematic_day": "Action Agenda Thematic Day - Water Day",
+    "date": "2026-08-25",
+    "day_span": "08:30 - 19:30",
+    "version": 2,
+    "supersedes": "cop17_water_day_events.json",
+    "extracted_on": "2026-08-05",
+    "sources": [
+      { "id": "planner", "label": "Revised Planner COP17 Water Day event 25 Aug", "type": "room-by-room grid", "authority": "highest for time and room allocation" },
+      { "id": "action_agenda_cn", "label": "Concept Note - Action Agenda Thematic Day - Water Day (DRAFT)", "type": "umbrella programme", "authority": "high for time, venue and day-level content" },
+      { "id": "cn_ministerial", "label": "Concept Note - Ministerial Dialogue on Drought Resilience (DRAFT)", "type": "session concept note" },
+      { "id": "cn_undrr", "label": "Concept Note - Managing water-related disasters and risks for resilient futures", "type": "session concept note" },
+      { "id": "cn_wetlands", "label": "Concept Note - From Victoria Falls to Ulaanbaatar (wetlands)", "type": "session concept note" },
+      { "id": "cn_unesco", "label": "Concept Note - High-level Dialogue on Land-Water-People (Draft 08 June 2026)", "type": "session concept note" },
+      { "id": "cn_sds", "label": "Concept Note - Special High-level event on Sand and Dust Storms (DRAFT)", "type": "session concept note" },
+      { "id": "cn_drif", "label": "Concept Note - Official Launch of DRIF", "type": "session concept note" }
+    ],
+    "reconciliation_rule": "Where a session concept note and the planner/umbrella note disagree on time or venue, the planner and umbrella note are treated as current and the concept note value is preserved in 'superseded'."
+  },
+
+  "data_issues": [
+    {
+      "id": "undrr_time_changed",
+      "severity": "high",
+      "description": "The UNDRR concept note states 14:00-15:30. The planner and umbrella concept note both place this session at 16:00-17:30. The concept note appears outdated.",
+      "affects": ["undrr-water-disasters"]
+    },
+    {
+      "id": "sds_time_changed",
+      "severity": "high",
+      "description": "The SDS concept note states 15:30-17:00. The planner and umbrella concept note both place it at 16:30-18:00 in the Action Dome. The concept note appears outdated.",
+      "affects": ["sds-high-level"]
+    },
+    {
+      "id": "unesco_time_changed",
+      "severity": "high",
+      "description": "The UNESCO concept note states 15:30-17:00. The planner and umbrella concept note both place it at 16:00-17:30. Room MET 24 is consistent across sources.",
+      "affects": ["unesco-land-water-people"]
+    },
+    {
+      "id": "afternoon_room_conflict",
+      "severity": "high",
+      "description": "For the 14:00-15:30 block, the umbrella concept note assigns RGDRP to Room 23 and the Great Green Wall event to Room 21. The planner's left-to-right column order cannot be reconciled with those two assignments simultaneously. Room allocation for the 14:00 block is unresolved; venues are left null with candidates recorded.",
+      "affects": ["rgdrp-assembly", "holistic-drought-management", "wetlands-ministerial", "great-green-wall"]
+    },
+    {
+      "id": "room_naming_assumption",
+      "severity": "medium",
+      "description": "The umbrella concept note refers to 'Room 23' and 'Room 21'. These are assumed to be the planner's MET23 and MET21. Not stated explicitly anywhere.",
+      "affects": ["rgdrp-assembly", "drif-launch", "great-green-wall"]
+    },
+    {
+      "id": "drif_start_mismatch",
+      "severity": "medium",
+      "description": "DRIF concept note and umbrella note both say 15:45-17:15. The planner grid places it in the 16:00-17:30 block. 15:45 start retained as it is stated twice explicitly.",
+      "affects": ["drif-launch"]
+    },
+    {
+      "id": "eleven_thirty_block_rooms",
+      "severity": "medium",
+      "description": "The 11:30-13:00 block lists four sessions across five available rooms. No source assigns rooms. Column mapping is unknown.",
+      "affects": ["cgiar-agri-water", "unccd-publication-launch", "world-bank-water-forward", "un-water-connector"]
+    },
+    {
+      "id": "ministerial_speaker_divergence",
+      "severity": "medium",
+      "description": "The planner's Ministerial Dialogue speaker list differs materially from the concept note's. The planner adds AU, Uruguay, UNFCCC and GEF, and moves Retno Marsudi and the Mongolian Agriculture Minister to the 09:00 Opening Segment. Each speaker carries a 'source' field.",
+      "affects": ["ministerial-drought-resilience"]
+    },
+    {
+      "id": "wetlands_armenia_host_error",
+      "severity": "medium",
+      "description": "The wetlands concept note describes Armenia as 'UNCCD COP17 host'. Mongolia hosts COP17. Armenia appears in the planner's panel list too, so participation is real; only the descriptor is wrong.",
+      "affects": ["wetlands-ministerial"]
+    },
+    {
+      "id": "publication_launch_unconfirmed",
+      "severity": "medium",
+      "description": "The planner shows 'UNCCD Publication Launch?' with a question mark and no concept note. Existence unconfirmed.",
+      "affects": ["unccd-publication-launch"]
+    },
+    {
+      "id": "speaker_attribution_ambiguity_1700_row",
+      "severity": "low",
+      "description": "In the planner, the 17:00-17:30 row contains continuation speaker lists whose column ownership is inferred from subject matter. 'Dr. H. Ovnik' and 'UAE (Assist. M. Energy)' are assigned to DRIF with moderate confidence; they could belong to the UNESCO session.",
+      "affects": ["drif-launch", "unesco-land-water-people"]
+    },
+    {
+      "id": "cow_overlap",
+      "severity": "low",
+      "description": "The planner shows 'CoW' (Committee of the Whole) in the Plenary column across 15:00-16:00. This is COP negotiation business, not Water Day programming, but it occupies the plenary.",
+      "affects": ["committee-of-the-whole"]
+    },
+    {
+      "id": "resolved_sds_drif_venue_clash",
+      "severity": "resolved",
+      "description": "The apparent SDS/DRIF venue clash identified from the concept notes alone is resolved by the planner: SDS is in the Action Dome 16:30-18:00, DRIF is in Room 23 from 15:45.",
+      "affects": ["sds-high-level", "drif-launch"]
+    }
+  ],
+
+  "rooms": [
+    { "id": "plenary",     "name": "Water Day Plenary",  "layout": null,      "capacity": null },
+    { "id": "action_dome", "name": "Action Dome (Yurt)", "layout": null,      "capacity": null },
+    { "id": "met24",       "name": "MET 24",             "layout": "U-shaped","capacity": 120 },
+    { "id": "met23",       "name": "MET 23",             "layout": "Classroom","capacity": 100 },
+    { "id": "met22",       "name": "MET 22",             "layout": "U-shaped","capacity": 120 },
+    { "id": "met21",       "name": "MET 21",             "layout": "Classroom","capacity": 160 }
+  ],
+
+  "day_overview": {
+    "title": "Action Agenda Thematic Day - Water Day",
+    "status": "draft",
+    "aim": "Within the context of COP17, Water Day aims to strengthen the drought and SDS agenda by promoting integrated land and water approaches and reinforcing the land-water nexus as a foundation for resilience. The event will showcase solutions that improve water retention in landscapes, restore soil and vegetation cover, reduce erosion and dust emissions, enhance drought resilience, and promote sustainable and inclusive land and water governance.",
+    "context_points": [
+      "Water is at the core of land health, ecosystem stability, climate resilience and human well-being, yet freshwater systems are under increasing stress due to accelerating land degradation, drought, climate change, biodiversity loss and unsustainable land and water management practices.",
+      "Within the UNCCD mandate, water is increasingly recognized as a critical entry point for strengthening drought resilience, restoring degraded lands, mitigating the impacts of Sand and Dust Storms and advancing Land Degradation Neutrality.",
+      "Healthy soils and functioning landscapes regulate hydrological cycles by enhancing water infiltration, groundwater recharge, moisture retention and vegetation cover, while degraded lands reduce water storage capacity, increase runoff and erosion and intensify drought conditions.",
+      "Water scarcity and unsustainable water use further accelerate land degradation and desertification, creating a self-reinforcing cycle of ecological and socio-economic vulnerability.",
+      "These pressures contribute to the frequency and severity of SDS events, as degraded, dry and unvegetated soils become major sources of wind erosion and airborne dust.",
+      "Water insecurity is deeply intertwined with food insecurity, displacement and human mobility, reduced access to education, and increased risks to stability and security."
+    ],
+    "objectives": [
+      "Elevate SDS, drought resilience and the land-water nexus within the UNCCD COP17 Action Agenda through integrated land and water management, recognizing the interlinkages among water security and land restoration.",
+      "Accelerate scalable, nature-based and community-led solutions that improve water retention, soil health, vegetation cover and landscape resilience.",
+      "Showcase innovations, knowledge exchange and stakeholder partnerships in water harvesting, watershed management, soil moisture restoration, groundwater recharge and sustainable land management.",
+      "Catalyse private and public financing and cross-sector partnerships and investment platforms for integrated land-water restoration initiatives aligned with SDS and drought resilience.",
+      "Strengthen collaboration among governments, scientific institutions, civil society, Indigenous Peoples, local communities and the private sector to advance integrated and science-based solutions."
+    ],
+    "expected_outcome_statement": "A reinforced global political and operational recognition of the land-water nexus as a foundational lever for achieving UNCCD objectives aligned with LDN principles, advancing drought and SDS resilience, showcasing new and innovative ways of increasing public and private financing for drought resilience, strengthening ecosystem and water security, and promoting integrated and inclusive approaches under COP17 Action Agenda priorities.",
+    "themes": [
+      { "number": 1, "title": "Land-Water Nexus as a Foundation for Drought and SDS Resilience", "points": ["Positioning the land-water nexus as a core system approach.", "Promoting integrated and sustainable land-water management approaches to enhance water resilience, soil health and ecosystem resilience."] },
+      { "number": 2, "title": "Nature-Based Solutions (NBS) including Ecosystem-Based Adaptation (EBA)", "points": ["Scaling practices such as reforestation, wetland restoration and soil regeneration to improve hydrological cycles."] },
+      { "number": 3, "title": "Climate-Resilient Water and Land Systems", "points": ["Enhancing adaptive capacity of water infrastructure and governance in arid and semi-arid regions.", "Strengthening collaborations to advance integrated and science-based solutions and scale up community-led approaches."] },
+      { "number": 4, "title": "Financing Integrated Land-Water and Drought Resilience Mechanisms", "points": ["Mobilizing public and private investment mechanisms for drought resilience, integrated water management and land restoration projects.", "Private sector engagement and risk reduction mechanisms."] },
+      { "number": 5, "title": "Elevating Land-Water Nexus and Drought Resilience", "points": ["Embedding drought risk management as a mandatory component of national and regional land and water policies.", "Strengthening international accountability frameworks for drought preparedness, early warning and response.", "Promoting high-level political commitments to translate drought resilience from strategic intent into investment pipelines and enforceable implementation mechanisms.", "Positioning drought policy as a concrete deliverable of COP17 Water Day, ensuring alignment across climate, land, biodiversity and development agendas."] },
+      { "number": 6, "title": "Promoting cross-sectoral dialogues on the Land-Water Nexus", "points": ["Facilitating inter-stakeholder exchanges and dialogues on regional cooperation ensuring policy coherence and synergy.", "Exploring policy and approaches advancing cross-border collaboration on participatory landscape restoration at scale.", "Sharing information, experience and good practices in addressing the interlinkages of land and water, including practical solutions."] }
+    ],
+    "main_expected_outcomes": [
+      "Launch of new partnerships and coalitions focused on drought resilience, SDS, land-water nexus and restoration.",
+      "Announcement of commitments to strengthen drought resilience through water-smart land management.",
+      "Possible identification of flagship initiatives for scaling NBS in drought resilience and watershed restoration.",
+      "Increased alignment between UNCCD implementation strategies and global water security agendas.",
+      "Mobilization of new financing pledges or blended finance initiatives supporting drought resilient landscapes.",
+      "Strengthened global political recognition of drought policy as a central pillar of water security and land restoration under COP17 and beyond."
+    ],
+    "key_partners": [
+      { "order": 1,  "abbr": "ESCAP",     "name": "United Nations Economic and Social Commission for Asia and the Pacific", "tier": "confirmed" },
+      { "order": 2,  "abbr": "ESCWA",     "name": "United Nations Economic and Social Commission for Western Asia", "tier": "confirmed" },
+      { "order": 3,  "abbr": "UNDRR",     "name": "United Nations Office for Disaster Risk Reduction", "tier": "confirmed" },
+      { "order": 4,  "abbr": "GWP",       "name": "Global Water Partnership", "tier": "confirmed" },
+      { "order": 5,  "abbr": "World Bank Group", "name": "World Bank Group", "tier": "confirmed" },
+      { "order": 6,  "abbr": "IsDB",      "name": "Islamic Development Bank", "tier": "confirmed" },
+      { "order": 7,  "abbr": "UN-Habitat","name": "United Nations Human Settlements Programme", "tier": "confirmed" },
+      { "order": 8,  "abbr": "UNESCO",    "name": "United Nations Educational, Scientific and Cultural Organization", "tier": "confirmed" },
+      { "order": 9,  "abbr": "UNICEF",    "name": "United Nations Children's Fund", "tier": "confirmed" },
+      { "order": 10, "abbr": "UN SDS Coalition", "name": "UN Coalition to Combat SDS (ESCAP and ESCWA serving as co-Chairs)", "tier": "confirmed" },
+      { "order": 11, "abbr": "WMO",       "name": "World Meteorological Organization", "tier": "confirmed" },
+      { "order": 12, "abbr": "UNU-INWEH", "name": "United Nations University Institute for Water, Environment and Health", "tier": "confirmed" },
+      { "order": 13, "abbr": "IWMI",      "name": "International Water Management Institute (as key partner)", "tier": "potential" },
+      { "order": 14, "abbr": "CGIAR",     "name": "Consultative Group on International Agricultural Research", "tier": "potential" },
+      { "order": 15, "abbr": "UN-Water",  "name": "United Nations Inter-Agency Mechanism for Water and Sanitation", "tier": "potential" },
+      { "order": 16, "abbr": "Ramsar",    "name": "Ramsar Convention - Convention on Wetlands", "tier": "potential" },
+      { "order": 17, "abbr": "TNC",       "name": "The Nature Conservancy", "tier": "potential" },
+      { "order": 18, "abbr": "WHO",       "name": "World Health Organization", "tier": "potential", "tbc": true },
+      { "order": 19, "abbr": "KOICA",     "name": "Korea International Cooperation Agency", "tier": "potential", "tbc": true },
+      { "order": 20, "abbr": "IPCC",      "name": "Intergovernmental Panel on Climate Change", "tier": "potential", "tbc": true },
+      { "order": 21, "abbr": "SPI",       "name": "Science-Policy Interface", "tier": "potential", "tbc": true },
+      { "order": 22, "abbr": "The Water Diplomat", "name": "The Water Diplomat", "tier": "other" }
+    ],
+    "key_partners_note": "Partners 1-12 have already been contacted and identified as partners by UNCCD management; 13-21 are potential partners who have expressed interest in various forms of engagement.",
+    "communications_results": [
+      "Announcement of the establishment of the RGDRP Fund and approved list of registered partners.",
+      "Announcement of full operationalization of IDRO (Phase 2) and showcasing of case studies.",
+      "Announcement of the DRIF.",
+      "New country pledges for drought resilience and watershed restoration."
+    ]
+  },
+
+  "time_blocks": [
+    { "id": "block_welcome",   "start": "08:30", "end": "09:00", "label": "Welcome",                 "event_ids": ["welcome"] },
+    { "id": "block_opening",   "start": "09:00", "end": "10:00", "label": "High-Level Opening Segment", "event_ids": ["opening-segment"] },
+    { "id": "block_morning",   "start": "10:00", "end": "13:00", "label": "Ministerial Dialogue (Plenary)", "event_ids": ["ministerial-drought-resilience"] },
+    { "id": "block_1130",      "start": "11:30", "end": "13:00", "label": "Parallel partner events", "event_ids": ["cgiar-agri-water", "unccd-publication-launch", "world-bank-water-forward", "un-water-connector"] },
+    { "id": "block_lunch",     "start": "13:00", "end": "13:45", "label": "Networking Lunch & Partnership Forum", "event_ids": ["networking-lunch"] },
+    { "id": "block_1400",      "start": "14:00", "end": "15:30", "label": "Parallel high-level side events", "event_ids": ["idro-ribbon-parliamentarians", "rgdrp-assembly", "holistic-drought-management", "wetlands-ministerial", "great-green-wall"] },
+    { "id": "block_cow",       "start": "15:00", "end": "16:00", "label": "Committee of the Whole (plenary, COP business)", "event_ids": ["committee-of-the-whole"] },
+    { "id": "block_1600",      "start": "15:45", "end": "18:00", "label": "Parallel high-level side events", "event_ids": ["unesco-land-water-people", "drif-launch", "iwmi-land-restoration", "undrr-water-disasters", "sds-high-level"] },
+    { "id": "block_closing",   "start": "18:00", "end": "19:30", "label": "Closing Plenary and Press Briefing", "event_ids": ["closing-plenary", "media-briefing"] }
+  ],
+
+  "events": [
+    {
+      "id": "welcome",
+      "title": "Welcome",
+      "theme": "Ceremonial",
+      "start_time": "08:30",
+      "end_time": "09:00",
+      "venue_id": "plenary",
+      "venue_confirmed": true,
+      "has_concept_note": false,
+      "sources": ["planner"],
+      "organizers": [],
+      "speakers": []
+    },
+
+    {
+      "id": "opening-segment",
+      "title": "High-Level Opening Segment",
+      "theme": "Political framing",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "venue_id": "plenary",
+      "venue_confirmed": true,
+      "format": "High-Level Plenary Opening",
+      "has_concept_note": false,
+      "sources": ["planner", "action_agenda_cn"],
+      "outcome": "Political framing of drought as a systemic global risk requiring integrated water-land action.",
+      "key_elements": [
+        "Film on Drought and SDS",
+        "Host country statement",
+        "Opening remarks, UNCCD Executive Secretary",
+        "Opening remarks, Ministry of Foreign Affairs, Grand-Duchy of Luxembourg (tbc)",
+        "Keynote speech, UNSG Envoy on Water",
+        "Small moderated panel with KSA, UAE, Senegal, France and World Bank (tbc)",
+        "Presentation of global drought 'Hot/Hope spots' 2026 publication (tbc)"
+      ],
+      "speakers": [
+        { "id": "op-fouad", "honorific": "Dr", "name": "Yasmine Fouad", "org": "UNCCD", "country": null, "title": "Executive Secretary", "role": "Opening remarks", "status": "listed", "source": "both" },
+        { "id": "op-marsudi", "honorific": "Dr", "name": "Retno Marsudi", "org": "UN Secretariat", "country": null, "title": "UNSG Envoy on Water", "role": "Keynote speech", "status": "listed", "source": "both" },
+        { "id": "op-mongolia-agri", "honorific": null, "name": null, "org": null, "country": "Mongolia", "title": "Ministry of Agriculture", "role": "Host country statement", "status": "unnamed", "source": "planner" },
+        { "id": "op-luxembourg", "honorific": null, "name": null, "org": "Ministry of Foreign Affairs", "country": "Luxembourg", "title": null, "role": "Opening remarks", "status": "tbc", "source": "both" },
+        { "id": "op-france", "honorific": null, "name": "Barbara Pompili", "org": null, "country": "France", "title": null, "role": "Panel", "status": "listed", "source": "planner" },
+        { "id": "op-senegal", "honorific": null, "name": null, "org": null, "country": "Senegal", "title": "Minister of Water", "role": "Panel", "status": "unnamed", "source": "both" },
+        { "id": "op-ksa", "honorific": null, "name": null, "org": null, "country": "Kingdom of Saudi Arabia", "title": "Minister of Environment", "role": "Panel", "status": "unnamed", "source": "both" },
+        { "id": "op-uae", "honorific": null, "name": null, "org": null, "country": "United Arab Emirates", "title": "Assistant Minister for Energy", "role": "Panel", "status": "unnamed", "source": "both" },
+        { "id": "op-worldbank", "honorific": "Mr.", "name": "S. K. Jha", "org": "World Bank", "country": null, "title": null, "role": "Panel", "status": "listed", "source": "planner" }
+      ]
+    },
+
+    {
+      "id": "ministerial-drought-resilience",
+      "title": "High-level Ministerial Dialogue on Drought Resilience",
+      "subtitle": "UNCCD COP17 High-Level Segment",
+      "theme": "Drought resilience / political commitment",
+      "start_time": "10:00",
+      "end_time": "13:00",
+      "venue_id": "plenary",
+      "venue_confirmed": true,
+      "format": "High-Level Plenary",
+      "status": "draft",
+      "has_concept_note": true,
+      "sources": ["planner", "action_agenda_cn", "cn_ministerial"],
+      "embedded_moment": "Mongolia launches the Land-Water Nexus Initiative during this session (planner).",
+      "organizers": ["UNCCD", "COP17 Presidency (Government of Mongolia)"],
+      "audience": "Ministers, vice-ministers, heads of delegation, principals of accredited organizations",
+      "aim": "To strengthen political momentum toward a more coordinated, proactive and action-oriented global response to drought, and to shape a shared global vision for drought resilience.",
+      "background_points": [
+        "Drought is among the most pervasive and systemic global challenges of the 21st century, undermining food and water security, ecosystems, public health, economic stability and peace.",
+        "Drought events are becoming more frequent, prolonged and severe due to climate change, unsustainable land and water management, biodiversity loss and increasing pressure on natural resources.",
+        "The Horn of Africa continues to endure prolonged drought; Europe, Latin America, Asia, Australia and North America have experienced unprecedented drought severity.",
+        "Drought is one of the few disasters for which early warning and anticipatory action can significantly reduce impacts.",
+        "Builds on outcomes of UNCCD COP16 in Riyadh, CRIC 23 in Panama, and the Tafaul Process."
+      ],
+      "objectives": [
+        "Strengthen high-level political commitment to drought resilience as a strategic priority for land restoration, food security, sustainable development, biodiversity and ecosystems conservation, climate adaptation and human security.",
+        "Exchange national and regional experiences, lessons learned and innovative approaches to drought preparedness, risk reduction and resilience building.",
+        "Promote stronger coordination and collaboration among governments, international organizations, financial institutions, scientific bodies and other stakeholders.",
+        "Provide political and technical guidance to advance ambitious and inclusive outcomes on drought resilience at COP17 and beyond.",
+        "Contribute to the development of a shared global vision for proactive drought management and resilience-building under the UNCCD framework."
+      ],
+      "key_topics": [
+        { "title": "Transformative Drought Governance", "description": "Strengthening integrated and forward-looking governance frameworks that shift drought management from reactive crisis response to proactive risk reduction, preparedness and resilience planning at national and regional levels." },
+        { "title": "Financing Drought Resilience", "description": "Identifying innovative financing approaches, partnerships and investment mechanisms to scale up drought resilience action, including support for vulnerable countries and communities, blended finance, and alignment with development and climate finance frameworks." },
+        { "title": "Early Warning, Science, and Data", "description": "Enhancing drought monitoring, forecasting, early warning systems and science-policy collaboration to improve preparedness, anticipatory action and evidence-based decision-making." },
+        { "title": "Resilient Food, Water, and Land Systems", "description": "Promoting sustainable land and water management, ecosystem restoration, resilient agriculture and integrated resource planning to strengthen livelihoods and reduce vulnerability to drought impacts." },
+        { "title": "Partnerships and International Cooperation", "description": "Strengthening collaboration among multilateral institutions, regional organizations, scientific bodies, financial institutions and civil society to accelerate implementation and support coordinated global action on drought resilience." }
+      ],
+      "expected_outcomes": [
+        "Renewed high-level political commitment to place drought resilience at the centre of global environmental and development agendas.",
+        "A collective political message to guide COP17 discussions and support ambitious, inclusive outcomes.",
+        "Strengthened political momentum for enhanced cooperation, partnerships and resource mobilization on drought resilience.",
+        "Increased recognition of proactive drought management, preparedness and resilience-building as essential pillars of sustainable development and climate adaptation.",
+        "Enhanced engagement among Parties and partners to support implementation, knowledge sharing and coordinated action beyond COP17."
+      ],
+      "guiding_questions": [
+        "How can countries strengthen political leadership and governance frameworks to make drought resilience a national and global priority?",
+        "What practical measures are needed to shift from reactive drought response toward proactive preparedness, risk reduction and resilience-building?",
+        "How can international cooperation and multilateral partnerships better support countries facing escalating drought risks and impacts?",
+        "What financing models and resource mobilization mechanisms can accelerate implementation of drought resilience actions at scale?",
+        "How can science, early warning systems, indigenous knowledge and innovation be better integrated into drought resilience planning and decision-making?",
+        "How can drought resilience strategies contribute simultaneously to land restoration, food security, water security, climate adaptation, biodiversity conservation and sustainable livelihoods?",
+        "What outcomes and political signals should COP17 deliver to strengthen global ambition and coordinated action on drought resilience?"
+      ],
+      "agenda": [
+        { "order": 1, "start_time": "10:00", "end_time": "10:10", "duration_minutes": 10, "title": "Opening of the Ministerial Dialogue and Welcome Remarks", "description": "COP17 Presidency welcomes ministers, heads of delegation, partners and observers; highlights the importance of drought resilience as a global priority; introduces the co-chairs and keynote speakers." },
+        { "order": 2, "start_time": "10:10", "end_time": "10:30", "duration_minutes": 20, "title": "Keynote / Substantive Address", "description": "Opening remarks and keynote addresses." },
+        { "order": 3, "start_time": "10:30", "end_time": "11:00", "duration_minutes": 30, "title": "Ministerial High-Level Addresses", "description": "High-level keynote addresses from representatives of selected partner organizations and institutions." },
+        { "order": 4, "start_time": "11:00", "end_time": "12:30", "duration_minutes": 90, "title": "Ministerial Dialogue", "description": "Co-chairs alternate moderation and guide interventions around the key themes and guiding questions. Priority given to ministers, vice-ministers, heads of delegation and principals of accredited organizations. Interventions limited to 3 minutes." },
+        { "order": 5, "start_time": "12:30", "end_time": "12:50", "duration_minutes": 20, "title": "Summary of Discussions and Key Messages", "description": "Co-chairs provide a summary of key messages, priorities and recommendations emerging from the dialogue." },
+        { "order": 6, "start_time": "12:50", "end_time": "13:00", "duration_minutes": 10, "title": "Closing Remarks", "description": "Closing remarks by the COP17 Presidency and UNCCD leadership." }
+      ],
+      "co_chairs": [
+        { "role": "Co-Chair", "name": null, "country": "South Africa", "title": "Minister", "status": "tbc" },
+        { "role": "Co-Chair", "name": null, "country": "Spain", "title": "Minister", "status": "tbc" },
+        { "role": "Co-Chair", "name": null, "country": "Saudi Arabia", "title": "Minister", "status": "tbc" }
+      ],
+      "co_chair_note": "Chairing and moderation responsibilities to alternate among co-chairs.",
+      "speakers": [
+        { "id": "md-famiglietti", "honorific": "Prof.", "name": "Jay Famiglietti", "org": "Arizona State University", "country": "USA", "title": "Global Futures Professor, School of Sustainability; Director of Science, Arizona Water Innovation; Leader, WISE Group", "role": "Keynote address", "status": "listed", "source": "both" },
+        { "id": "md-battsetseg", "honorific": "H.E.", "name": "Batmunkh Battsetseg", "org": "Ministry of Foreign Affairs", "country": "Mongolia", "title": "Minister of Foreign Affairs & COP17 President", "role": "High-level address", "status": "listed", "source": "both" },
+        { "id": "md-lario", "honorific": "H.E.", "name": "Alvaro Lario", "org": "IFAD & UN-Water", "country": null, "title": "President & Chair", "role": "High-level address", "status": "listed", "source": "both" },
+        { "id": "md-youssouf", "honorific": "H.E.", "name": "Mahmoud Ali Youssouf", "org": "African Union", "country": null, "title": "AU Chairman", "role": "High-level address", "status": "listed", "source": "planner", "note": "Planner records 'AU Chairman, Youssouf'." },
+        { "id": "md-roswall", "honorific": "H.E.", "name": "Jessika Roswall", "org": "European Commission", "country": "European Union", "title": "EU Commissioner for Environment", "role": "High-level address", "status": "listed", "source": "both" },
+        { "id": "md-south-africa", "honorific": "H.E.", "name": null, "org": null, "country": "Republic of South Africa", "title": "Deputy Minister of Forestry, Fisheries and the Environment", "role": "High-level address", "status": "unnamed", "source": "both" },
+        { "id": "md-ndlovu", "honorific": "H.E.", "name": "Evelyn Ndlovu", "org": null, "country": "Zimbabwe", "title": "Minister of Environment, Climate and Wildlife", "role": "High-level address", "status": "listed", "source": "both" },
+        { "id": "md-skea", "honorific": "Dr.", "name": "Jim Skea", "org": "IPCC", "country": null, "title": "Chair", "role": "High-level address", "status": "listed", "source": "both" },
+        { "id": "md-ovink", "honorific": "Dr.", "name": "Henk Ovink", "org": "World Resources Institute", "country": null, "title": "Executive Director, Global Commission on the Economics of Water", "role": "High-level address", "status": "listed", "source": "both" },
+        { "id": "md-faqeeha", "honorific": "H.E.", "name": "Osama Ibrahim Faqeeha", "org": "Ministry of Environment, Water and Agriculture", "country": "Kingdom of Saudi Arabia", "title": "Deputy Minister for Environment, and Advisor to the UNCCD COP16 Presidency", "role": "High-level address", "status": "listed", "source": "both", "note": "Planner records the slot as 'KSA (Min Environment)'; the concept note names Faqeeha as Deputy Minister." },
+        { "id": "md-aagesen", "honorific": "H.E.", "name": "Sara Aagesen Munoz", "org": null, "country": "Kingdom of Spain (IDRA Co-Chair)", "title": "Minister of Ecological Transition and Demographic Challenge", "role": "High-level address", "status": "listed", "source": "both" },
+        { "id": "md-senegal", "honorific": "H.E.", "name": null, "org": null, "country": "Republic of Senegal (IDRA Co-Chair)", "title": "Minister of Environment and Ecological Transition", "role": "High-level address", "status": "tbc", "source": "both" },
+        { "id": "md-sewilam", "honorific": "H.E.", "name": "Hani Sewilam", "org": null, "country": "Arab Republic of Egypt", "title": "Minister of Water Resources and Irrigation", "role": "High-level address", "status": "listed", "source": "both" },
+        { "id": "md-uruguay", "honorific": "H.E.", "name": null, "org": null, "country": "Uruguay", "title": "Minister of Environment", "role": "High-level address", "status": "unnamed", "source": "planner" },
+        { "id": "md-balalaa", "honorific": "H.E.", "name": "Abdulla Balalaa", "org": null, "country": "United Arab Emirates", "title": "Assistant Minister for Energy and Sustainable Affairs", "role": "High-level address", "status": "listed", "source": "both" },
+        { "id": "md-stiell", "honorific": null, "name": "Simon Stiell", "org": "UNFCCC", "country": null, "title": "Executive Secretary", "role": "High-level address", "status": "listed", "source": "planner", "note": "Planner spells the surname 'Stiel'." },
+        { "id": "md-gef", "honorific": null, "name": null, "org": "Global Environment Facility", "country": null, "title": null, "role": "High-level address", "status": "unnamed", "source": "planner" },
+        { "id": "md-cn-marsudi", "honorific": "H.E.", "name": "Retno Marsudi", "org": "UN Secretariat", "country": null, "title": "UNSG Special Envoy on Water", "role": "Concept note listed her here; planner places her in the 09:00 Opening Segment.", "status": "moved", "source": "cn_ministerial" },
+        { "id": "md-cn-iderbat", "honorific": "H.E.", "name": "Iderbat Tsagaankhuu", "org": null, "country": "Mongolia", "title": "Minister of Food, Agriculture and Light Industry", "role": "Concept note listed him here; planner places Mongolia (Agriculture) in the 09:00 Opening Segment.", "status": "moved", "source": "cn_ministerial" }
+      ]
+    },
+
+    {
+      "id": "cgiar-agri-water",
+      "title": "Transforming Agricultural Water Management for Drought Resilience and Food Security",
+      "theme": "Agricultural water management",
+      "start_time": "11:30",
+      "end_time": "13:00",
+      "venue_id": null,
+      "venue_confirmed": false,
+      "has_concept_note": false,
+      "concept_note_status": "awaiting",
+      "sources": ["planner", "action_agenda_cn"],
+      "lead": { "organization": "CGIAR", "focal_point": "Desta" },
+      "organizers": ["CGIAR"],
+      "speakers": [
+        { "id": "cgiar-milach", "honorific": "Dr.", "name": "S. Milach", "org": "CGIAR", "country": null, "title": null, "role": "Speaker", "status": "listed", "source": "planner" },
+        { "id": "cgiar-mongolia", "honorific": null, "name": null, "org": null, "country": "Mongolia", "title": "Ministry of Agriculture", "role": "Speaker", "status": "unnamed", "source": "planner" }
+      ]
+    },
+
+    {
+      "id": "unccd-publication-launch",
+      "title": "UNCCD Publication Launch",
+      "theme": "Knowledge product",
+      "start_time": "11:30",
+      "end_time": "13:00",
+      "venue_id": null,
+      "venue_confirmed": false,
+      "has_concept_note": false,
+      "confirmed": false,
+      "sources": ["planner"],
+      "note": "Recorded in the planner with a question mark. Existence, title and content unconfirmed. Do not publish without verification.",
+      "organizers": ["UNCCD"],
+      "speakers": []
+    },
+
+    {
+      "id": "world-bank-water-forward",
+      "title": "High-Level Event on Water Forward: Investing in Droughts at Scale",
+      "theme": "Drought investment",
+      "start_time": "11:30",
+      "end_time": "13:00",
+      "venue_id": null,
+      "venue_confirmed": false,
+      "has_concept_note": true,
+      "concept_note_status": "received (not supplied in this set)",
+      "sources": ["planner", "action_agenda_cn"],
+      "lead": { "organization": "World Bank", "focal_point": "Sean" },
+      "organizers": ["World Bank"],
+      "speakers": [
+        { "id": "wb-fergusson", "honorific": null, "name": "J. Fergusson", "org": "World Bank", "country": null, "title": null, "role": "Speaker", "status": "listed", "source": "planner" },
+        { "id": "wb-sadp", "honorific": null, "name": null, "org": "Southern African Drought Programme", "country": null, "title": "Representative", "role": "Speaker", "status": "unnamed", "source": "planner" },
+        { "id": "wb-china", "honorific": null, "name": null, "org": null, "country": "China", "title": null, "role": "Speaker", "status": "unnamed", "source": "planner" },
+        { "id": "wb-india", "honorific": null, "name": null, "org": null, "country": "India", "title": null, "role": "Speaker", "status": "unnamed", "source": "planner" },
+        { "id": "wb-mena", "honorific": null, "name": null, "org": null, "country": "MENA region", "title": null, "role": "Speaker", "status": "tbc", "source": "planner" },
+        { "id": "wb-mongolia", "honorific": null, "name": null, "org": null, "country": "Mongolia", "title": null, "role": "Speaker", "status": "unnamed", "source": "planner" },
+        { "id": "wb-private-sector", "honorific": null, "name": null, "org": "Private sector", "country": null, "title": null, "role": "Speakers", "status": "unnamed", "source": "planner" }
+      ]
+    },
+
+    {
+      "id": "un-water-connector",
+      "title": "Water as a Connector: Building Momentum from UNCCD COP17 to the UN 2026 Water Conference",
+      "theme": "Multilateral alignment",
+      "start_time": "11:30",
+      "end_time": "13:00",
+      "venue_id": null,
+      "venue_confirmed": false,
+      "has_concept_note": true,
+      "concept_note_status": "received (not supplied in this set)",
+      "sources": ["planner", "action_agenda_cn"],
+      "lead": { "organization": "UN-Water", "focal_point": "Valentin" },
+      "organizers": ["UN-Water", "WMO", "UNESCO", "UNECE", "UNICEF"],
+      "speakers": [
+        { "id": "unw-marsudi", "honorific": null, "name": "Retno Marsudi", "org": "UN Secretariat", "country": null, "title": "UNSG Special Envoy on Water", "role": "Speaker", "status": "listed", "source": "planner" },
+        { "id": "unw-lario", "honorific": null, "name": "Alvaro Lario", "org": "UN-Water", "country": null, "title": "Chair", "role": "Speaker", "status": "listed", "source": "planner" },
+        { "id": "unw-fouad", "honorific": "Dr", "name": "Yasmine Fouad", "org": "UNCCD", "country": null, "title": "Executive Secretary", "role": "Speaker", "status": "listed", "source": "planner" },
+        { "id": "unw-rossbach", "honorific": null, "name": "A. Rossbach", "org": "UN-Habitat", "country": null, "title": "Executive Secretary", "role": "Speaker", "status": "listed", "source": "planner" },
+        { "id": "unw-saulo", "honorific": null, "name": "C. Saulo", "org": "WMO", "country": null, "title": "Secretary-General", "role": "Speaker", "status": "listed", "source": "planner" },
+        { "id": "unw-mongolia", "honorific": null, "name": null, "org": null, "country": "Mongolia", "title": null, "role": "Speaker", "status": "unnamed", "source": "planner" },
+        { "id": "unw-japan", "honorific": null, "name": null, "org": null, "country": "Japan", "title": null, "role": "Speaker", "status": "unnamed", "source": "planner" },
+        { "id": "unw-egypt", "honorific": null, "name": null, "org": null, "country": "Egypt", "title": null, "role": "Speaker", "status": "unnamed", "source": "planner" },
+        { "id": "unw-germany", "honorific": null, "name": null, "org": null, "country": "Germany", "title": null, "role": "Speaker", "status": "unnamed", "source": "planner" },
+        { "id": "unw-cbd", "honorific": null, "name": null, "org": "CBD", "country": null, "title": null, "role": "Speaker", "status": "unnamed", "source": "planner" }
+      ]
+    },
+
+    {
+      "id": "networking-lunch",
+      "title": "Networking Lunch & Partnership Forum: Scaling Solutions Together",
+      "theme": "Partnerships and finance",
+      "start_time": "13:00",
+      "end_time": "13:45",
+      "venue_id": null,
+      "venue_confirmed": false,
+      "format": "Networking, Partnership and Donor Roundtables",
+      "has_concept_note": false,
+      "sources": ["planner", "action_agenda_cn"],
+      "features": [
+        "GEF - IP new programme on Drought and land degradation",
+        "Presentation of bankable drought resilience projects",
+        "Engagement with private sector and development finance institutions",
+        "Spotlight on the Drought Resilience Investment Facility",
+        "Presentation of partnership, pooled funding and parallel financing opportunities through the Riyadh Global Drought Resilience Partnership (RGDRP)"
+      ],
+      "expected_outcomes": [
+        "Pipeline of investment-ready drought resilience projects.",
+        "Strengthened partnerships and financing collaboration for drought resilience implementation."
+      ],
+      "speakers": []
+    },
+
+    {
+      "id": "idro-ribbon-parliamentarians",
+      "title": "Ribbon-cutting IDRO / Parliamentarians Forum",
+      "theme": "Ceremonial / parliamentary engagement",
+      "start_time": "14:00",
+      "end_time": "15:30",
+      "venue_id": "plenary",
+      "venue_confirmed": false,
+      "has_concept_note": false,
+      "sources": ["planner"],
+      "note": "Planner marks the IDRO ribbon-cutting as tbd here. The umbrella concept note places the IDRO ribbon-cutting in the 18:00 Closing Plenary and notes it could take place in a different venue. Timing unresolved.",
+      "speakers": []
+    },
+
+    {
+      "id": "rgdrp-assembly",
+      "title": "First Assembly of Partners of the Riyadh Global Drought Resilience Partnership (RGDRP)",
+      "theme": "Drought partnership and finance",
+      "start_time": "14:00",
+      "end_time": "15:30",
+      "venue_id": null,
+      "venue_candidates": ["met23"],
+      "venue_confirmed": false,
+      "venue_note": "Umbrella concept note states Room 23; planner column order suggests otherwise. Unresolved.",
+      "has_concept_note": true,
+      "concept_note_status": "received (not supplied in this set)",
+      "sources": ["planner", "action_agenda_cn"],
+      "lead": { "organization": "UNCCD", "focal_point": "Habiba" },
+      "organizers": ["UNCCD"],
+      "description": "Will bring together ministers, heads of international organizations, development finance institutions, technical agencies, private sector actors and registered partners to advance coordinated global action on drought resilience. Focuses on accelerating implementation through integrated and proactive drought management approaches, with discussions centred on preparedness, resilience-building, financing and partnership development. Features the announcement of the establishment of the RGDRP Fund as a catalytic financing mechanism, and presentation of the approved list of registered RGDRP partners.",
+      "focus_areas": [
+        "National drought resilience strategies and early warning systems",
+        "Integrated land and water management for resilience-building",
+        "Scaling partnerships, finance, and investment for implementation",
+        "Institutional coordination and governance for drought resilience",
+        "Strengthening regional and international cooperation on drought risk reduction"
+      ],
+      "expected_outcomes": [
+        "Identification of priority cooperation and investment areas.",
+        "Strengthened partnerships under the RGDRP framework.",
+        "Announcement of the establishment of the RGDRP Fund and presentation of the approved list of registered RGDRP partners."
+      ],
+      "speakers": [
+        { "id": "rgdrp-fouad", "honorific": null, "name": "Yasmine Fouad", "org": "UNCCD", "country": null, "title": "Executive Secretary", "role": "Speaker", "status": "listed", "source": "planner" },
+        { "id": "rgdrp-ksa", "honorific": null, "name": null, "org": null, "country": "Kingdom of Saudi Arabia", "title": "Deputy Minister", "role": "Speaker", "status": "unnamed", "source": "planner" },
+        { "id": "rgdrp-decroo", "honorific": null, "name": "A. De Croo", "org": "UNDP", "country": null, "title": "Administrator", "role": "Speaker", "status": "listed", "source": "planner" },
+        { "id": "rgdrp-noudehou", "honorific": null, "name": "Noudehou", "org": "UN MPTF", "country": null, "title": "Director", "role": "Speaker", "status": "listed", "source": "planner" },
+        { "id": "rgdrp-mou-agencies", "honorific": null, "name": null, "org": "MoU implementing agencies", "country": null, "title": null, "role": "Speakers", "status": "unnamed", "source": "planner" }
+      ]
+    },
+
+    {
+      "id": "holistic-drought-management",
+      "title": "Holistic Drought Management",
+      "theme": "Drought management",
+      "start_time": "14:00",
+      "end_time": "15:30",
+      "venue_id": null,
+      "venue_confirmed": false,
+      "has_concept_note": false,
+      "concept_note_status": "to be prepared",
+      "confirmed": false,
+      "sources": ["planner", "action_agenda_cn"],
+      "lead": { "organization": "UNCCD", "focal_point": "Radhika / Maria (unconfirmed)" },
+      "organizers": ["UNCCD"],
+      "note": "Marked 'tbc' in the umbrella concept note and 'CN to be prepared' in the planner. Lowest-confidence session in the programme.",
+      "speakers": []
+    },
+
+    {
+      "id": "wetlands-ministerial",
+      "title": "From Victoria Falls to Ulaanbaatar: wetlands as the heart of integrated land and water resilience",
+      "subtitle": "High-level session on wetlands at UNCCD COP17",
+      "theme": "Wetlands / freshwater ecosystems",
+      "start_time": "14:00",
+      "end_time": "15:30",
+      "venue_id": null,
+      "venue_confirmed": false,
+      "format": "High-Level Ministerial session",
+      "status": "draft",
+      "has_concept_note": true,
+      "sources": ["planner", "action_agenda_cn", "cn_wetlands"],
+      "lead": { "organization": "Ramsar Convention / Convention on Wetlands", "focal_point": "Laura and Flore" },
+      "organizers": ["COP17 Presidency", "Convention on Wetlands (Ramsar)", "CGIAR", "IWMI", "TNC", "Wetlands International", "WWF", "Conservation International", "SIWI", "UN-Water (tbc)"],
+      "organizers_note": "The planner adds SIWI and names Zimbabwe as a supporting partner; the concept note lists CGIAR and UN-Water which the planner omits.",
+      "audience": "A broad range of stakeholders with varying levels of knowledge about wetland action, including government officials, international organisations, NGOs, indigenous communities, local governments, scientists, academia and private sector representatives.",
+      "aim": "To build on the momentum of the Convention on Wetlands COP15 in Victoria Falls, positioning wetlands as a connecting thread across water, biodiversity, land and climate governance; supporting alignment across multilateral environmental agreements, fostering synergistic national implementation, and promoting integrated strategies for resilience of the hydrological cycle as a contribution to the UN Water Conference in December 2026 in the United Arab Emirates.",
+      "key_statistics": [
+        { "value": "411 million hectares", "label": "Wetlands lost since 1970" },
+        { "value": "22%", "label": "Share of the global wetland total lost" },
+        { "value": "0.52%", "label": "Ongoing annual rate of wetland decline" },
+        { "value": "25%", "label": "Share of remaining wetlands in poor ecological condition" }
+      ],
+      "background_points": [
+        "Wetlands are in global decline; degradation now rivals outright loss, and the proportion in poor ecological condition is increasing in all regions due to agricultural expansion, pollution, infrastructure development, flow disruption and climate change impacts.",
+        "Wetlands are essential infrastructure to sustain hydrological integrity, storing and releasing water in ways that sustain ecosystems, economies and communities.",
+        "They connect surface and groundwater ('blue water') with soil moisture and atmospheric recycling ('green water'), shaping rainfall patterns, storing carbon and supporting the livelihoods of millions.",
+        "As natural hydrological infrastructure, wetlands absorb floods, sustain dry-season flows and recharge aquifers.",
+        "Their integrative role places wetlands at the heart of global efforts to tackle climate change, reverse biodiversity loss and restore degraded lands."
+      ],
+      "agenda": [
+        { "order": 1, "start_time": "14:00", "end_time": "14:05", "duration_minutes": 5, "title": "Video screening", "description": "Prepared by the Convention on Wetlands." },
+        { "order": 2, "start_time": "14:05", "end_time": "14:15", "duration_minutes": 10, "title": "Welcome remarks", "description": "Welcome remarks by the COP17 Presidency and the Presidency of the Convention on Wetlands COP15." },
+        { "order": 3, "start_time": "14:15", "end_time": "14:30", "duration_minutes": 15, "title": "Keynote presentation", "description": "Keynote presentation by the UN Special Envoy for Water." },
+        { "order": 4, "start_time": "14:30", "end_time": "15:10", "duration_minutes": 40, "title": "Panel discussion: Wetlands as natural infrastructure for drought resilience and climate adaptation", "description": "Moderated panel discussion.", "moderator_note": "Moderation: CGIAR/IWMI (tbc)" },
+        { "order": 5, "start_time": "15:10", "end_time": "15:25", "duration_minutes": 15, "title": "Q&A", "description": "Audience interaction." },
+        { "order": 6, "start_time": "15:25", "end_time": "15:30", "duration_minutes": 5, "title": "Closing remarks", "description": "Closing remarks by UN-Water (tbc)." }
+      ],
+      "speakers": [
+        { "id": "wet-unccd", "honorific": null, "name": null, "org": "UNCCD", "country": null, "title": null, "role": "Speaker", "status": "tbc", "source": "planner" },
+        { "id": "wet-ndlovu", "honorific": "H.E.", "name": "Evelyn Ndlovu", "org": "Presidency of Convention on Wetlands COP15", "country": "Zimbabwe", "title": "Minister of Environment, Climate and Wildlife", "role": "Welcome remarks", "status": "listed", "source": "both" },
+        { "id": "wet-marsudi", "honorific": "H.E.", "name": "Retno Marsudi", "org": "UN Secretariat", "country": null, "title": "UNSG Special Envoy on Water", "role": "Keynote presentation", "status": "listed", "source": "both" },
+        { "id": "wet-mongolia", "honorific": null, "name": null, "org": null, "country": "Mongolia", "title": null, "role": "Speaker", "status": "unnamed", "source": "planner" },
+        { "id": "wet-australia-turkiye", "honorific": null, "name": null, "org": null, "country": "Australia / Turkiye", "title": "UNFCCC COP31 hosts", "role": "Panellist", "status": "tbc", "source": "both" },
+        { "id": "wet-armenia", "honorific": null, "name": null, "org": null, "country": "Armenia", "title": null, "role": "Panellist", "status": "tbc", "source": "both", "note": "The concept note describes Armenia as 'UNCCD COP17 host', which is incorrect - Mongolia hosts COP17. Participation itself is corroborated by the planner." },
+        { "id": "wet-uae", "honorific": null, "name": null, "org": null, "country": "United Arab Emirates", "title": "Ministry of Environment", "role": "Panellist", "status": "tbc", "source": "both" },
+        { "id": "wet-uk", "honorific": null, "name": null, "org": null, "country": "United Kingdom", "title": null, "role": "Panellist", "status": "tbc", "source": "both" },
+        { "id": "wet-freshwater-challenge", "honorific": null, "name": null, "org": "Freshwater Challenge", "country": null, "title": "Representative", "role": "Panellist", "status": "unnamed", "source": "both" },
+        { "id": "wet-tnc", "honorific": null, "name": null, "org": "The Nature Conservancy", "country": null, "title": null, "role": "Panellist", "status": "unnamed", "source": "cn_wetlands" },
+        { "id": "wet-un-water", "honorific": null, "name": null, "org": "UN-Water", "country": null, "title": null, "role": "Closing remarks", "status": "tbc", "source": "cn_wetlands" }
+      ]
+    },
+
+    {
+      "id": "great-green-wall",
+      "title": "Scaling the Great Green Wall through Continental Integration and the AUGGWI Strategy (2024-2034)",
+      "theme": "Land restoration / continental initiative",
+      "start_time": "14:00",
+      "end_time": "15:30",
+      "venue_id": null,
+      "venue_candidates": ["met21"],
+      "venue_confirmed": false,
+      "venue_note": "Umbrella concept note states Room 21; planner column order suggests otherwise. Unresolved.",
+      "format": "High-level investment roundtable",
+      "has_concept_note": true,
+      "concept_note_status": "received (not supplied in this set)",
+      "sources": ["planner", "action_agenda_cn"],
+      "lead": { "organization": "UNCCD and African Union", "focal_point": "Gilles (UNCCD) and Pamela (AU)" },
+      "organizers": ["UNCCD", "African Union", "African Development Bank"],
+      "focus": "Showcasing delivery at scale by highlighting concrete results and lessons from the Sahel and the emerging SADC GGW investment program under the continental framework. The event will also mobilize finance and partnerships by aligning Technical and Financial Partners with the private sector, and strengthen policy and financing coherence by positioning the GGW as Africa's principal platform for nature-based solutions, climate adaptation, ecosystem restoration and green jobs.",
+      "expected_outcomes": [
+        "Announce financial commitments and instruments (grants, concessional finance, blended finance, guarantees) supporting implementation of the Continental GGWI, including Sahel and SADC windows; signal commitments to support scaled land restoration, livelihoods and green jobs creation aligned with the AU Strategy (2024-2034).",
+        "Endorse strengthened coordination and partner alignment around AU, SAGGWI and PAAGGWI leadership.",
+        "Ease preparation and funding of projects and programmes of the Great Green Wall (PAGGW, AfDB and other partners).",
+        "Agree on next steps, including post-COP investment roundtables and tracking of pledges."
+      ],
+      "speakers": [
+        { "id": "ggw-mongolia", "honorific": null, "name": null, "org": null, "country": "Mongolia", "title": "Ministry of Environment", "role": "Speaker", "status": "unnamed", "source": "planner" },
+        { "id": "ggw-fouad", "honorific": null, "name": "Yasmine Fouad", "org": "UNCCD", "country": null, "title": "Executive Secretary", "role": "Speaker", "status": "listed", "source": "planner" },
+        { "id": "ggw-youssouf", "honorific": "H.E.", "name": "A. Youssouf", "org": "AU Commission", "country": null, "title": null, "role": "Speaker", "status": "listed", "source": "planner" },
+        { "id": "ggw-ouldtah", "honorific": "H.E.", "name": "S. Ould Tah", "org": "African Development Bank", "country": null, "title": null, "role": "Speaker", "status": "listed", "source": "planner" },
+        { "id": "ggw-vilakati", "honorific": "H.E.", "name": "Vilakati", "org": "AU Commission", "country": null, "title": null, "role": "Speaker", "status": "listed", "source": "planner" },
+        { "id": "ggw-benkhatra", "honorific": "H.E.", "name": "Ben Khatra", "org": "OSS (Sahara and Sahel Observatory)", "country": null, "title": null, "role": "Speaker", "status": "listed", "source": "planner" },
+        { "id": "ggw-garba", "honorific": "Mr.", "name": "Garba", "org": "Pan-African Agency of the Great Green Wall", "country": null, "title": null, "role": "Speaker", "status": "listed", "source": "planner" },
+        { "id": "ggw-african-countries", "honorific": null, "name": null, "org": null, "country": "54 African countries", "title": "Country representatives", "role": "Participants", "status": "unnamed", "source": "planner", "note": "Invitations sent by AU and AfDB." }
+      ]
+    },
+
+    {
+      "id": "committee-of-the-whole",
+      "title": "Committee of the Whole (CoW)",
+      "theme": "COP negotiation business",
+      "start_time": "15:00",
+      "end_time": "16:00",
+      "venue_id": "plenary",
+      "venue_confirmed": true,
+      "has_concept_note": false,
+      "sources": ["planner"],
+      "is_water_day_programming": false,
+      "note": "Appears in the planner's Plenary column. Formal COP business rather than Water Day content; include or exclude depending on whether the site covers the whole COP or Water Day only.",
+      "speakers": []
+    },
+
+    {
+      "id": "unesco-land-water-people",
+      "title": "High-level Dialogue on Land-Water-People: Connecting science, policy and practice",
+      "theme": "Land-water nexus / science-policy interface",
+      "start_time": "16:00",
+      "end_time": "17:30",
+      "superseded": { "start_time": "15:30", "end_time": "17:00", "source": "cn_unesco" },
+      "venue_id": "met24",
+      "venue_confirmed": true,
+      "format": "High-level dialogue: opening, keynote, solutions showcase and moderated multi-stakeholder panel",
+      "status": "draft",
+      "draft_date": "2026-06-08",
+      "has_concept_note": true,
+      "sources": ["planner", "action_agenda_cn", "cn_unesco"],
+      "lead": { "organization": "UNESCO", "focal_point": "Sarantuyaa" },
+      "supporting": [{ "organization": "World Bank", "focal_point": "Sean" }, { "organization": "TNC", "focal_point": "Kari" }],
+      "organizers": ["UNESCO", "UNCCD Secretariat", "World Bank", "The Nature Conservancy"],
+      "audience": "Eminent scientists and high-level representatives of governments and international organizations",
+      "aim": "To inspire the development of policies, promote sustainable practices, foster innovative approaches and encourage cross-sectoral collaborations on integrated approaches to land and water management.",
+      "background_sections": [
+        {
+          "heading": "Interplay between land use, land degradation, ecosystems and water resources",
+          "points": [
+            "Land degradation impacts water resources in many ways, altering water availability and quality; unsustainable water management practices drive land degradation, creating a cyclical impact loop that accelerates desertification.",
+            "Land degradation and land cover alterations - desertification, soil erosion, deforestation, urban sprawl and agricultural intensification - affect the hydrological cycle by altering surface-ground water interactions, reducing soil water retention capacity, diminishing surface water flows, impeding aquifer recharge and changing the transport and fate of pollutants.",
+            "Unsustainable water use and management practices such as depletion and contamination of water sources further degrade land and soil health and reduce vegetation cover.",
+            "Drylands, deserts and arid ecosystems provide essential ecological services including water retention, carbon sequestration and habitats for unique biodiversity, and play a key role in climate regulation."
+          ]
+        },
+        {
+          "heading": "Socioeconomic and cultural dimensions of Land-Water-People interactions",
+          "points": [
+            "Land and water resources are central to sustaining local livelihoods, including for urban and rural communities, women, youth, Indigenous Peoples and communities made vulnerable under current conditions.",
+            "Indigenous Peoples and local communities are often the custodians of water, land and biodiversity, with traditional knowledge systems offering time-tested solutions such as water harvesting techniques, aquifer protection, seasonal migration and shared water governance.",
+            "The disconnect between contemporary land and water policy and customary institutions, management and governance needs to be addressed.",
+            "IPBES has reinforced evidence that a rights-based approach to land and natural resources is an essential component in stabilising the planet."
+          ]
+        },
+        {
+          "heading": "The imperative of integrated approaches to land and water management",
+          "points": [
+            "Integrated approaches to land and water management with people at the centre are more critical than ever in protecting land, ecosystems and water resources in response to accelerating impacts of climate change and desertification.",
+            "Bridging the land and water management interface is vital for protecting livelihoods and preserving socioeconomic and cultural values, including associated indigenous and traditional knowledge."
+          ]
+        }
+      ],
+      "objectives": [
+        "Contribute to the UNCCD COP17 Water Thematic Day by providing a high-level discussion on Land-Water-People to enhance synergies in addressing global agendas, considering that discussions often occur in silos.",
+        "Support UNCCD COP17 negotiations with scientific evidence, with the aim that COP17 outcomes are scientifically backed and implementation-oriented.",
+        "Showcase successful, scalable solutions that exemplify integrated land-water management, including large-scale initiatives with measurable effects on the hydrological cycle, that can be advanced within COP17 outcomes such as the proposed COP17 Land-Water Nexus Initiative - including experiences from UNESCO designated sites such as natural World Heritage Sites, Ecohydrology demonstration sites, Biosphere Reserves and Learning Cities."
+      ],
+      "expected_outcomes": [
+        "Recommendations generated from the discussion will be further endorsed at the UN Water Conference in December 2026.",
+        "Recommendations will be promoted through other key water initiatives, including the 11th World Water Forum in 2027."
+      ],
+      "agenda": [
+        { "order": 1, "start_time": null, "end_time": null, "duration_minutes": 10, "title": "High-level opening", "description": "Opening speeches." },
+        { "order": 2, "start_time": null, "end_time": null, "duration_minutes": 10, "title": "Keynote", "description": "A prominent scientist will deliver an inspirational presentation to set the stage for the high-level panel discussion." },
+        { "order": 3, "start_time": null, "end_time": null, "duration_minutes": null, "title": "Showcase of scalable practical solutions embedding integrated approaches to land and water management", "description": "A brief presentation highlighting successful integrated land-water management initiatives, presented in an innovative manner; provides insight into the rights-based approach to land and water management." },
+        { "order": 4, "start_time": null, "end_time": null, "duration_minutes": null, "title": "High-level panel", "description": "A moderated, multi-stakeholder dialogue to foster exchange of ideas, experiences and strategies. Five panel speaker slots are listed as placeholders in the concept note." },
+        { "order": 5, "start_time": null, "end_time": null, "duration_minutes": 10, "title": "Closing", "description": "Summary of key messages and recommendations to inform COP17 negotiations." }
+      ],
+      "agenda_note": "The concept note's clock times (15:30-15:40, 15:40-15:50, 16:50-17:00) are void now that the session has moved to 16:00-17:30. Only relative durations are retained; two segments never had durations assigned.",
+      "speakers": [
+        { "id": "unesco-elenany", "honorific": null, "name": "K. El-Enany", "org": "UNESCO", "country": null, "title": "Director-General", "role": "Speaker", "status": "listed", "source": "planner" },
+        { "id": "unesco-egypt", "honorific": null, "name": null, "org": null, "country": "Egypt", "title": "Minister of Water", "role": "Speaker", "status": "unnamed", "source": "planner" }
+      ],
+      "contacts": [
+        { "organization": "World Bank", "name": "Nagaraja Rao Harshadeep", "email": "harsh@worldbank.org" },
+        { "organization": "The Nature Conservancy", "name": "Flavia Rocha Loures", "email": "flavia.loures@tnc.org" }
+      ]
+    },
+
+    {
+      "id": "drif-launch",
+      "title": "Official Launch of the Drought Resilience Investment Facility (DRIF): Accelerating Finance for Drought Resilience, Water Security and Land Restoration",
+      "subtitle": "Financing the Water-Drought Transition",
+      "theme": "Drought finance / investment mobilization",
+      "start_time": "15:45",
+      "end_time": "17:15",
+      "time_confirmed": false,
+      "venue_id": "met23",
+      "venue_confirmed": false,
+      "venue_note": "Umbrella concept note states Room 23, assumed to be MET23.",
+      "format": "High-Level Investment Roundtable, High-Level Launch and Investment Mobilization Session",
+      "status": "draft",
+      "has_concept_note": true,
+      "sources": ["planner", "action_agenda_cn", "cn_drif"],
+      "lead": { "organization": "UNCCD", "focal_point": "Radhika" },
+      "organizers": ["UNCCD", "Government of Luxembourg"],
+      "audience": "Ministers, Multilateral Development Banks, Development Finance Institutions, Institutional Investors, Philanthropic Organizations, Insurers, and Private Sector Leaders",
+      "aim": "To officially launch the Drought Resilience Investment Facility (DRIF) as a catalytic financing platform and mobilize investments and strategic partnerships for drought resilience and integrated land-water restoration, including through the announcement of initial pledges and commitments for DRIF.",
+      "topics": [
+        "Scaling blended finance for land restoration and drought resilience",
+        "Risk insurance and drought bonds",
+        "Mobilizing private capital for land-water restoration",
+        "De-risking investment in drought-prone landscapes and water-stressed regions",
+        "Strengthening financing partnerships among governments, MDBs, private sector actors and philanthropic institutions",
+        "Building investment-ready pipelines for drought resilience and water security initiatives"
+      ],
+      "key_statistics": [
+        { "value": "29%", "label": "Increase in droughts since 2000" },
+        { "value": "1.84 billion", "label": "People affected by drought" },
+        { "value": "85%", "label": "Share of those affected living in lower-middle-income countries" },
+        { "value": "USD 878 billion", "label": "Annual cost to the global community of drought combined with land degradation and desertification" },
+        { "value": "Three-quarters", "label": "Share of the global population that could be affected by 2050" },
+        { "value": "Over 40%", "label": "Share of intrastate conflicts in the past six decades linked to disputes over land and water" },
+        { "value": "USD 300-400 million", "label": "DRIF mobilization target" },
+        { "value": "EUR 5 million", "label": "Luxembourg's pledge" }
+      ],
+      "background_points": [
+        "Global financing remains disproportionately focused on emergency response rather than prevention and long-term resilience.",
+        "Public finance alone is insufficient to meet growing investment needs, while long investment horizons and perceived risks continue to deter private capital, leaving a significant and widening drought finance gap.",
+        "DRIF is the first global investment vehicle dedicated exclusively to drought resilience, established by UNCCD in partnership with the Government of Luxembourg.",
+        "DRIF aims to finance drought-resilient investments across water management, sustainable agriculture and nature-based solutions in lower-middle-income countries.",
+        "Through a blended finance structure, DRIF leverages concessional capital to de-risk investments, unlock institutional and private participation, and help establish drought resilience as a distinct and investable asset class.",
+        "DRIF is aligned with the objectives of the Riyadh Global Drought Resilience Partnership (RGDRP)."
+      ],
+      "objectives": [
+        "Officially launch the Drought Resilience Investment Facility (DRIF) as the first global catalytic financing platform dedicated to drought resilience.",
+        "Formally announce the appointment of the DRIF Fund Manager.",
+        "Announce pledges, financial commitments and expressions of support from governments, development finance institutions and other partners for DRIF and broader drought resilience financing.",
+        "Mobilize strategic financing partnerships among governments, MDBs, private sector actors and philanthropic institutions to scale up investment for drought resilience and integrated land-water restoration.",
+        "Explore how innovative financing mechanisms, including blended finance structures, insurance and catalytic public-private partnerships, can unlock large-scale investment for resilient landscapes, water security and sustainable dryland economies.",
+        "Present initial investment pipelines and flagship country initiatives supporting integrated land and water resilience, nature-based solutions, watershed restoration, drought preparedness and sustainable land management."
+      ],
+      "expected_outcomes": [
+        "Official launch of the Drought Resilience Investment Facility (DRIF) and announcements of pledges and commitments."
+      ],
+      "agenda": [
+        { "order": 1, "start_time": "15:45", "end_time": "15:50", "duration_minutes": 5, "title": "Opening Remarks", "description": "Welcome and framing, reflecting on Luxembourg's partnership with UNCCD in co-establishing DRIF, and the urgency of transitioning from reactive drought response to long-term, investment-driven resilience." },
+        { "order": 2, "start_time": "15:50", "end_time": "16:10", "duration_minutes": 20, "title": "Official Launch of DRIF", "description": "Presentation of DRIF's operational architecture, blended finance structure, investment approach, financing windows and governance framework; announcement of the DRIF Fund Manager." },
+        { "order": 3, "start_time": "16:10", "end_time": "16:35", "duration_minutes": 25, "title": "Announcement of Pledges", "description": "Pledges, soft commitments and expressions of support, including Luxembourg's EUR 5 million." },
+        { "order": 4, "start_time": "16:35", "end_time": "16:40", "duration_minutes": 5, "title": "Country Perspective", "description": "Remarks from a drought-affected country on investment needs, priorities and the role of innovative finance in building drought resilience at the national level; frames DRIF as part of the broader IDRA Agenda." },
+        { "order": 5, "start_time": "16:40", "end_time": "16:45", "duration_minutes": 5, "title": "Closing Remarks", "description": "Framing of DRIF as a central outcome of COP17 and a cornerstone of the global drought resilience financing agenda." }
+      ],
+      "agenda_note": "Segments total 60 minutes within a 90-minute slot; 30 minutes are unassigned in the source. Clock times computed sequentially from 15:45.",
+      "speakers": [
+        { "id": "drif-fouad", "honorific": null, "name": "Yasmine Fouad", "org": "UNCCD", "country": null, "title": "Executive Secretary", "role": "Speaker", "status": "tbc", "source": "planner" },
+        { "id": "drif-meza", "honorific": null, "name": "Andrea Meza", "org": "UNCCD", "country": null, "title": "Deputy Executive Secretary", "role": "Official launch of DRIF", "status": "tbc", "source": "cn_drif" },
+        { "id": "drif-mongolia", "honorific": null, "name": null, "org": null, "country": "Mongolia", "title": null, "role": "Speaker", "status": "tbc", "source": "planner" },
+        { "id": "drif-schommer", "honorific": "M.", "name": "Schommer", "org": null, "country": "Luxembourg", "title": null, "role": "Announcement of pledges", "status": "listed", "source": "planner" },
+        { "id": "drif-saathoff", "honorific": null, "name": "J. Saathoff", "org": null, "country": "Germany", "title": null, "role": "Announcement of pledges", "status": "listed", "source": "planner", "note": "The DRIF concept note instead names Niels Annen, State Secretary of the Federal Ministry for Economic Cooperation and Development. The planner names J. Saathoff. Conflict - verify." },
+        { "id": "drif-annen", "honorific": null, "name": "Niels Annen", "org": "Federal Ministry for Economic Cooperation and Development", "country": "Germany", "title": "State Secretary", "role": "Announcement of pledges", "status": "superseded_candidate", "source": "cn_drif" },
+        { "id": "drif-vigliotti", "honorific": null, "name": "G. Vigliotti", "org": "European Investment Bank", "country": null, "title": null, "role": "Announcement of pledges", "status": "listed", "source": "planner" },
+        { "id": "drif-gascon", "honorific": null, "name": "C. Gascon", "org": "Global Environment Facility", "country": null, "title": null, "role": "Announcement of pledges", "status": "tbc", "source": "planner" },
+        { "id": "drif-adb", "honorific": null, "name": null, "org": "Asian Development Bank", "country": null, "title": null, "role": "Announcement of pledges", "status": "tbc", "source": "both" },
+        { "id": "drif-zimbabwe", "honorific": null, "name": null, "org": null, "country": "Zimbabwe", "title": null, "role": "Speaker", "status": "tbc", "source": "planner" },
+        { "id": "drif-senegal", "honorific": null, "name": null, "org": "IDRA Steering Committee", "country": "Senegal", "title": "IDRA Steering Committee Member", "role": "Country perspective", "status": "tbc", "source": "both" },
+        { "id": "drif-ovink", "honorific": "Dr.", "name": "Henk Ovink", "org": "Global Commission on the Economics of Water", "country": null, "title": null, "role": "Speaker", "status": "listed", "source": "planner", "confidence": "medium", "note": "Column attribution in the planner is ambiguous; could belong to the UNESCO session." },
+        { "id": "drif-uae", "honorific": null, "name": null, "org": null, "country": "United Arab Emirates", "title": "Assistant Minister for Energy", "role": "Speaker", "status": "unnamed", "source": "planner", "confidence": "medium", "note": "Column attribution in the planner is ambiguous; could belong to the UNESCO session." },
+        { "id": "drif-lux-envoy", "honorific": null, "name": null, "org": "Government of Luxembourg", "country": "Luxembourg", "title": "Special Envoy", "role": "Opening remarks", "status": "tbc", "source": "cn_drif" },
+        { "id": "drif-fund-manager", "honorific": null, "name": null, "org": "DRIF", "country": null, "title": "DRIF Fund Manager", "role": "Presentation of DRIF architecture", "status": "tbc", "source": "cn_drif" },
+        { "id": "drif-cop17-presidency", "honorific": null, "name": null, "org": "COP17 Presidency", "country": "Mongolia", "title": null, "role": "Closing remarks", "status": "unnamed", "source": "cn_drif" }
+      ]
+    },
+
+    {
+      "id": "iwmi-land-restoration",
+      "title": "Land Restoration for Water Resilience",
+      "theme": "Land restoration / water resilience",
+      "start_time": "16:00",
+      "end_time": "17:30",
+      "venue_id": "met22",
+      "venue_confirmed": false,
+      "venue_note": "Inferred from planner column position after resolving Action Dome (SDS), MET24 (UNESCO) and MET23 (DRIF).",
+      "has_concept_note": true,
+      "concept_note_status": "received (not supplied in this set)",
+      "sources": ["planner", "action_agenda_cn"],
+      "lead": { "organization": "IWMI", "focal_point": "Mohsin" },
+      "organizers": ["IWMI"],
+      "delegations_note": "IWMI will bring representatives from Pakistan, Nepal, Sri Lanka, Zambia, IUCN, IsDB and ADB.",
+      "speakers": [
+        { "id": "iwmi-smith", "honorific": "Dr.", "name": "Smith", "org": "IWMI", "country": null, "title": null, "role": "Speaker", "status": "listed", "source": "planner" },
+        { "id": "iwmi-milach", "honorific": "Dr.", "name": "S. Milach", "org": "CGIAR", "country": null, "title": null, "role": "Speaker", "status": "listed", "source": "planner" },
+        { "id": "iwmi-decroo", "honorific": null, "name": "A. De Croo", "org": "UNDP", "country": null, "title": "Administrator", "role": "Speaker", "status": "listed", "source": "planner" },
+        { "id": "iwmi-mumba", "honorific": null, "name": "M. Mumba", "org": "Ramsar Convention", "country": null, "title": "Secretary-General", "role": "Speaker", "status": "listed", "source": "planner" },
+        { "id": "iwmi-stiell", "honorific": null, "name": "Simon Stiell", "org": "UNFCCC", "country": null, "title": "Executive Secretary", "role": "Speaker", "status": "listed", "source": "planner" },
+        { "id": "iwmi-archer", "honorific": "Dr.", "name": "E. Archer", "org": "UNCCD", "country": null, "title": null, "role": "Speaker", "status": "tbc", "source": "planner", "note": "Planner marks 'checking with IWMI'." },
+        { "id": "iwmi-webb", "honorific": "Dr.", "name": "N. Webb", "org": "UNCCD", "country": null, "title": null, "role": "Speaker", "status": "tbc", "source": "planner", "note": "Planner marks 'checking with IWMI'." }
+      ]
+    },
+
+    {
+      "id": "undrr-water-disasters",
+      "title": "Managing water-related disasters and risks for resilient futures",
+      "subtitle": "High-Level Event",
+      "theme": "Disaster risk reduction / risk data and foresight",
+      "start_time": "16:00",
+      "end_time": "17:30",
+      "superseded": { "start_time": "14:00", "end_time": "15:30", "source": "cn_undrr" },
+      "venue_id": "met21",
+      "venue_confirmed": false,
+      "venue_note": "Inferred from planner column position.",
+      "format": "High-level panel discussion and interactive dialogue",
+      "status": "draft",
+      "has_concept_note": true,
+      "sources": ["planner", "action_agenda_cn", "cn_undrr"],
+      "lead": { "organization": "UNDRR and Government of Mongolia", "focal_point": "Animesh (UNDRR) and Jaka (Mongolia)" },
+      "organizers": ["UNDRR", "Government of Mongolia", "UNCCD", "WMO", "JRC", "CIMA Foundation", "UNU-EHS", "African Union", "Kenya", "Togo"],
+      "organizers_note": "The concept note highlighted UNU-EHS, Kenya and Togo as pending; the planner lists them plainly and adds the African Union. The umbrella concept note credits the event to 'UNDRR with Mongolia and African Union'.",
+      "audience": "Governments, UN agencies, National Drought and Water Authorities, Disaster Management Agencies, National Statistical Offices, Hydrometeorological Services, River Basin Organizations, development banks, researchers, civil society, and private sector actors",
+      "aim": "To showcase how disaster data, resilience metrics, probabilistic risk assessment, foresight and AI-enabled decision-support systems can be integrated to improve understanding of climate, environmental and disaster risks across time horizons; and to demonstrate how risk-informed planning, nature-based solutions and integrated land-water-ecosystem approaches can strengthen resilience, enhance water and food security and support investment-ready adaptation and development solutions.",
+      "background_points": [
+        "Water is at the heart of the land-climate-development nexus and is central to achieving the objectives of the UNCCD.",
+        "Water-related disasters, specifically drought and floods, account for a large share of global disaster impacts and are increasing in frequency, intensity and complexity, however losses have been historically undercounted.",
+        "Areas affected by prolonged drought may subsequently experience severe flooding, while degraded land and ecosystems can exacerbate both hazards.",
+        "Floods and droughts are often treated as separate hazards in risk assessment and management, which can hinder comprehensive understanding of systemic and cascading risks and contribute to maladaptation.",
+        "Contributes to the UNCCD Strategic Framework, the Sendai Framework for Disaster Risk Reduction 2015-2030, and the legacy outcomes of UNCCD COP17."
+      ],
+      "objectives": [
+        "Demonstrate how risk and disaster data can strengthen understanding of droughts, floods and other interconnected climate and environmental risks, including their cascading impacts on land, water, ecosystems, infrastructure, livelihoods and food security.",
+        "Present emerging approaches for measuring resilience and assessing future drought and water-related risks and economic losses through risk and resilience metrics and strategic foresight.",
+        "Showcase practical applications and use cases of risk knowledge for comprehensive management of water-related risks and disasters, including early warning and early action, resilient infrastructure, ecosystem-based approaches and risk-informed investment.",
+        "Demonstrate how water-related data and analyses form a connecting thread across global agendas, including the Rio Conventions, the 2030 Agenda and the Sendai Framework."
+      ],
+      "expected_outcomes": [
+        "Enhanced understanding of the role of disaster data and risk knowledge as foundations for strengthening water resilience across time scales.",
+        "Understanding how risk and resilience metrics and estimations of future risk and economic losses can inform DRR investments today.",
+        "Increased awareness of the need to address floods and droughts through integrated, comprehensive risk management approaches.",
+        "Launch of the Nature-based Solutions for Sustainable Infrastructure Initiative by the Government of Mongolia.",
+        "Exchange of good practices and country experiences in using disaster loss and damage data for policy development, action and investment decisions."
+      ],
+      "agenda": [
+        { "order": 1, "start_time": "16:00", "end_time": "16:07", "duration_minutes": 7, "title": "Opening Remarks / Launch of the Nature-based Solutions for Sustainable Infrastructure Initiative", "description": "Opening remarks and launch of the Nature-based Solutions for Sustainable Infrastructure Initiative by the Government of Mongolia." },
+        { "order": 2, "start_time": "16:07", "end_time": "16:14", "duration_minutes": 7, "title": "Framing the challenge", "description": "Water-related risks are increasingly interconnected across time and space, yet droughts and floods are often managed separately, and their losses are historically undercounted. Introduces the need to connect historical loss data, current resilience assessments and future-looking risk and resilience metrics." },
+        { "order": 3, "start_time": "16:14", "end_time": "16:21", "duration_minutes": 7, "title": "Keynote Speech", "description": "Managing water-related disasters in an era of compound and systemic risk: why better risk intelligence is essential." },
+        { "order": 4, "start_time": "16:21", "end_time": "17:01", "duration_minutes": 40, "title": "Panel discussion: Understanding and managing water-related risks and disasters across time scales", "description": "Covers learning from the past (what disaster loss and damage data reveal), understanding the present (how countries can better monitor impacts, vulnerabilities and resilience gaps), anticipating the future (how risk and resilience metrics and foresight help decision-makers prepare), and from knowledge to action (translating disaster data into practical solutions).", "moderator_note": "Moderator: UNDRR" },
+        { "order": 5, "start_time": "17:01", "end_time": "17:11", "duration_minutes": 10, "title": "Country Perspective", "description": "Example of using disaster data and risk knowledge to inform drought risk management, flood resilience or integrated water planning." },
+        { "order": 6, "start_time": "17:11", "end_time": "17:21", "duration_minutes": 10, "title": "Interactive Discussion with Audience", "description": "Moderated audience discussion." },
+        { "order": 7, "start_time": "17:21", "end_time": "17:26", "duration_minutes": 5, "title": "Closing Remarks and Call to Action", "description": "Closing remarks and call to action." }
+      ],
+      "agenda_note": "Source gives durations only. Clock times recomputed from the revised 16:00 start; they total 86 of the 90 minutes.",
+      "speakers": [
+        { "id": "undrr-mongolia", "honorific": null, "name": null, "org": "Government of Mongolia", "country": "Mongolia", "title": null, "role": "Opening remarks / launches the NbS initiative", "status": "unnamed", "source": "both" },
+        { "id": "undrr-undrr", "honorific": null, "name": null, "org": "UNDRR", "country": null, "title": null, "role": "Framing, moderation, closing", "status": "unnamed", "source": "cn_undrr" },
+        { "id": "undrr-wmo", "honorific": null, "name": null, "org": "WMO", "country": null, "title": null, "role": "Panellist", "status": "unnamed", "source": "both" },
+        { "id": "undrr-unu-ehs", "honorific": null, "name": null, "org": "UNU-EHS", "country": null, "title": null, "role": "Speaker", "status": "unnamed", "source": "planner" },
+        { "id": "undrr-au", "honorific": null, "name": null, "org": "African Union", "country": null, "title": null, "role": "Speaker", "status": "unnamed", "source": "planner" },
+        { "id": "undrr-cima", "honorific": null, "name": null, "org": "CIMA Foundation", "country": null, "title": null, "role": "Panellist", "status": "unnamed", "source": "both" },
+        { "id": "undrr-kenya", "honorific": null, "name": null, "org": null, "country": "Kenya", "title": "Government representative", "role": "Country perspective", "status": "tbc", "source": "both" },
+        { "id": "undrr-togo", "honorific": null, "name": null, "org": null, "country": "Togo", "title": null, "role": "Speaker", "status": "unnamed", "source": "planner" },
+        { "id": "undrr-indonesia", "honorific": null, "name": null, "org": null, "country": "Indonesia", "title": null, "role": "Panellist", "status": "unnamed", "source": "both" },
+        { "id": "undrr-jrc", "honorific": null, "name": null, "org": "JRC", "country": null, "title": "High-level speaker", "role": "Panellist", "status": "unnamed", "source": "cn_undrr" },
+        { "id": "undrr-ethiopia", "honorific": null, "name": null, "org": "African Union Commission", "country": "Ethiopia", "title": null, "role": "Panellist", "status": "unnamed", "source": "cn_undrr" },
+        { "id": "undrr-keynote", "honorific": null, "name": null, "org": null, "country": null, "title": "High-level speaker", "role": "Keynote speech", "status": "tbc", "source": "cn_undrr" }
+      ]
+    },
+
+    {
+      "id": "sds-high-level",
+      "title": "Special High-level event on Sand and Dust Storms",
+      "theme": "Sand and dust storms / source management",
+      "start_time": "16:30",
+      "end_time": "18:00",
+      "superseded": { "start_time": "15:30", "end_time": "17:00", "source": "cn_sds" },
+      "venue_id": "action_dome",
+      "venue_confirmed": true,
+      "format": "Round table + panels; moderated interactive dialogue in combination with moderated panel discussions",
+      "status": "draft",
+      "has_concept_note": true,
+      "concept_note_status": "draft",
+      "sources": ["planner", "action_agenda_cn", "cn_sds"],
+      "lead": { "organization": "UNCCD", "focal_point": "Utchang" },
+      "organizers": ["UNCCD"],
+      "key_partners": ["UN SDS Coalition - UN Coalition to Combat SDS (ESCAP and ESCWA serving as co-Chairs)"],
+      "aim": "To provide a forum to explore an actionable agenda for materializing the Global Implementation Initiative for SDS (GISDS) and expedite its operationalization as UNCCD's contribution to the delivery of the UN Decade on Combating SDS (2025-2035).",
+      "background_points": [
+        "Sand and dust storms (SDS) are a global phenomenon with multifaceted impact across human health, food systems, transportation, infrastructure, industry operation, livelihoods, water quality and availability, climate systems and ecosystem productivity.",
+        "Their occurrence, frequency and intensity are associated with climate change, weather patterns, land-use practices and water management, which often lead to the development and activation of new dust sources such as the Aralkum Desert and high-latitude sources resulting from glacier retreat.",
+        "SDS is a type of slow-onset disaster, but cumulative impacts significantly threaten human health and safety, particularly when SDS are contaminated with chemical residues.",
+        "UNCCD knowledge products include the SDS Compendium, the SDS Toolbox and the SDS Source Base-map.",
+        "UNCCD Parties at COP16 renewed commitment to accelerate implementation of SDS-related provisions through developing a Global Implementation Initiative for SDS (GISDS)."
+      ],
+      "gisds_elements": [
+        { "label": "a", "title": "Land-focused monitoring", "description": "Standardized wind-erosion networks that integrate land-health data with remote sensing and dust-emission models." },
+        { "label": "b", "title": "Source stabilization", "description": "Evidence-based sustainable land management targeting soil health, vegetation structure and surface roughness in priority hotspots." },
+        { "label": "c", "title": "Science-policy integration", "description": "Refocusing dust models on source areas and aligning SDS with Land Degradation Neutrality frameworks." },
+        { "label": "d", "title": "Coordination and capacity", "description": "Including transboundary cooperation and technical capacity-building." }
+      ],
+      "objectives": [
+        "Elevate the SDS agenda through integrated land and water use management within the UNCCD framework.",
+        "Showcase innovations and accelerate scalable, nature-based and community-led solutions that contribute to improving anthropogenic SDS source conditions including soil health, vegetation cover and landscape resilience.",
+        "Catalyse private and public financing and cross-sectoral partnerships and investment platforms for integrated land-water restoration initiatives aligned with SDS and drought resilience.",
+        "Strengthen collaboration among governments, scientific institutions, civil society, Indigenous Peoples, local communities and the private sector to advance integrated and science-based solutions."
+      ],
+      "expected_outcomes": [
+        "Consensus on the concept and approach of the GISDS and UNCCD's SDS implementation roadmap 2026-2035.",
+        "Consolidated commitments and mobilized partnership for the development and operationalisation of the GISDS and the UNCCD Strategic Roadmap for SDS 2026-2035.",
+        "Concrete roadmap for a resource mobilization strategy for the implementation of the GISDS and the UNCCD Strategic Roadmap for SDS 2026-2035.",
+        "Advance cross-sectoral synergy and policy harmonization at various levels.",
+        "Promote landscape-level approach and regional and transboundary partnership for SDS impact mitigation."
+      ],
+      "key_questions": [
+        "Why invest in SDS impact mitigation including anthropogenic source management?",
+        "How to facilitate access to, and mobilization of, resources?",
+        "What options are already available? What needs to be done to fill the gap?"
+      ],
+      "agenda": [
+        { "order": 1, "start_time": "16:30", "end_time": "16:40", "duration_minutes": 10, "title": "High-level Opening", "description": "Opening remarks by the COP17 Presidency (3 min), USG (3 min) and UNCCD (3 min)." },
+        { "order": 2, "start_time": "16:40", "end_time": "16:50", "duration_minutes": 10, "title": "Keynote", "description": "Voice of affected community (5 min) and video (2 min). Speaker to be coordinated with the COP Presidency." },
+        { "order": 3, "start_time": "16:50", "end_time": "17:30", "duration_minutes": 40, "title": "Roundtable - commitment and ambition", "description": "Why invest in SDS impact mitigation including anthropogenic source management? What are the innovative solutions and approaches? Participants: Ministers, Heads of Delegation, Heads of Organization." },
+        { "order": 4, "start_time": "17:30", "end_time": "17:55", "duration_minutes": 25, "title": "Panel - reality, bottleneck, and solutions", "description": "Lessons learned, what worked and what did not; how to facilitate access to and mobilization of resources; what options are already available and what needs to be done to fill the gap. Ministers from configurations covering North Africa, West Asia, Central Asia and Northeast Asia." },
+        { "order": 5, "start_time": "17:55", "end_time": "18:00", "duration_minutes": 5, "title": "Summary and closing", "description": "Summary and closing." }
+      ],
+      "agenda_note": "Source gives durations only. Clock times recomputed from the revised 16:30 start.",
+      "speakers": [
+        { "id": "sds-mongolia", "honorific": null, "name": null, "org": null, "country": "Mongolia", "title": "Ministry of Environment", "role": "Speaker", "status": "unnamed", "source": "planner" },
+        { "id": "sds-alisjahbana", "honorific": null, "name": "A. Alisjahbana", "org": "ESCAP", "country": null, "title": "Executive Secretary", "role": "Speaker", "status": "listed", "source": "planner" },
+        { "id": "sds-rok", "honorific": null, "name": null, "org": "Korea Forest Service", "country": "Republic of Korea", "title": null, "role": "Speaker", "status": "unnamed", "source": "planner" },
+        { "id": "sds-prc", "honorific": null, "name": null, "org": "National Forestry and Grassland Administration", "country": "China", "title": null, "role": "Speaker", "status": "unnamed", "source": "planner" },
+        { "id": "sds-uzbekistan", "honorific": null, "name": null, "org": "Ministry of Ecology", "country": "Uzbekistan", "title": null, "role": "Speaker", "status": "unnamed", "source": "planner" },
+        { "id": "sds-kazakhstan", "honorific": null, "name": null, "org": "Ministry of Agriculture", "country": "Kazakhstan", "title": null, "role": "Speaker", "status": "unnamed", "source": "planner" },
+        { "id": "sds-turkiye", "honorific": null, "name": null, "org": "Ministry of Environment", "country": "Turkiye", "title": null, "role": "Speaker", "status": "unnamed", "source": "planner" },
+        { "id": "sds-ksa", "honorific": null, "name": null, "org": "Ministry of Environment", "country": "Kingdom of Saudi Arabia", "title": null, "role": "Speaker", "status": "unnamed", "source": "planner" },
+        { "id": "sds-iran", "honorific": null, "name": null, "org": "Ministry of Agriculture", "country": "Iran", "title": null, "role": "Speaker", "status": "unnamed", "source": "planner" },
+        { "id": "sds-iraq", "honorific": null, "name": null, "org": "Ministry of Agriculture", "country": "Iraq", "title": null, "role": "Speaker", "status": "unnamed", "source": "planner" },
+        { "id": "sds-oman", "honorific": null, "name": null, "org": "Environment Authority", "country": "Oman", "title": null, "role": "Speaker", "status": "unnamed", "source": "planner" },
+        { "id": "sds-qatar", "honorific": null, "name": null, "org": "Ministry of Municipalities", "country": "Qatar", "title": null, "role": "Speaker", "status": "unnamed", "source": "planner" },
+        { "id": "sds-presidency", "honorific": null, "name": null, "org": "COP17 Presidency", "country": "Mongolia", "title": null, "role": "Opening (3 min)", "status": "unnamed", "source": "cn_sds" },
+        { "id": "sds-usg", "honorific": null, "name": null, "org": "United Nations", "country": null, "title": "Under-Secretary-General", "role": "Opening (3 min)", "status": "unnamed", "source": "cn_sds" },
+        { "id": "sds-unccd", "honorific": null, "name": null, "org": "UNCCD", "country": null, "title": null, "role": "Opening (3 min)", "status": "unnamed", "source": "cn_sds" },
+        { "id": "sds-community-voice", "honorific": null, "name": null, "org": null, "country": null, "title": "Voice of affected community", "role": "Keynote (5 min)", "status": "tbc", "source": "cn_sds", "note": "Speaker to be coordinated with COP presidency." }
+      ]
+    },
+
+    {
+      "id": "closing-plenary",
+      "title": "High-Level Closing Plenary",
+      "theme": "Closing / outcome declaration",
+      "start_time": "18:00",
+      "end_time": "19:00",
+      "venue_id": "plenary",
+      "venue_confirmed": true,
+      "format": "High-Level Plenary",
+      "has_concept_note": false,
+      "sources": ["planner", "action_agenda_cn"],
+      "key_moments": [
+        "Presentation of the Water Day Outcome Declaration",
+        "Announcement of new partnerships, investment and policy commitments under RGDRP and related drought resilience initiatives",
+        "IDRO ribbon-cutting event and announcement of the launch of IDRO Phase 2",
+        "Closing remarks by UNCCD leadership"
+      ],
+      "idro_note": "The International Drought Resilience Alliance (IDRA) will mark a key milestone at UNCCD COP17 with the official launch of the fully operational International Drought Resilience Observatory (IDRO), inaugurated through a ribbon-cutting ceremony. A central highlight will be the presentation of the Drought Resilience Index (DRI) and eight case studies, with contributions from high-level country representatives of the case studies. The ribbon-cutting event could take place in a different venue.",
+      "idro_case_studies": ["Senegal", "Spain", "Kingdom of Saudi Arabia", "Australia", "Mongolia", "United States", "Brazil", "China"],
+      "speakers": []
+    },
+
+    {
+      "id": "media-briefing",
+      "title": "Media & Communications Briefing",
+      "theme": "Press",
+      "start_time": "19:00",
+      "end_time": "19:30",
+      "venue_id": null,
+      "venue_confirmed": false,
+      "format": "Press Conference",
+      "has_concept_note": false,
+      "sources": ["planner", "action_agenda_cn"],
+      "note": "The planner shows 'Closing + media & press briefing' as a single 18:00-19:00 plenary entry; the umbrella concept note separates the briefing into 19:00-19:30.",
+      "speakers": []
+    }
+  ]
+}

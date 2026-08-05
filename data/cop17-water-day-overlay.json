@@ -1,0 +1,588 @@
+{
+  "meta": {
+    "version": 3,
+    "type": "overlay",
+    "base_file": "cop17_water_day_program.json",
+    "merge_instructions": "This file does NOT replace the base file. Merge by event id: (1) replace the base 'rooms' array with 'rooms' here; (2) for each id in 'schedule', replace the base event's start_time / end_time / venue_id and attach 'variants'; (3) append every object in 'new_events' to the base 'events' array; (4) apply 'corrections' to the named base fields; (5) attach 'i18n_mn' as a parallel language layer keyed by the same ids; (6) replace the base 'data_issues' array with 'data_issues' here.",
+    "extracted_on": "2026-08-05",
+    "language_note": "Mongolian text in i18n_mn is transcribed verbatim from the supplied Mongolian documents. Nothing here is machine-translated by Claude. Where a Mongolian string is missing, the field is absent rather than filled in - do not publish an auto-translation as if it were the official Mongolian wording."
+  },
+
+  "new_sources": [
+    { "id": "mn_planner_grid", "file": "COP_17_усны_өдрийн_хөтөлбөр.docx", "label": "COP 17 усны өдрийн хөтөлбөр", "type": "full-day room grid + narrative, Mongolian", "significance": "critical - contains a room-by-room grid that conflicts substantially with the English Revised Planner, and lists five sessions absent from every English document" },
+    { "id": "mn_umbrella_cn", "file": "НҮБ-ын_Цөлжилттэй_тэмцэх_тухай_конвенцын_Талуудын_17_дугаар_бага_хурал.docx", "label": "Mongolian Action Agenda / Water Day umbrella concept note", "type": "umbrella concept note, Mongolian", "significance": "high - fuller than the English umbrella note; states venues explicitly for RGDRP, GGW, DRIF and SDS" },
+    { "id": "mn_cn_ministerial", "file": "НҮБ-ын_Цөлжилттэй_тэмцэх_тухай_конвецын_COP_17_дугаар_бага_хурал_бага_хурал.docx", "type": "Ministerial Dialogue concept note, Mongolian", "duplicate_of": "identical to ..._1_.docx" },
+    { "id": "mn_cn_drif", "file": "Ган_гачгийн_тэсвэрлэх_чадавхыг_дэмжих_хөрөнгө_оруулалтын_механизм__DRIF__албан_ёсны_нээлт_.docx", "type": "DRIF concept note, Mongolian", "duplicate_of": "identical to ..._1_.docx" },
+    { "id": "mn_cn_unesco", "file": "Газар_Ус_Хүн_сэдэвт_өндөр_түвшний_хэлэлцүүлэг__Шинжлэх_ухаан__бодлого__хэрэгжилтийг_уялдуулах.docx", "type": "UNESCO concept note, Mongolian" },
+    { "id": "mn_unesco_table", "file": "Сүүлийн_текст_хүснэгт.docx", "label": "Сүүлийн текст хүснэгт (final text table)", "type": "revised UNESCO programme table only, Mongolian" },
+    { "id": "mn_cn_wetlands", "file": "_UNCCD_COP17-ын_хүрээнд_зохион_байгуулах_ус_намгархаг_газрын_талаарх_өндөр_түвшний_хуралдаан_.docx", "type": "Wetlands concept note, Mongolian" },
+    { "id": "mn_cn_sds", "file": "Концепцийн_баримт_бичиг.docx", "type": "SDS concept note, Mongolian" },
+    { "id": "mn_delegation_plan", "file": "Хурал.docx / COP17_b7026405-....docx (x2)", "type": "Mongolian delegation internal participation planner", "significance": "low reliability for scheduling - see data issue 'mn_delegation_doc_day_labels'" }
+  ],
+
+  "data_issues": [
+    {
+      "id": "three_way_schedule_conflict",
+      "severity": "critical",
+      "description": "There are now three mutually incompatible room-and-time maps for Water Day: (A) the English Revised Planner grid; (B) the umbrella concept notes, English and Mongolian, which agree with each other; (C) the Mongolian full-day grid in COP_17_усны_өдрийн_хөтөлбөр.docx. They disagree on where and when DRIF, RGDRP, the Great Green Wall event, UNESCO and IWMI take place. Example: source B puts DRIF at 15:45-17:15 in Room 23; source C puts it at 11:30-13:00 in the Action Dome. No document is dated, so recency cannot be established from the files alone. Every affected event carries a 'variants' array; the 'recommended' value is a judgement call, not a confirmed fact.",
+      "action_required": "Ask the COP17 secretariat which planner supersedes the others before publishing any schedule."
+    },
+    {
+      "id": "mn_grid_exclusive_sessions",
+      "severity": "high",
+      "description": "The Mongolian full-day grid contains five sessions that appear in no English document: a drought governance reform report launch, a 'preventing water bankruptcy' event for cities and utilities, the IDRA Assembly and reception, a standalone IDRO Phase 2 ribbon-cutting at 13:00-14:00, and the Mongolia/ESCAP dust storm initiative launch. Either the English documents are incomplete or the Mongolian grid describes a superseded plan. Unverified.",
+      "affects": ["governance-reform-report", "water-bankruptcy-cities", "idra-assembly", "idro-ribbon-cutting", "mongolia-escap-dust-initiative"]
+    },
+    {
+      "id": "afternoon_room_conflict_partially_resolved",
+      "severity": "resolved-partial",
+      "description": "The v2 issue about unresolved 14:00 block rooms is now better supported: the Mongolian umbrella note independently states RGDRP = Room 23 and Great Green Wall = Room 21, matching the English umbrella note. Two independent documents agreeing outweighs the English planner's ambiguous column ordering. The Mongolian full-day grid still disagrees, hence the variants."
+    },
+    {
+      "id": "ggw_start_time_conflict",
+      "severity": "medium",
+      "description": "Great Green Wall start time: English umbrella note says 14:00-15:30; Mongolian umbrella note says 14:30-15:30; Mongolian full-day grid says 14:00-16:00 in the Action Dome.",
+      "affects": ["great-green-wall"]
+    },
+    {
+      "id": "drif_end_time_conflict",
+      "severity": "medium",
+      "description": "The Mongolian DRIF concept note states 15:45-17:45. The English DRIF concept note and both umbrella notes state 15:45-17:15. The Mongolian note is likely a transcription error, but it is the only Mongolian statement of the DRIF end time.",
+      "affects": ["drif-launch"]
+    },
+    {
+      "id": "drif_venue_conflict_mn_cn",
+      "severity": "medium",
+      "description": "The Mongolian DRIF concept note gives the venue as 'Нэгдсэн хуралдааны танхим' (Plenary Hall, tbc), while the Mongolian umbrella note gives '23 дугаар танхим' (Room 23). Internal contradiction within the Mongolian document set.",
+      "affects": ["drif-launch"]
+    },
+    {
+      "id": "fm_name_conflict",
+      "severity": "medium",
+      "description": "The English Ministerial Dialogue concept note names the Mongolian Foreign Minister and COP17 President as 'Batmunkh Battsetseg'. The Mongolian concept note writes 'Батхүү Батцэцэг' (Batkhuu Battsetseg). The given name and patronymic differ between the two versions of the same document. Verify before publishing - a head-of-delegation name error is highly visible.",
+      "affects": ["ministerial-drought-resilience"]
+    },
+    {
+      "id": "mn_unesco_table_time_error",
+      "severity": "medium",
+      "description": "Both Mongolian versions of the UNESCO programme table (the concept note and Сүүлийн текст хүснэгт.docx) render the closing row as 15:50-17:00. The English original reads 16:50-17:00. The Mongolian table as written gives the closing segment 70 minutes and leaves the panel unscheduled. Transcription error - do not publish the Mongolian table as-is.",
+      "affects": ["unesco-land-water-people"]
+    },
+    {
+      "id": "mn_unesco_stale_time",
+      "severity": "medium",
+      "description": "The Mongolian UNESCO concept note still carries the superseded 15:30-17:00 slot. The session has moved to 16:00-17:30. The Mongolian translation has not been updated.",
+      "affects": ["unesco-land-water-people"]
+    },
+    {
+      "id": "mn_sds_abbreviation_error",
+      "severity": "medium",
+      "description": "The Mongolian umbrella note mistranslates the abbreviation SDS as 'Тогтвортой хөгжлийн зорилтууд' (Sustainable Development Goals) in objective 4 and in the expected-outcome paragraph. SDS here means Sand and Dust Storms (Элс, шороон шуурга). Two occurrences. Correct before publishing.",
+      "affects": ["day_overview"]
+    },
+    {
+      "id": "mn_rgdrp_acronym_typo",
+      "severity": "low",
+      "description": "The Mongolian umbrella note writes 'RGDRTP' in the networking lunch section; elsewhere it correctly writes 'RGDRP'.",
+      "affects": ["networking-lunch"]
+    },
+    {
+      "id": "mn_delegation_doc_day_labels",
+      "severity": "high",
+      "description": "Хурал.docx and the two COP17_b7026405 files are titled as the 25 August Water Day programme, but their internal tables are labelled 08.21 through 08.25, and Water Day content (the World Bank Water Forward event, the dust storm initiative launch) appears under the 08.21 and 08.22 headings while the 08.25 table is empty. The day labels and the content contradict each other. Treat these as Mongolian delegation participation notes, not as a schedule source.",
+      "affects": ["mongolia-escap-dust-initiative"]
+    },
+    {
+      "id": "three_mongolian_launches",
+      "severity": "medium",
+      "description": "Mongolia is now recorded as launching three separate initiatives on the same day: the Land-Water Nexus Initiative (during the Ministerial Dialogue), the Nature-based Solutions for Sustainable Infrastructure Initiative (in the UNDRR session), and a Yellow Dust Storm Initiative with ESCAP (in the delegation planner only). Confirm whether these are three distinct launches or one initiative described three ways.",
+      "affects": ["ministerial-drought-resilience", "undrr-water-disasters", "mongolia-escap-dust-initiative"]
+    },
+    {
+      "id": "mn_grid_sds_day_unknown",
+      "severity": "medium",
+      "description": "In the Mongolian full-day grid, the SDS event and the IDRA Assembly sit under the heading 'ӨДӨР НЬ ТОДОРХОЙГҮЙ' (day not determined), even though the grid table itself places SDS at 16:00-16:30 onward. The source contradicts itself.",
+      "affects": ["sds-high-level", "idra-assembly"]
+    },
+    {
+      "id": "unccd_publication_launch_absent",
+      "severity": "low",
+      "description": "The 'UNCCD Publication Launch?' entry from the English planner appears in no Mongolian document. Its absence is weak evidence against it. Keep excluded from the public site pending confirmation.",
+      "affects": ["unccd-publication-launch"]
+    },
+    {
+      "id": "duplicate_uploads",
+      "severity": "informational",
+      "description": "Three uploaded pairs are byte-identical or near-identical: the two DRIF Mongolian notes, the two Ministerial Mongolian notes, and the two COP17_b7026405 files (the second adds 08.24, 08.25 and an Action Dome table). No content was lost by treating each pair as one document."
+    }
+  ],
+
+  "rooms": [
+    { "id": "plenary",     "name_en": "Water Day Plenary",  "name_mn": "Нэгдсэн хуралдааны танхим", "layout": null,        "capacity": null },
+    { "id": "action_dome", "name_en": "Action Dome (Yurt)", "name_mn": "Үйл ажиллагааны тусгай танхим / Үйл ажиллагааны асар", "layout": null, "capacity": null },
+    { "id": "met21",       "name_en": "MET 21",             "name_mn": "21 дүгээр өрөө / 21 уулзалт", "layout": "Classroom", "capacity": 160 },
+    { "id": "met22",       "name_en": "MET 22",             "name_mn": "22 уулзалт",                 "layout": "U-shaped",  "capacity": 120 },
+    { "id": "met23",       "name_en": "MET 23",             "name_mn": "23 дугаар өрөө / 23 уулзалт","layout": "Classroom", "capacity": 100 },
+    { "id": "met24",       "name_en": "MET 24",             "name_mn": "24 уулзалт",                 "layout": "U-shaped",  "capacity": 120 }
+  ],
+  "rooms_note": "The Mongolian full-day grid labels rooms '21/22/23/24 уулзалт' with capacities 160 classroom, 120 U-shaped, 100 classroom, and U-shaped respectively. These match the English planner's MET21-MET24 capacities exactly, which is what allows the two room-naming schemes to be mapped onto each other with confidence.",
+
+  "schedule": {
+    "ministerial-drought-resilience": {
+      "recommended": { "start_time": "10:00", "end_time": "13:00", "venue_id": "plenary" },
+      "confidence": "high",
+      "variants": [
+        { "source": "planner", "start_time": "10:00", "end_time": "13:00", "venue_id": "plenary" },
+        { "source": "action_agenda_cn", "start_time": "10:00", "end_time": "13:00", "venue_id": "plenary" },
+        { "source": "mn_umbrella_cn", "start_time": "10:00", "end_time": "13:00", "venue_id": "plenary" },
+        { "source": "mn_planner_grid", "start_time": "10:00", "end_time": "13:00", "venue_id": "plenary" }
+      ]
+    },
+    "opening-segment": {
+      "recommended": { "start_time": "09:00", "end_time": "10:00", "venue_id": "plenary" },
+      "confidence": "high",
+      "variants": [
+        { "source": "planner", "start_time": "09:00", "end_time": "10:00", "venue_id": "plenary" },
+        { "source": "mn_umbrella_cn", "start_time": "09:00", "end_time": "10:00", "venue_id": "plenary" },
+        { "source": "mn_planner_grid", "start_time": "09:00", "end_time": "10:00", "venue_id": "plenary" }
+      ]
+    },
+    "un-water-connector": {
+      "recommended": { "start_time": "11:30", "end_time": "13:00", "venue_id": "met21" },
+      "confidence": "medium",
+      "venue_source": "mn_planner_grid only",
+      "variants": [
+        { "source": "planner", "start_time": "11:30", "end_time": "13:00", "venue_id": null },
+        { "source": "mn_planner_grid", "start_time": "11:00", "end_time": "13:00", "venue_id": "met21" }
+      ]
+    },
+    "world-bank-water-forward": {
+      "recommended": { "start_time": "11:30", "end_time": "13:00", "venue_id": "met22" },
+      "confidence": "medium",
+      "variants": [
+        { "source": "planner", "start_time": "11:30", "end_time": "13:00", "venue_id": null },
+        { "source": "mn_planner_grid", "start_time": "11:30", "end_time": "13:00", "venue_id": "met22" }
+      ],
+      "new_detail": "The Mongolian grid adds that this session supports Water Forward's Scalable Solution 6 and the target of reaching 400 million people with water security by 2030."
+    },
+    "cgiar-agri-water": {
+      "recommended": { "start_time": "11:30", "end_time": "13:00", "venue_id": "met24" },
+      "confidence": "medium",
+      "variants": [
+        { "source": "planner", "start_time": "11:30", "end_time": "13:00", "venue_id": null },
+        { "source": "mn_planner_grid", "start_time": "11:00", "end_time": "13:00", "venue_id": "met24" }
+      ]
+    },
+    "networking-lunch": {
+      "recommended": { "start_time": "13:00", "end_time": "13:45", "venue_id": null },
+      "confidence": "high",
+      "variants": [
+        { "source": "action_agenda_cn", "start_time": "13:00", "end_time": "13:45", "venue_id": null },
+        { "source": "mn_umbrella_cn", "start_time": "13:00", "end_time": "13:45", "venue_id": null }
+      ]
+    },
+    "rgdrp-assembly": {
+      "recommended": { "start_time": "14:00", "end_time": "15:30", "venue_id": "met23" },
+      "confidence": "medium",
+      "rationale": "English and Mongolian umbrella notes independently state Room 23 at 14:00-15:30. The Mongolian grid disagrees on both.",
+      "variants": [
+        { "source": "action_agenda_cn", "start_time": "14:00", "end_time": "15:30", "venue_id": "met23" },
+        { "source": "mn_umbrella_cn", "start_time": "14:00", "end_time": "15:30", "venue_id": "met23" },
+        { "source": "planner", "start_time": "14:00", "end_time": "15:30", "venue_id": null },
+        { "source": "mn_planner_grid", "start_time": "15:00", "end_time": "16:30", "venue_id": "met24", "note": "grid table shows 16:00-17:30; grid narrative shows 15:00-16:30" }
+      ]
+    },
+    "wetlands-ministerial": {
+      "recommended": { "start_time": "14:00", "end_time": "15:30", "venue_id": "met22" },
+      "confidence": "medium-high",
+      "rationale": "All four sources agree on 14:00-15:30. Only the Mongolian grid states a room.",
+      "variants": [
+        { "source": "planner", "start_time": "14:00", "end_time": "15:30", "venue_id": null },
+        { "source": "action_agenda_cn", "start_time": "14:00", "end_time": "15:30", "venue_id": null },
+        { "source": "mn_umbrella_cn", "start_time": "14:00", "end_time": "15:30", "venue_id": null },
+        { "source": "mn_planner_grid", "start_time": "14:00", "end_time": "15:30", "venue_id": "met22" }
+      ]
+    },
+    "great-green-wall": {
+      "recommended": { "start_time": "14:00", "end_time": "15:30", "venue_id": "met21" },
+      "confidence": "low-medium",
+      "variants": [
+        { "source": "action_agenda_cn", "start_time": "14:00", "end_time": "15:30", "venue_id": "met21" },
+        { "source": "mn_umbrella_cn", "start_time": "14:30", "end_time": "15:30", "venue_id": "met21" },
+        { "source": "planner", "start_time": "14:00", "end_time": "15:30", "venue_id": null },
+        { "source": "mn_planner_grid", "start_time": "14:00", "end_time": "16:00", "venue_id": "action_dome" }
+      ]
+    },
+    "holistic-drought-management": {
+      "recommended": { "start_time": "14:00", "end_time": "15:30", "venue_id": null },
+      "confidence": "low",
+      "variants": [
+        { "source": "planner", "start_time": "14:00", "end_time": "15:30", "venue_id": null },
+        { "source": "action_agenda_cn", "start_time": "14:00", "end_time": "15:30", "venue_id": null },
+        { "source": "mn_umbrella_cn", "start_time": "14:00", "end_time": "15:30", "venue_id": null },
+        { "source": "mn_planner_grid", "start_time": "16:30", "end_time": "18:00", "venue_id": "met24" }
+      ]
+    },
+    "committee-of-the-whole": {
+      "recommended": { "start_time": "15:00", "end_time": "16:00", "venue_id": "plenary" },
+      "confidence": "high",
+      "variants": [
+        { "source": "planner", "start_time": "15:00", "end_time": "16:00", "venue_id": "plenary" },
+        { "source": "mn_planner_grid", "start_time": "15:00", "end_time": "15:30", "venue_id": "plenary" }
+      ]
+    },
+    "drif-launch": {
+      "recommended": { "start_time": "15:45", "end_time": "17:15", "venue_id": "met23" },
+      "confidence": "medium",
+      "rationale": "15:45-17:15 in Room 23 is stated by three documents (English DRIF note, English umbrella note, Mongolian umbrella note). The Mongolian grid's 11:30-13:00 Action Dome placement is the single largest schedule discrepancy in the entire document set.",
+      "variants": [
+        { "source": "cn_drif", "start_time": "15:45", "end_time": "17:15", "venue_id": null, "venue_raw": "Action Dome/Plenary TBC" },
+        { "source": "action_agenda_cn", "start_time": "15:45", "end_time": "17:15", "venue_id": "met23" },
+        { "source": "mn_umbrella_cn", "start_time": "15:45", "end_time": "17:15", "venue_id": "met23" },
+        { "source": "mn_cn_drif", "start_time": "15:45", "end_time": "17:45", "venue_id": "plenary", "venue_raw": "Нэгдсэн хуралдааны танхим (баталгаажуулна)" },
+        { "source": "planner", "start_time": "16:00", "end_time": "17:30", "venue_id": "met23" },
+        { "source": "mn_planner_grid", "start_time": "11:30", "end_time": "13:00", "venue_id": "action_dome" }
+      ]
+    },
+    "unesco-land-water-people": {
+      "recommended": { "start_time": "16:00", "end_time": "17:30", "venue_id": "met24" },
+      "confidence": "medium",
+      "rationale": "Time 16:00-17:30 confirmed by planner, English umbrella note and Mongolian umbrella note. Room MET 24 comes from the session's own concept note in both languages; the Mongolian grid says Room 23 instead.",
+      "variants": [
+        { "source": "planner", "start_time": "16:00", "end_time": "17:30", "venue_id": "met24" },
+        { "source": "action_agenda_cn", "start_time": "16:00", "end_time": "17:30", "venue_id": null },
+        { "source": "mn_umbrella_cn", "start_time": "16:00", "end_time": "17:30", "venue_id": null },
+        { "source": "cn_unesco", "start_time": "15:30", "end_time": "17:00", "venue_id": "met24", "status": "superseded" },
+        { "source": "mn_cn_unesco", "start_time": "15:30", "end_time": "17:00", "venue_id": "met24", "status": "superseded" },
+        { "source": "mn_planner_grid", "start_time": "16:00", "end_time": "17:30", "venue_id": "met23" }
+      ]
+    },
+    "iwmi-land-restoration": {
+      "recommended": { "start_time": "16:00", "end_time": "17:30", "venue_id": "met22" },
+      "confidence": "medium",
+      "variants": [
+        { "source": "planner", "start_time": "16:00", "end_time": "17:30", "venue_id": "met22" },
+        { "source": "action_agenda_cn", "start_time": "16:00", "end_time": "17:30", "venue_id": null },
+        { "source": "mn_umbrella_cn", "start_time": "16:00", "end_time": "17:30", "venue_id": null },
+        { "source": "mn_planner_grid", "start_time": "16:30", "end_time": "18:00", "venue_id": "met22" }
+      ]
+    },
+    "undrr-water-disasters": {
+      "recommended": { "start_time": "16:00", "end_time": "17:30", "venue_id": "met21" },
+      "confidence": "medium",
+      "variants": [
+        { "source": "planner", "start_time": "16:00", "end_time": "17:30", "venue_id": "met21" },
+        { "source": "action_agenda_cn", "start_time": "16:00", "end_time": "17:30", "venue_id": null },
+        { "source": "mn_umbrella_cn", "start_time": "16:00", "end_time": "17:30", "venue_id": null },
+        { "source": "cn_undrr", "start_time": "14:00", "end_time": "15:30", "venue_id": null, "status": "superseded" },
+        { "source": "mn_planner_grid", "start_time": "16:30", "end_time": "18:00", "venue_id": "action_dome" }
+      ]
+    },
+    "sds-high-level": {
+      "recommended": { "start_time": "16:30", "end_time": "18:00", "venue_id": "action_dome" },
+      "confidence": "high",
+      "variants": [
+        { "source": "planner", "start_time": "16:30", "end_time": "18:00", "venue_id": "action_dome" },
+        { "source": "action_agenda_cn", "start_time": "16:30", "end_time": "18:00", "venue_id": "action_dome" },
+        { "source": "mn_umbrella_cn", "start_time": "16:30", "end_time": "18:00", "venue_id": "action_dome" },
+        { "source": "mn_planner_grid", "start_time": "16:15", "end_time": "18:00", "venue_id": "action_dome" },
+        { "source": "cn_sds", "start_time": "15:30", "end_time": "17:00", "venue_id": "action_dome", "status": "superseded" }
+      ]
+    },
+    "closing-plenary": {
+      "recommended": { "start_time": "18:00", "end_time": "19:00", "venue_id": "plenary" },
+      "confidence": "high",
+      "variants": [
+        { "source": "planner", "start_time": "18:00", "end_time": "19:00", "venue_id": "plenary" },
+        { "source": "action_agenda_cn", "start_time": "18:00", "end_time": "19:00", "venue_id": "plenary" },
+        { "source": "mn_umbrella_cn", "start_time": "18:00", "end_time": "19:00", "venue_id": "plenary" }
+      ]
+    },
+    "media-briefing": {
+      "recommended": { "start_time": "19:00", "end_time": "19:30", "venue_id": null },
+      "confidence": "high",
+      "variants": [
+        { "source": "action_agenda_cn", "start_time": "19:00", "end_time": "19:30", "venue_id": null },
+        { "source": "mn_umbrella_cn", "start_time": "19:00", "end_time": "19:30", "venue_id": null }
+      ]
+    }
+  },
+
+  "new_events": [
+    {
+      "id": "governance-reform-report",
+      "title": "Report launch: opportunities and instruments for drought governance reform",
+      "theme": "Drought governance",
+      "start_time": "11:30",
+      "end_time": "13:00",
+      "venue_id": "met23",
+      "venue_confirmed": false,
+      "status": "unverified",
+      "sources": ["mn_planner_grid"],
+      "single_source": true,
+      "description": "Presents the report's recommendations and conclusions for critical discussion and appraisal, with the aim of improving their impact and scalability. Identifies parliamentarians and other public officials ready to act, funding sources, and target countries selected to pilot an initial governance reform initiative. Next steps for drought governance reform will be discussed.",
+      "speakers": []
+    },
+    {
+      "id": "water-bankruptcy-cities",
+      "title": "Preventing water bankruptcy: cities, utilities and catchments on the front line of drought resilience",
+      "theme": "Urban water / utilities",
+      "start_time": "14:00",
+      "end_time": "15:30",
+      "venue_id": "met23",
+      "venue_confirmed": false,
+      "status": "unverified",
+      "sources": ["mn_planner_grid"],
+      "single_source": true,
+      "description": "Brings together local government, water supply and sanitation utilities, catchment organisations and development partners to discuss how coordinated action can prevent and manage water bankruptcy. Explores practical routes for cities and utilities through water and catchment cooperation and Water Operators Partnerships: peer learning, drought preparedness, nature-based and catchment-scale solutions, reducing water losses, and investment readiness.",
+      "speakers": []
+    },
+    {
+      "id": "idro-ribbon-cutting",
+      "title": "Official ribbon-cutting: International Drought Resilience Observatory (IDRO) Phase 2",
+      "theme": "Ceremonial / drought data",
+      "start_time": "13:00",
+      "end_time": "14:00",
+      "venue_id": "action_dome",
+      "venue_confirmed": false,
+      "status": "conflicted",
+      "sources": ["mn_planner_grid"],
+      "description": "Formal ribbon-cutting inaugurating the fully operational International Drought Resilience Observatory, Phase 2.",
+      "note": "Placement is disputed. The Mongolian grid puts this at 13:00-14:00 in the Action Dome. Both umbrella concept notes fold the ribbon-cutting into the 18:00 Closing Plenary while noting it 'could take place in a different venue'. The English planner shows a 14:00 'Ribbon-cutting IDRO (tbd)' in the Plenary column. Three placements, one event.",
+      "supersedes_base_event": "idro-ribbon-parliamentarians",
+      "speakers": []
+    },
+    {
+      "id": "idra-assembly",
+      "title": "IDRA Assembly and reception (members only)",
+      "theme": "Drought alliance governance",
+      "start_time": "18:00",
+      "end_time": "19:00",
+      "venue_id": "action_dome",
+      "venue_confirmed": false,
+      "status": "unverified",
+      "access": "closed - members only",
+      "sources": ["mn_planner_grid"],
+      "single_source": true,
+      "description": "The IDRA Secretariat convenes its members in the Assembly held every two years. The event gives members an opportunity to review progress and share experience and lessons learned. It brings together governments, international organizations, development partners, research institutions and other stakeholders, reinforcing IDRA's role as the global platform for cooperation on drought resilience.",
+      "note": "Runs in parallel with the Closing Plenary. Not a conflict - different venues - but a closed session, so it should not appear in a public 'attend this' listing without an access flag.",
+      "speakers": []
+    },
+    {
+      "id": "mongolia-escap-dust-initiative",
+      "title": "Launch of the Mongolia-ESCAP dust storm initiative",
+      "title_mn": "Монгол Улс болон НҮБ-ын Ази, Номхон далайн эдийн засаг, нийгмийн комисстой хамтран дэвшүүлж буй Шар шороон шуурганы санаачилгын нээлт",
+      "theme": "Sand and dust storms",
+      "start_time": "13:00",
+      "end_time": "14:30",
+      "venue_id": null,
+      "venue_confirmed": false,
+      "status": "unverified",
+      "sources": ["mn_delegation_plan"],
+      "single_source": true,
+      "reliability": "low",
+      "description": "Launch of a dust storm initiative proposed jointly by Mongolia and UNESCAP, led by the Minister of Environment and Climate Change.",
+      "note": "Appears only in the Mongolian delegation planning document, whose day labelling is internally inconsistent. The time slot overlaps the networking lunch and the IDRO ribbon-cutting. Confirm whether this is a separate event, or the same thing as the SDS high-level event, before listing it.",
+      "speakers": [
+        { "id": "escap-sandagochir", "name": "Ts. Sandag-Ochir", "name_mn": "Ц.Сандаг-Очир", "org": "Ministry of Environment and Climate Change", "country": "Mongolia", "title": "Minister", "status": "listed", "source": "mn_delegation_plan" }
+      ]
+    }
+  ],
+
+  "mongolian_delegation_participants": {
+    "note": "Names collected from Хурал.docx and the COP17_b7026405 files. These indicate which Mongolian officials are expected to speak, but the documents' day labelling is unreliable, so no session mapping is asserted here beyond what the documents literally say.",
+    "people": [
+      { "name_mn": "Н.Номтойбаяр", "name_en": "N. Nomtoibayar", "title_mn": "Монгол улсын Шадар сайд", "title_en": "Deputy Prime Minister of Mongolia", "recorded_role": "Opening remarks (09:00-10:00) and closing remarks (17:40-19:00) in the delegation planner" },
+      { "name_mn": "Ц.Сандаг-Очир", "name_en": "Ts. Sandag-Ochir", "title_mn": "Байгаль орчин, уур амьсгалын өөрчлөлтийн яамны сайд", "title_en": "Minister of Environment and Climate Change", "recorded_role": "Multiple slots including the Mongolia-ESCAP dust storm initiative launch" },
+      { "name_mn": "Ерөнхий сайд", "name_en": "Prime Minister", "title_en": "Prime Minister", "status": "not finalised", "recorded_role": "16:00-18:00 slot, marked 'эцэслэн батлагдаагүй' (not finalised)" },
+      { "name_mn": "Ш.Батбаяр", "name_en": "Sh. Batbayar", "recorded_role": "Wetlands high-level ministerial session (14:00-15:30)" },
+      { "name_mn": "Б.Мөнхтамир", "name_en": "B. Munkhtamir", "recorded_role": "Land-water-people style dialogue (16:00-17:30)" },
+      { "name_mn": "Ц.Идэрбат", "name_en": "Ts. Iderbat", "title_en": "Minister of Food, Agriculture and Light Industry", "recorded_role": "11:30-13:00 slot, with T. Jambaltseren" },
+      { "name_mn": "Т.Жамбалцэрэн", "name_en": "T. Jambaltseren", "title_mn": "ТНБТ", "recorded_role": "11:30-13:00 slot" }
+    ]
+  },
+
+  "corrections": [
+    {
+      "target": "events[ministerial-drought-resilience].speakers[md-battsetseg].name",
+      "current_value": "Batmunkh Battsetseg",
+      "alternative_value": "Батхүү Батцэцэг (Batkhuu Battsetseg)",
+      "alternative_source": "mn_cn_ministerial",
+      "action": "verify - do not silently pick one"
+    },
+    {
+      "target": "events[ministerial-drought-resilience].speakers[md-iderbat].name",
+      "current_value": "Iderbat Tsagaankhuu",
+      "mongolian_form": "Цагаанхүү Идэрбат",
+      "note": "Mongolian name order is surname-then-given-name. 'Цагаанхүү Идэрбат' and 'Iderbat Tsagaankhuu' are the same person with the order flipped for the English rendering. Choose one convention site-wide."
+    },
+    {
+      "target": "events[great-green-wall].expected_outcomes",
+      "addition": "The Mongolian umbrella note adds the PAGGW Project Preparation Fund as a named financing instrument alongside AfDB and other strategic partners.",
+      "source": "mn_umbrella_cn"
+    },
+    {
+      "target": "events[world-bank-water-forward]",
+      "addition": "Supports Water Forward's Scalable Solution 6 and the goal of delivering water security to 400 million people by 2030.",
+      "source": "mn_planner_grid"
+    }
+  ],
+
+  "i18n_mn": {
+    "day_overview": {
+      "title": "COP 17 усны өдрийн хөтөлбөр",
+      "aim": "COP17-ын хүрээнд Усны өдөр нь газар, усны нэгдсэн хандлагыг дэмжих, тэсвэрлэх чадавхын суурь болох газар усны уялдаа холбоог бэхжүүлэх замаар ган болон Элс, шороон шуурганы (SDS) асуудлыг шийдвэрлэх үйл ажиллагааг эрчимжүүлэх зорилготой.",
+      "themes": [
+        "Ган болон элс, шороон шуурганы үндэс болох газар–усны уялдаа холбоо",
+        "Байгальд суурилсан шийдэл (NBS), үүнд экосистемд суурилсан дасан зохицох арга хэмжээ (EBA)",
+        "Уур амьсгалд тэсвэртэй ус ба газрын системүүд",
+        "Газар–усны нэгдсэн менежмент болон гангийн тэсвэрлэх чадавхыг бэхжүүлэх механизмын санхүүжилт",
+        "Газар–усны уялдаа болон тэсвэрлэх чадавхын ач холбогдлыг нэмэгдүүлэх",
+        "Газар–усны уялдаа холбооны асуудлаарх салбар хоорондын яриа хэлэлцээг өргөжүүлэх"
+      ]
+    },
+    "opening-segment": {
+      "title": "Нээлтийн хэсэг",
+      "venue": "Нэгдсэн хуралдааны танхим",
+      "format": "Өндөр түвшний нэгдсэн нээлтийн хуралдаан",
+      "outcome": "Ган нь ус, газрын уялдаа холбоонд суурилсан нэгдсэн арга хэмжээ шаарддаг, дэлхийн хэмжээнд системийн эрсдэл болохыг улс төрийн түвшинд тодорхойлох."
+    },
+    "ministerial-drought-resilience": {
+      "title": "Ган гачгийн тэсвэрлэх чадавхын талаарх өндөр түвшний сайд нарын яриа хэлэлцээ",
+      "venue": "Нэгдсэн хуралдааны танхим",
+      "format": "Өндөр түвшний нэгдсэн хуралдаан",
+      "aim": "Ган гачгийн тэсвэрлэх чадавхын талаарх сайд нарын яриа хэлэлцээнд сайд нар болон төрийн өндөр албан тушаалтнууд оролцож, туршлага солилцох, тэргүүлэх чиглэлүүдийг тодорхойлох, гангийн тэсвэрлэх чадавхыг бэхжүүлэх үйл ажиллагаанд улс төрийн оролцоог эрчимжүүлэх зорилготой.",
+      "agenda": [
+        { "time": "10:00–10:10", "title": "Сайд нарын яриа хэлэлцээний нээлт болон мэндчилгээний үг" },
+        { "time": "10:10–10:30", "title": "Үндсэн илтгэл / Агуулгын илтгэл" },
+        { "time": "10:30–11:00", "title": "Сайд нарын илтгэл, байр сууриа илэрхийлэх" },
+        { "time": "11:00–12:30", "title": "Сайд нарын яриа хэлэлцээ" },
+        { "time": "12:30–12:50", "title": "Хэлэлцүүлгийн дүгнэлт болон гол мессежүүд" },
+        { "time": "12:50–13:00", "title": "Хаалтын үг" }
+      ]
+    },
+    "networking-lunch": {
+      "title": "Танилцах өдрийн зоог & Түншлэлийн форум — “Шийдлүүдийг хамтдаа өргөжүүлэх нь”",
+      "format": "Танилцах уулзалт, түншлэлийн хэлэлцүүлэг болон санхүүжүүлэгч талуудын дугуй ширээний уулзалт"
+    },
+    "rgdrp-assembly": {
+      "title": "Риядын Дэлхийн Гангийн Тэсвэрлэх Чадавхын Түншлэлийн (RGDRP) анхдугаар Ассамблей",
+      "venue": "23 дугаар өрөө",
+      "summary": "Түншүүдийн анхдугаар Ассамблейд сайд нар, олон улсын байгууллагуудын удирдлагууд, хөгжлийн санхүүгийн байгууллагууд, техникийн байгууллагууд, хувийн хэвшлийн төлөөлөгчид болон бүртгэлтэй түншүүд нэгдэн оролцож хамтын ажиллагааг ахиулахад чиглэнэ. RGDRP санг албан ёсоор зарлаж, бүртгэлтэй түншүүдийн жагсаалтыг танилцуулна."
+    },
+    "great-green-wall": {
+      "title": "Африкийн Холбооны Их Ногоон Хана (AUGGWI) санаачилгын цар хүрээг тивийн түвшний уялдаа, интеграцчилал болон стратеги (2024–2034)-ийг хэрэгжүүлэх замаар өргөжүүлэх нь",
+      "venue": "21 дүгээр өрөө",
+      "format": "Өндөр түвшний хөрөнгө оруулалтын дугуй ширээний уулзалт"
+    },
+    "wetlands-ministerial": {
+      "title": "Виктория хүрхрээнээс Улаанбаатар хүртэл: газар, усны нэгдсэн тэсвэрлэх чадавхыг хангах үндэс болсон намгархаг газар",
+      "summary": "Ус намгархаг газрын доройтол дэлхийн хэмжээнд эрчимжиж байна. 1970 оноос хойш ойролцоогоор 411 сая га намгархаг газар буюу дэлхийн нийт намгархаг газрын 22 орчим хувь нь алдагдсан бөгөөд жил бүр 0.52 хувийн бууралт үргэлжилж байна. Үлдэж буй намгархаг газрын ойролцоогоор 25 хувь нь экологийн хувьд дорой нөхцөлд байна.",
+      "agenda": [
+        { "time": "14:00–14:05", "title": "Видео танилцуулга / бичлэг үзүүлэх хэсэг" },
+        { "time": "14:05–14:15", "title": "Мэндчилгээний үг" },
+        { "time": "14:15–14:30", "title": "Үндсэн илтгэл" },
+        { "time": "14:30–15:10", "title": "Хэлэлцүүлэг: Ган гачгийн тэсвэрлэх чадавхыг бэхжүүлэх, уур амьсгалын өөрчлөлтөд дасан зохицох байгалийн дэд бүтэц болох ус намгархаг газар" },
+        { "time": "15:10–15:25", "title": "Асуулт, хариулт" },
+        { "time": "15:25–15:30", "title": "Хаалтын үг" }
+      ]
+    },
+    "drif-launch": {
+      "title": "Ган гачгийн тэсвэрлэх чадавхыг дэмжих хөрөнгө оруулалтын механизм (DRIF) албан ёсны нээлт",
+      "subtitle": "Ган гачгийн тэсвэрлэх чадавх, усны аюулгүй байдал, газрын доройтлыг бууруулах үйл ажиллагааны санхүүжилтийг эрчимжүүлэх нь",
+      "venue": "23 дугаар танхим",
+      "format": "Өндөр түвшний хөрөнгө оруулалтыг нэмэгдүүлэх дугуй ширээний уулзалт, хуралдааны нээлт",
+      "audience": "Сайд нар, олон талт хөгжлийн банкууд, санхүүгийн байгууллагууд, институцийн хөрөнгө оруулагчид, буяны байгууллагууд, даатгалын байгууллагууд болон хувийн хэвшлийн удирдагчид",
+      "aim": "Ган гачгийн тэсвэрлэх чадавхыг бэхжүүлэх, газар усны нэгдсэн нөхөн сэргээлтийг дэмжихэд чиглэсэн хөрөнгө оруулалт болон стратегийн түншлэлийг нэмэгдүүлэх зорилгоор DRIF-ийг хурдасгах санхүүжилтийн платформ болгон албан ёсоор нээн танилцуулна.",
+      "organizers": "НҮБ-ын Цөлжилттэй тэмцэх конвенц (UNCCD), Люксембургийн Засгийн газар",
+      "topics": [
+        "Газрын нөхөн сэргээлт болон ган гачигт тэсвэртэй байдлыг дэмжих холимог санхүүжилтийн (blended finance) механизмыг өргөжүүлэх",
+        "Эрсдэлийн даатгал болон ган гачгийн бонд (drought bonds) зэрэг санхүүгийн хэрэгслийг хөгжүүлэх",
+        "Газрын болон усны нөөцийн нөхөн сэргээлтэд хувийн хэвшлийн хөрөнгө оруулалтыг нэмэгдүүлэх",
+        "Ган гачигт өртөмтгий газар нутаг болон усны хомсдолтой бүсүүдэд эрсдэлийг бууруулах хөрөнгө оруулалт хийх",
+        "Засгийн газрууд, олон талт хөгжлийн банкууд (MDBs), хувийн хэвшил болон буяны байгууллагуудын хоорондын санхүүгийн түншлэлийг бэхжүүлэх",
+        "Хөрөнгө оруулалт татахад бэлэн төсөл, хөтөлбөрийн багцыг (investment-ready pipeline) бүрдүүлж хөгжүүлэх"
+      ],
+      "agenda": [
+        { "duration": "5 мин", "title": "Нээлтийн үг", "speaker": "Люксембургийн Тусгай элч (баталгаажуулна)" },
+        { "duration": "20 мин", "title": "DRIF-ийн албан ёсны нээлт", "speaker": "Andrea Meza, UNCCD-ийн Гүйцэтгэх нарийн бичгийн даргын орлогч (баталгаажуулна); DRIF-ийн сангийн менежерийг зарлах" },
+        { "duration": "25 мин", "title": "Амлалт, дэмжлэгийн мэдэгдэл", "speaker": "Люксембургийн Элчин сайд; Нильс Аннен, ХБНГУ; Дэлхийн Байгаль орчны Сан (GEF); Азийн хөгжлийн банк (ADB) — бүгд баталгаажуулна" },
+        { "duration": "5 мин", "title": "Улс орны байр суурь", "speaker": "IDRA-ийн Удирдах хорооны гишүүн, Сенегалын төлөөлөгч (баталгаажуулна)" },
+        { "duration": "5 мин", "title": "Хаалтын үг", "speaker": "COP17-ийн даргалагч тал" }
+      ]
+    },
+    "unesco-land-water-people": {
+      "title": "Газар–Ус–Хүн сэдэвт өндөр түвшний хэлэлцүүлэг: Шинжлэх ухаан, бодлого, хэрэгжилтийг уялдуулах",
+      "venue": "MET 24 өрөө",
+      "aim": "Энэхүү хэлэлцүүлэг нь нэр хүнд бүхий эрдэмтэд, засгийн газар болон олон улсын байгууллагуудын өндөр түвшний төлөөлөгчдийг цуглуулж, газрын доройтол болон усны нэгдсэн менежментийн харилцан хамааралтай асуудлуудын талаар санал солилцохын зэрэгцээ нэгдсэн арга хандлагыг дэмжих зорилготой.",
+      "expected_outcome": "Энэхүү өндөр түвшний хэлэлцүүлгээс боловсруулсан зөвлөмжүүдийг 2026 оны 12 дугаар сард болох НҮБ-ын Усны бага хурлын үеэр цаашид дэмжин баталгаажуулж, 2027 оны Дэлхийн Усны 11 дүгээр Форум зэрэг усны чиглэлийн бусад томоохон санаачилгаар дамжуулан ахиулна.",
+      "agenda_warning": "Мongolian source table times are erroneous (see data issue mn_unesco_table_time_error). Do not render the Mongolian times."
+    },
+    "sds-high-level": {
+      "title": "Элс, шороон шуурганы (SDS) асуудлаарх өндөр түвшний тусгай арга хэмжээ",
+      "venue": "Үйл ажиллагааны хөтөлбөрийн танхим (Action Dome)",
+      "format": "Дугуй ширээний хэлэлцүүлэг + панел хэлэлцүүлэг",
+      "key_questions": [
+        "Хүний үйл ажиллагаанаас үүдэлтэй SDS эх үүсвэрийн менежментийг багтаасан элс, шороон шуурганы нөлөөллийг бууруулахад хөрөнгө оруулахын ач холбогдол юу вэ?",
+        "Санхүүжилт болон бусад нөөцийг хүртээмжтэй болгох нөхцөлийг хэрхэн бүрдүүлэх вэ?",
+        "Одоогоор ямар боломжит шийдлүүд байна вэ? Санхүүжилт болон хэрэгжилтийн зөрүүг арилгахын тулд юу хийх шаардлагатай вэ?"
+      ],
+      "agenda": [
+        { "duration": "10 минут", "title": "Өндөр түвшний нээлт — COP17-ийн даргалагч тал (3 мин), НҮБ-ын Ерөнхий нарийн бичгийн даргын төлөөлөгч USG (3 мин), UNCCD-ын төлөөлөл (3 мин)" },
+        { "duration": "10 минут", "title": "Гол илтгэл — Нөлөөлөлд өртсөн орон нутгийн иргэдийн дуу хоолой (5 мин), видео танилцуулга (2 мин)" },
+        { "duration": "40 минут", "title": "Дугуй ширээний хэлэлцүүлэг — Амлалт ба зорилтын түвшин" },
+        { "duration": "25 минут", "title": "Панел хэлэлцүүлэг — Бодит нөхцөл байдал, тулгамдсан саад бэрхшээл ба шийдэл" },
+        { "duration": "5 минут", "title": "Дүгнэлт ба хаалтын үг" }
+      ]
+    },
+    "undrr-water-disasters": {
+      "title": "Усны болон түүнтэй холбоотой гамшгийн эрсдэлийг удирдах нь: Тэсвэртэй ирээдүйн төлөө",
+      "summary": "Энэхүү арга хэмжээ нь эрсдэлийг тооцсон төлөвлөлт, байгальд түшиглэсэн шийдэл, газар–ус–экосистемийн нэгдсэн арга хандлага нь тэсвэрлэх чадавхыг хэрхэн бэхжүүлж, ус болон хүнсний аюулгүй байдлыг сайжруулж, хөрөнгө оруулалтад бэлэн дасан зохицох болон хөгжлийн шийдлүүдийг дэмжиж болохыг харуулна."
+    },
+    "iwmi-land-restoration": {
+      "title": "Усны тэсвэрлэх чадавхыг нэмэгдүүлэхэд чиглэсэн газрын нөхөн сэргээлт",
+      "summary": "Тус арга хэмжээ нь шинжлэх ухаанд суурилсан шийдэл, түншлэл, хөрөнгө оруулалтыг нэмэгдүүлэх замаар гангийн эрсдэлийг урьдчилан удирдах, бэлтгэл хангах, тэсвэрлэх чадавхыг бэхжүүлэх чиглэлээр хэрэгжиж буй шинэ санаачилгуудын сургамж, туршлагыг хуваалцана."
+    },
+    "un-water-connector": {
+      "title": "Ус нь холбогч хүчин зүйл: UNCCD COP17-оос НҮБ-ын 2026 оны Усны бага хурал хүртэлх хамтын ажиллагааны эрчийг бэхжүүлэх нь"
+    },
+    "world-bank-water-forward": {
+      "title": "Ус ирээдүй рүү: Ган гачигт тэсвэртэй байдлыг хангах хөрөнгө оруулалтыг өргөн хүрээнд нэмэгдүүлэх нь",
+      "summary": "Энэхүү хуралдаанаар илүү олон улс орон, түнш байгууллага, хувийн хэвшлийн хөрөнгө оруулагчдын оролцоог нэмэгдүүлж, Water Forward хөтөлбөрийн 6 дугаар шийдлийг хэрэгжүүлэх замаар 2030 он гэхэд 400 сая хүнийг усны аюулгүй байдлаар хангах зорилтыг хэрэгжүүлэхэд дэмжлэг үзүүлнэ."
+    },
+    "cgiar-agri-water": {
+      "title": "Ган гачгийн тэсвэрлэх чадавх болон хүнсний аюулгүй байдлыг бэхжүүлэхэд чиглэсэн хөдөө аж ахуйн усны менежментийн шинэчлэл"
+    },
+    "holistic-drought-management": {
+      "title": "Ган гачгийн менежментийн талаарх UNCCD-ийн цогц хандлага",
+      "summary": "Энэхүү арга хэмжээ нь бодлого, төлөвлөлтөөс эхлээд мэдлэг, санхүүжилт, зах зээлийн механизм хүртэл гангийн эрсдэлийн удирдлагад чиглэсэн төрөл бүрийн санаачилга, хэрэгсэл, түншлэлээр дамжуулан UNCCD-ийн ган гачгийн тэсвэрлэх чадавхыг бэхжүүлэх цогц арга хандлагыг танилцуулна."
+    },
+    "governance-reform-report": {
+      "title": "Ган гачгийн тэсвэрлэх чадавхыг бэхжүүлэхэд чиглэсэн засаглалын шинэчлэлийн боломж болон түүнийг хэрэгжүүлэх арга хэрэгслийн талаарх тайланг танилцуулах арга хэмжээ"
+    },
+    "water-bankruptcy-cities": {
+      "title": "Усны хомсдлоос сэргийлэх нь: Хотууд, усны хангамжийн байгууллага болон ус хураах сав газрууд ган гачгийн тэсвэрлэх чадавхын тэргүүн эгнээнд"
+    },
+    "idro-ribbon-cutting": {
+      "title": "Олон улсын ган гачгийн тэсвэрлэх чадавхын ажиглалтын төв (IDRO, II үе шат)-ийн албан ёсны нээлтийн тууз хайчлах арга хэмжээ"
+    },
+    "idra-assembly": {
+      "title": "Олон улсын ган гачгийн тэсвэрлэх чадавхын холбоо (IDRA) нэгдсэн хуралдаан болон хүлээн авалт",
+      "access_note": "Гишүүдэд зориулсан хаалттай хуралдаан"
+    },
+    "closing-plenary": {
+      "title": "Өндөр түвшний хаалтын нэгдсэн хуралдаан",
+      "venue": "Нэгдсэн хуралдааны танхим",
+      "key_moments": [
+        "Усны өдрийн үр дүнг (Water Day Outcome Declaration) танилцуулах",
+        "RGDRP болон холбогдох санаачилгуудын хүрээнд шинэ түншлэл, хөрөнгө оруулалт, бодлогын амлалтуудыг зарлах",
+        "IDRO тууз хайчлах ёслол зохион байгуулж, IDRO-ийн 2-р үе шатыг албан ёсоор эхлүүлж буйг зарлах",
+        "UNCCD-ийн удирдлагын хаалтын үг"
+      ]
+    },
+    "media-briefing": {
+      "title": "Хэвлэл мэдээлэл, харилцаа холбооны мэдээллийн уулзалт",
+      "format": "Хэвлэлийн бага хурал"
+    }
+  }
+}

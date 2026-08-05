@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* Surfaces — aqua blue, a step brighter than the poster's teal */
+  --color-cop-deep: #0d4a5e;
+  --color-cop-base: #12586e;
+  --color-cop-panel: #17667e;
+  --color-cop-raised: #1e7691;
+  --color-cop-line: #2c8ca9;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  /* Brand */
+  --color-cop-cyan: #4bb8c9;
+  --color-cop-cyan-soft: #7fd2de;
+  --color-cop-band: #5ec4d1;
+  --color-cop-sand: #e9b45a;
+
+  /* Zones */
+  --color-zone-a: #3aa9bd;
+  --color-zone-b: #3b7fb4;
+  --color-zone-c: #b8564b;
+  --color-zone-d: #3d8f74;
+
+  /* Text */
+  --color-cop-ink: #eaf6f8;
+  --color-cop-muted: #9dc2cb;
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-cop-deep);
+  color: var(--color-cop-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* The wave band that runs along the bottom of the printed map */
+.cop-wave {
+  background-color: var(--color-cop-band);
+  --cop-wave-src: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 16'%3E%3Cpath d='M0 12c8 0 8-8 16-8s8 8 16 8 8-8 16-8 8 8 16 8' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
+  -webkit-mask-image: var(--cop-wave-src);
+  mask-image: var(--cop-wave-src);
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-size: 64px 100%;
+  mask-size: 64px 100%;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-cop-raised);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cop-line);
 }

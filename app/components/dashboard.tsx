@@ -1,0 +1,241 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Image from "next/image";
+import { useNow } from "@/lib/use-now";
+import {
+  buildSessions,
+  dashboardSettingsOf,
+  metaOf,
+  speakerName,
+  type Language,
+  type ProgramData,
+} from "@/lib/program";
+import { AgendaList } from "./agenda-list";
+import { SessionBody } from "./session-body";
+import { useEdit } from "./edit-context";
+import { EditableText } from "./editable";
+
+/**
+ * The programme dashboard. The same component serves the public site and the
+ * admin route; under /admin an `EditProvider` turns every string on screen
+ * into an editable one.
+ */
+export function Dashboard({ data }: { data: ProgramData }) {
+  const [query, setQuery] = useState("");
+  const [pickedId, setPickedId] = useState<string | null>(null);
+  const [pickedLang, setPickedLang] = useState<Language | null>(null);
+  const now = useNow();
+  const { enabled, patchEvent, patchSetting, createEvent, deleteEvent } =
+    useEdit();
+
+  const settings = dashboardSettingsOf(data);
+  const meta = metaOf(data);
+  const lang: Language = pickedLang ?? settings.defaultLanguage;
+
+  const sessions = useMemo(() => buildSessions(data, lang), [data, lang]);
+
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return sessions.filter((session) => {
+      if (!q) return true;
+      const e = session.event;
+      return [
+        e.title,
+        session.mn?.title ?? "",
+        e.subtitle ?? "",
+        e.theme,
+        e.aim ?? "",
+        e.description ?? "",
+        session.roomName,
+        session.blockLabel,
+        ...(e.organizers ?? []),
+        ...e.speakers.map(
+          (s) => `${speakerName(s)} ${s.org ?? ""} ${s.title ?? ""}`,
+        ),
+      ]
+        .join(" ")
+        .toLowerCase()
+        .includes(q);
+    });
+  }, [sessions, query]);
+
+  // Fall back to the first visible session so the detail pane is never blank.
+  const selected = visible.find((s) => s.id === pickedId) ?? visible[0] ?? null;
+
+  return (
+    <div className="flex min-h-full flex-col">
+      <header className="sticky top-0 z-30 border-b border-cop-line/30 bg-cop-deep/95 backdrop-blur">
+        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 lg:px-6">
+          <div className="flex items-center gap-3">
+            <Image
+              src="/cop17-logo.webp"
+              alt={`${meta.conference} ${meta.location}`}
+              width={875}
+              height={307}
+              priority
+              className="h-11 w-auto rounded-lg bg-white p-1.5"
+            />
+            <div className="leading-tight">
+              <p className="text-[11px] font-semibold tracking-[0.18em] text-cop-cyan uppercase">
+                <EditableText
+                  value={settings.headerKicker}
+                  placeholder="Kicker"
+                  onSave={(next) =>
+                    patchSetting("dashboard", { headerKicker: next })
+                  }
+                />
+              </p>
+              <h1 className="text-lg font-bold">
+                <EditableText
+                  value={settings.headerTitle}
+                  placeholder="Site title"
+                  onSave={(next) =>
+                    patchSetting("dashboard", { headerTitle: next })
+                  }
+                />
+              </h1>
+            </div>
+          </div>
+
+          <div className="ml-auto flex items-center gap-3">
+            {settings.showLanguageSwitch && (
+              <div
+                className="flex items-center gap-1 rounded-full border border-cop-line/40 p-1"
+                role="group"
+                aria-label="Language"
+              >
+                {(["en", "mn"] as Language[]).map((code) => (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => setPickedLang(code)}
+                    aria-pressed={lang === code}
+                    className={`rounded-full px-2.5 py-1 text-xs font-bold uppercase transition-colors ${
+                      lang === code
+                        ? "bg-cop-cyan text-cop-deep"
+                        : "text-cop-muted hover:text-cop-ink"
+                    }`}
+                  >
+                    {code}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <label className="relative">
+              <span className="sr-only">Search the programme</span>
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={settings.searchPlaceholder}
+                className="w-56 rounded-full border border-cop-line/40 bg-cop-base px-4 py-2 text-sm placeholder:text-cop-muted/70 focus:border-cop-cyan focus:outline-none md:w-72"
+              />
+            </label>
+            {settings.showClock && (
+              <p className="hidden text-right text-sm leading-tight sm:block">
+                <span className="block font-bold tabular-nums">
+                  {now
+                    ? now.toLocaleTimeString([], {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })
+                    : "--:--"}
+                </span>
+                <span className="block text-[11px] text-cop-muted">
+                  local time
+                </span>
+              </p>
+            )}
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-5 lg:px-6">
+        <div className="flex flex-col gap-5 lg:flex-row">
+          <section className="lg:sticky lg:top-[4.75rem] lg:h-[calc(100vh-6.5rem)] lg:w-[420px] lg:shrink-0">
+            <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-cop-line/30 bg-cop-base/60">
+              <header className="border-b border-cop-line/30 px-4 py-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  <h2 className="text-base font-bold">Programme</h2>
+                  <span className="text-xs text-cop-muted tabular-nums">
+                    {visible.length} session{visible.length === 1 ? "" : "s"}
+                  </span>
+                  {enabled && (
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const id = await createEvent();
+                        if (id) setPickedId(null);
+                      }}
+                      className="ml-auto rounded-full bg-cop-cyan px-3 py-1 text-xs font-bold text-cop-deep"
+                    >
+                      + Session
+                    </button>
+                  )}
+                </div>
+              </header>
+
+              <div className="min-h-0 flex-1 overflow-y-auto">
+                <AgendaList
+                  sessions={visible}
+                  lang={lang}
+                  now={now}
+                  selectedSessionId={selected?.id ?? null}
+                  onSelectSession={setPickedId}
+                  groupByBlock={!query}
+                />
+              </div>
+            </div>
+          </section>
+
+          <section className="min-w-0 flex-1">
+            {selected ? (
+              <div className="overflow-hidden rounded-2xl border border-cop-line/30 bg-cop-base/60">
+                {enabled && (
+                  <div className="flex items-center gap-2 border-b border-cop-line/30 bg-cop-panel/40 px-4 py-1.5 text-xs">
+                    <span className="text-cop-muted">
+                      {selected.event.published
+                        ? "Live on the public site"
+                        : "Draft — hidden from the public site"}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        patchEvent(selected.event._id, {
+                          published: !selected.event.published,
+                        })
+                      }
+                      className="ml-auto font-semibold text-cop-cyan hover:underline"
+                    >
+                      {selected.event.published ? "Unpublish" : "Publish"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        deleteEvent(selected.event._id, selected.title)
+                      }
+                      className="font-semibold text-[#e08a80] hover:underline"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                )}
+                <SessionBody
+                  session={selected}
+                  lang={lang}
+                  now={now}
+                  data={data}
+                />
+              </div>
+            ) : (
+              <div className="flex h-64 items-center justify-center rounded-2xl border border-cop-line/30 bg-cop-base/60 text-sm text-cop-muted">
+                No session matches the current filters.
+              </div>
+            )}
+          </section>
+        </div>
+      </main>
+    </div>
+  );
+}
