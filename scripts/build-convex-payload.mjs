@@ -75,6 +75,59 @@ function clean(object) {
   return out;
 }
 
+const firstTime = (text) => text?.match(/\d{1,2}:\d{2}/)?.[0] ?? null;
+const minutesIn = (text) => {
+  const digits = text?.match(/\d+/)?.[0];
+  return digits ? Number(digits) : null;
+};
+
+/**
+ * The overlay records the Mongolian running order as its own list. Fold each
+ * row into the English row it belongs to, so a session has one running order
+ * carrying both languages. Rows are matched by start time, then by position
+ * when the two lists are the same length; leftovers become Mongolian-only rows.
+ */
+function mergeAgenda(agenda, mnRows) {
+  const merged = agenda.map((item) => ({ ...item }));
+  const used = new Set();
+  const leftovers = [];
+  const sameShape = merged.length === mnRows.length;
+
+  mnRows.forEach((row, index) => {
+    const time = firstTime(row.time);
+    let target = time
+      ? merged.findIndex(
+          (item, i) => !used.has(i) && firstTime(item.start_time) === time,
+        )
+      : -1;
+    if (target < 0 && sameShape && !used.has(index)) target = index;
+
+    if (target < 0) {
+      leftovers.push(row);
+      return;
+    }
+
+    used.add(target);
+    merged[target].title_mn = row.title;
+    if (row.speaker) merged[target].speaker_mn = row.speaker;
+  });
+
+  for (const row of leftovers) {
+    merged.push(
+      clean({
+        order: merged.length + 1,
+        start_time: firstTime(row.time),
+        duration_minutes: minutesIn(row.duration),
+        title: "",
+        title_mn: row.title,
+        speaker_mn: row.speaker,
+      }),
+    );
+  }
+
+  return merged;
+}
+
 function buildEvent(event, fromOverlayOnly, order, now) {
   const slot = overlay.schedule[event.id];
   const recommended = slot?.recommended;
@@ -96,6 +149,11 @@ function buildEvent(event, fromOverlayOnly, order, now) {
   const { id, start_time: _s, end_time: _e, venue_id: _v, superseded, ...rest } =
     event;
 
+  // The Mongolian running order moves into the agenda rows themselves.
+  const { agenda: mnAgendaRows, ...mnRest } = overlay.i18n_mn[id] ?? {};
+  const mnStrings =
+    overlay.i18n_mn[id] && Object.keys(mnRest).length > 0 ? mnRest : undefined;
+
   const doc = clean({
     ...rest,
     eventId: id,
@@ -106,7 +164,10 @@ function buildEvent(event, fromOverlayOnly, order, now) {
     venue_id,
     venue_confirmed: event.venue_confirmed ?? false,
     block_id: block?.id ?? null,
-    mn: overlay.i18n_mn[id],
+    agenda: mnAgendaRows
+      ? mergeAgenda(event.agenda ?? [], mnAgendaRows)
+      : event.agenda,
+    mn: mnStrings,
     confidence: slot?.confidence ?? null,
     rationale: slot?.rationale,
     venue_source: slot?.venue_source,

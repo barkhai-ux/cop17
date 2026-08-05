@@ -16,10 +16,14 @@ const nullableNumber = v.optional(v.union(v.number(), v.null()));
 
 const titledPoint = v.object({
   title: v.optional(v.string()),
+  title_mn: v.optional(v.string()),
   heading: v.optional(v.string()),
+  heading_mn: v.optional(v.string()),
   label: v.optional(v.string()),
   description: v.optional(v.string()),
+  description_mn: v.optional(v.string()),
   points: v.optional(v.array(v.string())),
+  points_mn: v.optional(v.array(v.string())),
 });
 
 const contact = v.object({
@@ -44,13 +48,18 @@ const speaker = v.object({
   confidence: v.optional(v.string()),
 });
 
+/** One row of the running order, in both languages. */
 const agendaItem = v.object({
   order: v.number(),
   start_time: nullableString,
   end_time: nullableString,
   duration_minutes: nullableNumber,
   title: v.string(),
+  title_mn: v.optional(v.string()),
   description: v.optional(v.string()),
+  description_mn: v.optional(v.string()),
+  speaker: v.optional(v.string()),
+  speaker_mn: v.optional(v.string()),
   moderator_note: v.optional(v.string()),
 });
 
@@ -65,24 +74,46 @@ const scheduleVariant = v.object({
   status: v.optional(v.string()),
 });
 
-/** Verbatim Mongolian wording. Missing fields fall back to English, never MT. */
+/**
+ * Verbatim Mongolian wording, one key per translatable event field. Missing
+ * fields fall back to English and are marked as such — never machine
+ * translated. `summary` is the counterpart of the event's `description`;
+ * every other key carries the same name as the field it translates.
+ */
 const mnStrings = v.object({
   title: v.optional(v.string()),
   subtitle: v.optional(v.string()),
+  theme: v.optional(v.string()),
   venue: v.optional(v.string()),
   format: v.optional(v.string()),
+  access: v.optional(v.string()),
   aim: v.optional(v.string()),
   summary: v.optional(v.string()),
+  focus: v.optional(v.string()),
   outcome: v.optional(v.string()),
   expected_outcome: v.optional(v.string()),
   audience: v.optional(v.string()),
   organizers: v.optional(v.string()),
+  embedded_moment: v.optional(v.string()),
+  idro_note: v.optional(v.string()),
+  delegations_note: v.optional(v.string()),
+  note: v.optional(v.string()),
   topics: v.optional(v.array(v.string())),
   themes: v.optional(v.array(v.string())),
   key_questions: v.optional(v.array(v.string())),
   key_moments: v.optional(v.array(v.string())),
+  key_elements: v.optional(v.array(v.string())),
+  key_partners: v.optional(v.array(v.string())),
+  background_points: v.optional(v.array(v.string())),
+  objectives: v.optional(v.array(v.string())),
+  expected_outcomes: v.optional(v.array(v.string())),
+  guiding_questions: v.optional(v.array(v.string())),
+  focus_areas: v.optional(v.array(v.string())),
+  features: v.optional(v.array(v.string())),
+  idro_case_studies: v.optional(v.array(v.string())),
   access_note: v.optional(v.string()),
   agenda_warning: v.optional(v.string()),
+  /** Superseded by `agenda[].title_mn`; kept so pre-merge documents still load. */
   agenda: v.optional(
     v.array(
       v.object({

@@ -10,6 +10,7 @@
 
 import type * as admin from "../admin.js";
 import type * as auth from "../auth.js";
+import type * as migrations from "../migrations.js";
 import type * as model_auth from "../model/auth.js";
 import type * as model_program from "../model/program.js";
 import type * as public_ from "../public.js";
@@ -24,6 +25,7 @@ import type {
 declare const fullApi: ApiFromModules<{
   admin: typeof admin;
   auth: typeof auth;
+  migrations: typeof migrations;
   "model/auth": typeof model_auth;
   "model/program": typeof model_program;
   public: typeof public_;

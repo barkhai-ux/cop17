@@ -25,6 +25,8 @@ export function Dashboard({ data }: { data: ProgramData }) {
   const [query, setQuery] = useState("");
   const [pickedId, setPickedId] = useState<string | null>(null);
   const [pickedLang, setPickedLang] = useState<Language | null>(null);
+  /** Site-map marker number of the zone being shown, or null for all of them. */
+  const [zone, setZone] = useState<number | null>(null);
   const now = useNow();
   const { enabled, patchEvent, patchSetting, createEvent, deleteEvent } =
     useEdit();
@@ -35,9 +37,25 @@ export function Dashboard({ data }: { data: ProgramData }) {
 
   const sessions = useMemo(() => buildSessions(data, lang), [data, lang]);
 
+  /** The parts of the venue sessions happen in, with how busy each one is. */
+  const zones = useMemo(() => {
+    const counts = new Map<number, number>();
+    for (const session of sessions) {
+      if (!session.venue) continue;
+      counts.set(
+        session.venue.number,
+        (counts.get(session.venue.number) ?? 0) + 1,
+      );
+    }
+    return data.venues
+      .filter((venue) => counts.has(venue.number))
+      .map((venue) => ({ venue, count: counts.get(venue.number) ?? 0 }));
+  }, [sessions, data.venues]);
+
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     return sessions.filter((session) => {
+      if (zone !== null && session.venue?.number !== zone) return false;
       if (!q) return true;
       const e = session.event;
       return [
@@ -58,7 +76,7 @@ export function Dashboard({ data }: { data: ProgramData }) {
         .toLowerCase()
         .includes(q);
     });
-  }, [sessions, query]);
+  }, [sessions, query, zone]);
 
   // Fall back to the first visible session so the detail pane is never blank.
   const selected = visible.find((s) => s.id === pickedId) ?? visible[0] ?? null;
@@ -149,11 +167,59 @@ export function Dashboard({ data }: { data: ProgramData }) {
             )}
           </div>
         </div>
+
+        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-1.5 px-4 pb-2.5 lg:px-6">
+          <span className="mr-1 text-[10px] font-semibold tracking-[0.14em] text-cop-muted uppercase">
+            Zones
+          </span>
+
+          <button
+            type="button"
+            onClick={() => setZone(null)}
+            aria-pressed={zone === null}
+            className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
+              zone === null
+                ? "border-cop-cyan bg-cop-cyan text-cop-deep"
+                : "border-cop-line/40 text-cop-muted hover:border-cop-cyan/60 hover:text-cop-ink"
+            }`}
+          >
+            All
+            <span className="ml-1.5 tabular-nums opacity-70">
+              {sessions.length}
+            </span>
+          </button>
+
+          {zones.map(({ venue, count }) => {
+            const active = zone === venue.number;
+            return (
+              <button
+                key={venue.number}
+                type="button"
+                onClick={() => setZone(active ? null : venue.number)}
+                aria-pressed={active}
+                title={venue.rooms ?? venue.note ?? undefined}
+                className={`flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  active
+                    ? "border-cop-cyan bg-cop-cyan text-cop-deep"
+                    : "border-cop-line/40 text-cop-muted hover:border-cop-cyan/60 hover:text-cop-ink"
+                }`}
+              >
+                <span
+                  className="size-2 rounded-full"
+                  style={{ backgroundColor: venue.color }}
+                  aria-hidden
+                />
+                {lang === "mn" ? venue.nameMn : (venue.mapLabel ?? venue.name)}
+                <span className="tabular-nums opacity-70">{count}</span>
+              </button>
+            );
+          })}
+        </div>
       </header>
 
       <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-5 lg:px-6">
         <div className="flex flex-col gap-5 lg:flex-row">
-          <section className="lg:sticky lg:top-[4.75rem] lg:h-[calc(100vh-6.5rem)] lg:w-[420px] lg:shrink-0">
+          <section className="lg:sticky lg:top-[6.5rem] lg:h-[calc(100vh-8.25rem)] lg:w-[420px] lg:shrink-0">
             <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-cop-line/30 bg-cop-base/60">
               <header className="border-b border-cop-line/30 px-4 py-3">
                 <div className="flex flex-wrap items-center gap-3">

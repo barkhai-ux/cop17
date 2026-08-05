@@ -10,7 +10,7 @@ function AdminBar() {
   const onData = usePathname().startsWith("/admin/data");
 
   return (
-    <div className="sticky top-0 z-40 flex items-center gap-3 bg-cop-cyan px-4 py-1.5 text-xs font-semibold text-cop-deep lg:px-6">
+    <div className="flex items-center gap-3 bg-cop-cyan px-4 py-1.5 text-xs font-semibold text-cop-deep lg:px-6">
       <span>{onData ? "Editing data tables" : "Editing — click any text"}</span>
       <Link
         href={onData ? "/admin" : "/admin/data/rooms"}

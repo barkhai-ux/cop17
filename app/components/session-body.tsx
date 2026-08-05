@@ -153,9 +153,11 @@ function RemoveButton({
 
 function TitledPoints({
   items,
+  isMn,
   onSave,
 }: {
   items: TitledPoint[];
+  isMn: boolean;
   onSave: (next: TitledPoint[] | undefined) => void;
 }) {
   const { enabled } = useEdit();
@@ -168,7 +170,12 @@ function TitledPoints({
   return (
     <ul className="grid gap-2 sm:grid-cols-2">
       {items.map((item, index) => {
+        // A source uses either `title` or `heading`; keep whichever it chose.
         const headingKey = item.heading !== undefined ? "heading" : "title";
+        const headingMnKey =
+          headingKey === "heading" ? "heading_mn" : "title_mn";
+        const points = isMn ? (item.points_mn ?? item.points) : item.points;
+
         return (
           <li key={index} className="rounded-lg bg-cop-panel/50 p-3">
             <p className="flex items-start gap-2 text-sm font-semibold">
@@ -176,10 +183,15 @@ function TitledPoints({
                 <span className="mr-1.5 text-cop-cyan">({item.label})</span>
               )}
               <span className="min-w-0 flex-1">
-                <EditableText
-                  value={item.title ?? item.heading}
+                <Bilingual
+                  en={item.title ?? item.heading}
+                  mn={item.title_mn ?? item.heading_mn}
+                  isMn={isMn}
                   placeholder="Heading"
-                  onSave={(next) => patch(index, { [headingKey]: next })}
+                  saveEn={(next) => patch(index, { [headingKey]: next })}
+                  saveMn={(next) =>
+                    patch(index, { [headingMnKey]: next || undefined })
+                  }
                 />
               </span>
               <RemoveButton
@@ -187,35 +199,80 @@ function TitledPoints({
                 onClick={() => onSave(without(items, index))}
               />
             </p>
-            {(item.description || enabled) && (
+
+            {(item.description || item.description_mn || enabled) && (
               <p className="mt-1 text-xs leading-relaxed text-cop-muted">
-                <EditableText
-                  value={item.description}
-                  placeholder="+ Description"
+                <Bilingual
+                  en={item.description}
+                  mn={item.description_mn}
+                  isMn={isMn}
                   multiline
-                  onSave={(next) =>
+                  placeholder="+ Description"
+                  saveEn={(next) =>
                     patch(index, { description: next || undefined })
+                  }
+                  saveMn={(next) =>
+                    patch(index, { description_mn: next || undefined })
                   }
                 />
               </p>
             )}
-            {item.points && item.points.length > 0 && (
-              <ul className="mt-1.5 space-y-1">
-                <EditableStrings
-                  items={item.points}
-                  addLabel="point"
-                  onSave={(next) => patch(index, { points: next })}
-                  render={(child, i) => (
+
+            {enabled ? (
+              <>
+                {(item.points?.length ?? 0) > 0 && (
+                  <ul className="mt-1.5 space-y-1">
+                    <EditableStrings
+                      items={item.points ?? []}
+                      addLabel="point"
+                      onSave={(next) => patch(index, { points: next })}
+                      render={(child, i) => (
+                        <li
+                          key={i}
+                          className="flex gap-2 text-xs leading-relaxed text-cop-muted"
+                        >
+                          <LangTag code="EN" />
+                          <span className="min-w-0 flex-1">{child}</span>
+                        </li>
+                      )}
+                    />
+                  </ul>
+                )}
+                {((item.points?.length ?? 0) > 0 ||
+                  (item.points_mn?.length ?? 0) > 0) && (
+                  <ul className="mt-1 space-y-1">
+                    <EditableStrings
+                      items={item.points_mn ?? []}
+                      addLabel="Mongolian point"
+                      onSave={(next) => patch(index, { points_mn: next })}
+                      render={(child, i) => (
+                        <li
+                          key={i}
+                          className="flex gap-2 text-xs leading-relaxed text-cop-muted"
+                        >
+                          <LangTag code="MN" />
+                          <span className="min-w-0 flex-1">{child}</span>
+                        </li>
+                      )}
+                    />
+                  </ul>
+                )}
+              </>
+            ) : (
+              points &&
+              points.length > 0 && (
+                <ul className="mt-1.5 space-y-1">
+                  {points.map((point, i) => (
                     <li
                       key={i}
                       className="flex gap-2 text-xs leading-relaxed text-cop-muted"
                     >
                       <span className="mt-1.5 size-1 shrink-0 rounded-full bg-cop-cyan/70" />
-                      <span className="min-w-0 flex-1">{child}</span>
+                      <span className="min-w-0 flex-1">{point}</span>
                     </li>
-                  )}
-                />
-              </ul>
+                  ))}
+                </ul>
+              )
             )}
           </li>
         );
@@ -415,7 +472,13 @@ export function SessionBody({
       field: "description",
       mnField: "summary",
     },
-    { label: "Focus", en: e.focus, field: "focus" },
+    {
+      label: "Focus",
+      en: e.focus,
+      mn: mn?.focus,
+      field: "focus",
+      mnField: "focus",
+    },
     {
       label: "Outcome",
       en: e.outcome,
@@ -426,13 +489,23 @@ export function SessionBody({
     {
       label: "Embedded moment",
       en: e.embedded_moment,
+      mn: mn?.embedded_moment,
       field: "embedded_moment",
+      mnField: "embedded_moment",
     },
-    { label: "IDRO", en: e.idro_note, field: "idro_note" },
+    {
+      label: "IDRO",
+      en: e.idro_note,
+      mn: mn?.idro_note,
+      field: "idro_note",
+      mnField: "idro_note",
+    },
     {
       label: "Delegations",
       en: e.delegations_note,
+      mn: mn?.delegations_note,
       field: "delegations_note",
+      mnField: "delegations_note",
     },
   ];
 
@@ -446,16 +519,38 @@ export function SessionBody({
     {
       label: "Background",
       items: e.background_points,
+      mnItems: mn?.background_points,
       field: "background_points",
+      mnField: "background_points",
     },
-    { label: "Objectives", items: e.objectives, field: "objectives" },
+    {
+      label: "Objectives",
+      items: e.objectives,
+      mnItems: mn?.objectives,
+      field: "objectives",
+      mnField: "objectives",
+    },
     {
       label: "Expected outcomes",
       items: e.expected_outcomes,
+      mnItems: mn?.expected_outcomes,
       field: "expected_outcomes",
+      mnField: "expected_outcomes",
     },
-    { label: "Key elements", items: e.key_elements, field: "key_elements" },
-    { label: "Focus areas", items: e.focus_areas, field: "focus_areas" },
+    {
+      label: "Key elements",
+      items: e.key_elements,
+      mnItems: mn?.key_elements,
+      field: "key_elements",
+      mnField: "key_elements",
+    },
+    {
+      label: "Focus areas",
+      items: e.focus_areas,
+      mnItems: mn?.focus_areas,
+      field: "focus_areas",
+      mnField: "focus_areas",
+    },
     {
       label: "Topics",
       items: e.topics,
@@ -463,7 +558,13 @@ export function SessionBody({
       field: "topics",
       mnField: "topics",
     },
-    { label: "Features", items: e.features, field: "features" },
+    {
+      label: "Features",
+      items: e.features,
+      mnItems: mn?.features,
+      field: "features",
+      mnField: "features",
+    },
     {
       label: "Key moments",
       items: e.key_moments,
@@ -474,7 +575,9 @@ export function SessionBody({
     {
       label: "Guiding questions",
       items: e.guiding_questions,
+      mnItems: mn?.guiding_questions,
       field: "guiding_questions",
+      mnField: "guiding_questions",
     },
     {
       label: "Key questions",
@@ -486,9 +589,17 @@ export function SessionBody({
     {
       label: "IDRO case studies",
       items: e.idro_case_studies,
+      mnItems: mn?.idro_case_studies,
       field: "idro_case_studies",
+      mnField: "idro_case_studies",
     },
-    { label: "Key partners", items: e.key_partners, field: "key_partners" },
+    {
+      label: "Key partners",
+      items: e.key_partners,
+      mnItems: mn?.key_partners,
+      field: "key_partners",
+      mnField: "key_partners",
+    },
   ];
 
   const titledSections: {
@@ -545,10 +656,13 @@ export function SessionBody({
           <StatusPill status={status} />
           {(e.access || enabled) && (
             <span className="rounded-full border border-[#b8564b] px-2 py-0.5 text-[10px] font-semibold text-[#e08a80] uppercase">
-              <EditableText
-                value={e.access}
+              <Bilingual
+                en={e.access}
+                mn={mn?.access}
+                isMn={isMn}
                 placeholder="+ access"
-                onSave={saveEn("access")}
+                saveEn={saveEn("access")}
+                saveMn={saveMn("access")}
               />
             </span>
           )}
@@ -583,10 +697,13 @@ export function SessionBody({
         )}
 
         <p className="mt-1 text-xs text-cop-muted">
-          <EditableText
-            value={e.theme}
+          <Bilingual
+            en={e.theme}
+            mn={mn?.theme}
+            isMn={isMn}
             placeholder="+ Theme"
-            onSave={saveEn("theme")}
+            saveEn={saveEn("theme")}
+            saveMn={saveMn("theme")}
           />
         </p>
       </header>
@@ -736,166 +853,133 @@ export function SessionBody({
           ) : null,
         )}
 
-        {isMn && !enabled && mn?.agenda && mn.agenda.length > 0 ? (
+        {(agenda.length > 0 || enabled) && (
           <Section title="Running order">
             <ol className="space-y-2">
-              {mn.agenda.map((item, i) => (
-                <li key={i} className="flex gap-3">
-                  <span className="w-24 shrink-0 pt-0.5 text-right text-xs font-semibold text-cop-ink tabular-nums">
-                    {item.time ?? item.duration ?? "—"}
-                  </span>
-                  <span className="min-w-0 flex-1 border-l border-cop-line/30 pl-3">
-                    <span className="block text-sm">{item.title}</span>
-                    {item.speaker && (
-                      <span className="mt-0.5 block text-xs text-cop-muted">
-                        {item.speaker}
-                      </span>
-                    )}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </Section>
-        ) : (
-          (agenda.length > 0 || enabled) && (
-            <Section title="Running order">
-              <ol className="space-y-2">
-                {agenda.map((item, index) => {
-                  const patchItem = (patch: Record<string, unknown>) =>
-                    save({
-                      agenda: agenda.map((entry, i) =>
-                        i === index ? { ...entry, ...patch } : entry,
-                      ),
-                    });
-                  return (
-                    <li key={index} className="flex gap-3">
-                      <span className="w-16 shrink-0 pt-0.5 text-right text-xs text-cop-muted tabular-nums">
-                        {item.start_time || enabled ? (
-                          <>
-                            <span className="block font-semibold text-cop-ink">
-                              <EditableText
-                                value={item.start_time}
-                                placeholder="--:--"
-                                onSave={(next) =>
-                                  patchItem({ start_time: next || null })
-                                }
-                              />
-                            </span>
-                            <span className="block">
-                              <EditableText
-                                value={item.end_time}
-                                placeholder="--:--"
-                                onSave={(next) =>
-                                  patchItem({ end_time: next || null })
-                                }
-                              />
-                            </span>
-                          </>
-                        ) : (
+              {agenda.map((item, index) => {
+                const patchItem = (patch: Record<string, unknown>) =>
+                  save({
+                    agenda: agenda.map((entry, i) =>
+                      i === index ? { ...entry, ...patch } : entry,
+                    ),
+                  });
+                const speaker = isMn
+                  ? (item.speaker_mn ?? item.speaker)
+                  : item.speaker;
+                return (
+                  <li key={index} className="flex gap-3">
+                    <span className="w-16 shrink-0 pt-0.5 text-right text-xs text-cop-muted tabular-nums">
+                      {item.start_time || enabled ? (
+                        <>
                           <span className="block font-semibold text-cop-ink">
-                            {item.duration_minutes
-                              ? `${item.duration_minutes} min`
-                              : "—"}
-                          </span>
-                        )}
-                      </span>
-                      <span className="min-w-0 flex-1 border-l border-cop-line/30 pl-3">
-                        <span className="flex items-start gap-2">
-                          <span className="min-w-0 flex-1 text-sm font-semibold">
                             <EditableText
-                              value={item.title}
-                              placeholder="Item"
-                              onSave={(next) => patchItem({ title: next })}
-                            />
-                          </span>
-                          <RemoveButton
-                            label="Remove item"
-                            onClick={() =>
-                              save({ agenda: without(agenda, index) })
-                            }
-                          />
-                        </span>
-                        {(item.description || enabled) && (
-                          <span className="mt-0.5 block text-xs leading-relaxed text-cop-muted">
-                            <EditableText
-                              value={item.description}
-                              placeholder="+ Description"
-                              multiline
+                              value={item.start_time}
+                              placeholder="--:--"
                               onSave={(next) =>
-                                patchItem({ description: next || undefined })
+                                patchItem({ start_time: next || null })
                               }
                             />
                           </span>
-                        )}
-                      </span>
-                    </li>
-                  );
-                })}
-
-                {enabled && (
-                  <li className="flex gap-3">
-                    <span className="w-16 shrink-0" />
-                    <span className="min-w-0 flex-1 border-l border-cop-line/30 pl-3 text-sm">
-                      <EditableText
-                        value=""
-                        placeholder="+ Add item"
-                        onSave={(next) => {
-                          if (!next) return;
-                          save({
-                            agenda: [
-                              ...agenda,
-                              { order: agenda.length + 1, title: next },
-                            ],
-                          });
-                        }}
-                      />
-                    </span>
-                  </li>
-                )}
-              </ol>
-
-              {enabled && mn?.agenda && mn.agenda.length > 0 && (
-                <div className="mt-3 border-l border-cop-line/30 pl-3">
-                  <p className="mb-1 flex items-center gap-1.5 text-[11px] text-cop-muted">
-                    <LangTag code="MN" /> Mongolian running order
-                  </p>
-                  <ol className="space-y-1.5">
-                    {mn.agenda.map((item, i) => (
-                      <li key={i} className="flex gap-2 text-xs">
-                        <span className="w-20 shrink-0 text-right text-cop-muted tabular-nums">
-                          {item.time ?? item.duration ?? "—"}
+                          <span className="block">
+                            <EditableText
+                              value={item.end_time}
+                              placeholder="--:--"
+                              onSave={(next) =>
+                                patchItem({ end_time: next || null })
+                              }
+                            />
+                          </span>
+                        </>
+                      ) : (
+                        <span className="block font-semibold text-cop-ink">
+                          {item.duration_minutes
+                            ? `${item.duration_minutes} min`
+                            : "—"}
                         </span>
-                        <span className="min-w-0 flex-1">
-                          <EditableText
-                            value={item.title}
+                      )}
+                    </span>
+
+                    <span className="min-w-0 flex-1 border-l border-cop-line/30 pl-3">
+                      <span className="flex items-start gap-2">
+                        <span className="min-w-0 flex-1 text-sm font-semibold">
+                          <Bilingual
+                            en={item.title}
+                            mn={item.title_mn}
+                            isMn={isMn}
                             placeholder="Item"
-                            multiline
-                            onSave={(next) =>
-                              save({
-                                mn: {
-                                  ...(mn ?? {}),
-                                  agenda: mn.agenda?.map((entry, index) =>
-                                    index === i
-                                      ? { ...entry, title: next }
-                                      : entry,
-                                  ),
-                                },
-                              })
+                            saveEn={(next) => patchItem({ title: next })}
+                            saveMn={(next) =>
+                              patchItem({ title_mn: next || undefined })
                             }
                           />
-                          {item.speaker && (
-                            <span className="block text-cop-muted">
-                              {item.speaker}
-                            </span>
-                          )}
                         </span>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
+                        <RemoveButton
+                          label="Remove item"
+                          onClick={() => save({ agenda: without(agenda, index) })}
+                        />
+                      </span>
+
+                      {(item.description || item.description_mn || enabled) && (
+                        <span className="mt-0.5 block text-xs leading-relaxed text-cop-muted">
+                          <Bilingual
+                            en={item.description}
+                            mn={item.description_mn}
+                            isMn={isMn}
+                            multiline
+                            placeholder="+ Description"
+                            saveEn={(next) =>
+                              patchItem({ description: next || undefined })
+                            }
+                            saveMn={(next) =>
+                              patchItem({ description_mn: next || undefined })
+                            }
+                          />
+                        </span>
+                      )}
+
+                      {(speaker || enabled) && (
+                        <span className="mt-0.5 block text-xs text-cop-cyan-soft/80">
+                          <Bilingual
+                            en={item.speaker}
+                            mn={item.speaker_mn}
+                            isMn={isMn}
+                            placeholder="+ Speaker"
+                            saveEn={(next) =>
+                              patchItem({ speaker: next || undefined })
+                            }
+                            saveMn={(next) =>
+                              patchItem({ speaker_mn: next || undefined })
+                            }
+                          />
+                        </span>
+                      )}
+                    </span>
+                  </li>
+                );
+              })}
+
+              {enabled && (
+                <li className="flex gap-3">
+                  <span className="w-16 shrink-0" />
+                  <span className="min-w-0 flex-1 border-l border-cop-line/30 pl-3 text-sm">
+                    <EditableText
+                      value=""
+                      placeholder="+ Add item"
+                      onSave={(next) => {
+                        if (!next) return;
+                        save({
+                          agenda: [
+                            ...agenda,
+                            { order: agenda.length + 1, title: next },
+                          ],
+                        });
+                      }}
+                    />
+                  </span>
+                </li>
               )}
-            </Section>
-          )
+            </ol>
+          </Section>
         )}
 
         {e.co_chairs && e.co_chairs.length > 0 && (
@@ -1034,6 +1118,7 @@ export function SessionBody({
             <Section key={section.label} title={section.label}>
               <TitledPoints
                 items={section.items}
+                isMn={isMn}
                 onSave={(next) => save({ [section.field]: next })}
               />
             </Section>
