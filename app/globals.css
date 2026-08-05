@@ -60,6 +60,72 @@ body {
   mask-size: 64px 100%;
 }
 
+/**
+ * The session detail opens and closes as one movement: it rises into place and
+ * sinks back out, so a click always has a visible answer. Anyone who asked the
+ * system not to animate gets neither.
+ */
+@keyframes cop-pane-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cop-pane-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+}
+
+.cop-pane-in {
+  animation: cop-pane-in 220ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+.cop-pane-out {
+  animation: cop-pane-out 160ms ease-in both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cop-pane-in,
+  .cop-pane-out {
+    animation-duration: 1ms;
+  }
+}
+
+/**
+ * Picking a session grows the row itself into the detail pane. The browser
+ * matches the two by name (`cop-session-morph`, set in the dashboard) and
+ * tweens the box between them; the rest of the page just cross-fades, kept
+ * short so it never trails behind the moving card.
+ */
+::view-transition-group(cop-session-morph) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(cop-session-morph),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 1ms;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;

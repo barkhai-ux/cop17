@@ -9,8 +9,10 @@ import { useEdit } from "./edit-context";
  * extra markup.
  */
 
+// The dotted underline is the only hint that a line can be typed into, so it
+// stays on rather than waiting for a hover the editor may never try.
 const editableClass =
-  "cursor-text rounded-sm px-0.5 outline-none ring-cop-cyan/40 hover:bg-cop-cyan/10 focus:bg-cop-cyan/15 focus:ring-2";
+  "cursor-text rounded-sm px-0.5 outline-none ring-cop-cyan/40 border-b border-dashed border-cop-line/50 hover:bg-cop-cyan/10 hover:border-cop-cyan/70 focus:bg-cop-cyan/15 focus:border-transparent focus:ring-2";
 
 export function EditableText({
   value,
@@ -125,7 +127,7 @@ export function EditableCombo({
           const created = onCreate ? await onCreate(text) : text;
           if (created) onSave(created);
         }}
-        className={`w-full rounded-sm bg-transparent px-0.5 outline-none ring-cop-cyan/40 hover:bg-cop-cyan/10 focus:bg-cop-cyan/15 focus:ring-2 ${className}`}
+        className={`w-full ${editableClass} bg-transparent ${className}`}
       />
       <datalist id={listId}>
         {options.map((option) => (
@@ -168,7 +170,7 @@ export function EditableStrings({
           <EditableText
             key={index}
             value={item}
-            placeholder="Empty — clear to remove"
+            placeholder="Clear this line to delete it"
             multiline
             onSave={(text) => replace(index, text)}
           />,

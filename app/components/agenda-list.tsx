@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { sessionTitle, type Language, type Session } from "@/lib/program";
 import {
   durationMinutes,
@@ -38,7 +39,8 @@ function SessionRow({
   lang: Language;
   now: Date | null;
   isSelected: boolean;
-  onSelect: (id: string) => void;
+  /** The row element travels with the id: it is what grows into the detail. */
+  onSelect: (id: string, row: HTMLElement) => void;
 }) {
   const venue = session.venue;
   const status = now ? sessionStatus(session, now) : "upcoming";
@@ -49,7 +51,9 @@ function SessionRow({
     <li>
       <button
         type="button"
-        onClick={() => onSelect(session.id)}
+        onClick={(event) => onSelect(session.id, event.currentTarget)}
+        aria-expanded={isSelected}
+        aria-controls="session-detail"
         className={`flex w-full gap-3 px-4 py-3 text-left transition-colors sm:gap-4 ${
           isSelected ? "bg-cop-raised/50" : "hover:bg-cop-panel/50"
         } ${status === "done" ? "opacity-60" : ""}`}
@@ -113,9 +117,7 @@ function SessionRow({
               </>
             )}
             <span aria-hidden>·</span>
-            <span>
-              {formatDuration(durationMinutes(session))}
-            </span>
+            <span>{formatDuration(durationMinutes(session))}</span>
           </span>
 
           <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-cop-muted/80">
@@ -136,6 +138,28 @@ function SessionRow({
   );
 }
 
+/** Turns to point down while its block is open. */
+function Chevron({ open }: { open: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 12 12"
+      aria-hidden
+      className={`size-3 shrink-0 transition-transform duration-200 ${
+        open ? "" : "-rotate-90"
+      }`}
+    >
+      <path
+        d="M2 4.5 6 8.5 10 4.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function AgendaList({
   sessions,
   lang,
@@ -148,9 +172,22 @@ export function AgendaList({
   lang: Language;
   now: Date | null;
   selectedSessionId: string | null;
-  onSelectSession: (id: string) => void;
+  onSelectSession: (id: string, row: HTMLElement) => void;
   groupByBlock: boolean;
 }) {
+  /**
+   * Blocks the reader folded away. Holding the closed ones — rather than the
+   * open ones — means a block added later starts open, like every other.
+   */
+  const [folded, setFolded] = useState<ReadonlySet<string>>(new Set());
+
+  const toggleGroup = (key: string) =>
+    setFolded((current) => {
+      const next = new Set(current);
+      if (!next.delete(key)) next.add(key);
+      return next;
+    });
+
   if (sessions.length === 0) {
     return (
       <div className="flex flex-col items-center gap-2 px-6 py-16 text-center">
@@ -193,30 +230,63 @@ export function AgendaList({
 
   return (
     <div>
-      {groups.map((group) => (
-        <section key={group.id + group.items[0].id}>
-          <h3 className="sticky top-0 z-10 flex items-baseline gap-2 border-y border-cop-line/20 bg-cop-panel/80 px-4 py-1.5 backdrop-blur">
-            <span className="text-xs font-bold tracking-wide text-cop-cyan-soft uppercase">
-              {group.label}
-            </span>
-            <span className="text-[11px] text-cop-muted tabular-nums">
-              {group.items[0].start} – {group.items.at(-1)?.end}
-            </span>
-          </h3>
-          <ol className="divide-y divide-cop-line/20">
-            {group.items.map((session) => (
-              <SessionRow
-                key={session.id}
-                session={session}
-                lang={lang}
-                now={now}
-                isSelected={selectedSessionId === session.id}
-                onSelect={onSelectSession}
-              />
-            ))}
-          </ol>
-        </section>
-      ))}
+      {groups.map((group) => {
+        const key = group.id + group.items[0].id;
+        const open = !folded.has(key);
+        const panelId = `block-${key}`;
+
+        return (
+          <section key={key}>
+            <h3 className="sticky top-0 z-10 border-y border-cop-line/20 bg-cop-panel/80 backdrop-blur">
+              <button
+                type="button"
+                onClick={() => toggleGroup(key)}
+                aria-expanded={open}
+                aria-controls={panelId}
+                // Fixed side columns rather than `auto`, so the times and
+                // counts line up down the list — each header is its own grid.
+                className="flex w-full items-center gap-3 px-4 py-1.5 text-left text-cop-cyan-soft transition-colors hover:bg-cop-raised/40"
+              >
+                <Chevron open={open} />
+                <span className="min-w-0 flex-1 text-xs font-bold tracking-wide uppercase">
+                  {group.label}
+                </span>
+                <span className="w-[84px] shrink-0 text-right text-[11px] whitespace-nowrap text-cop-muted tabular-nums">
+                  {group.items[0].start} – {group.items.at(-1)?.end}
+                </span>
+                <span className="w-4 shrink-0 text-right text-[11px] text-cop-muted tabular-nums">
+                  {group.items.length}
+                </span>
+              </button>
+            </h3>
+
+            {/* 0fr → 1fr collapses the rows without anyone measuring them. */}
+            <div
+              id={panelId}
+              className={`grid transition-[grid-template-rows] duration-200 ease-out ${
+                open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+              }`}
+            >
+              <ol
+                className="min-h-0 divide-y divide-cop-line/20 overflow-hidden"
+                // Folded rows stay out of the tab order while they shrink.
+                inert={!open}
+              >
+                {group.items.map((session) => (
+                  <SessionRow
+                    key={session.id}
+                    session={session}
+                    lang={lang}
+                    now={now}
+                    isSelected={selectedSessionId === session.id}
+                    onSelect={onSelectSession}
+                  />
+                ))}
+              </ol>
+            </div>
+          </section>
+        );
+      })}
     </div>
   );
 }
