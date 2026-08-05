@@ -87,12 +87,12 @@ export function Dashboard({ data }: { data: ProgramData }) {
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 lg:px-6">
           <div className="flex items-center gap-3">
             <Image
-              src="/cop17-logo.webp"
+              src="/cop17-logo-white.png"
               alt={`${meta.conference} ${meta.location}`}
-              width={875}
-              height={307}
+              width={1256}
+              height={443}
               priority
-              className="h-11 w-auto rounded-lg bg-white p-1.5"
+              className="h-11 w-auto"
             />
             <div className="leading-tight">
               <p className="text-[11px] font-semibold tracking-[0.18em] text-cop-cyan uppercase">
@@ -167,59 +167,65 @@ export function Dashboard({ data }: { data: ProgramData }) {
             )}
           </div>
         </div>
-
-        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-1.5 px-4 pb-2.5 lg:px-6">
-          <span className="mr-1 text-[10px] font-semibold tracking-[0.14em] text-cop-muted uppercase">
-            Zones
-          </span>
-
-          <button
-            type="button"
-            onClick={() => setZone(null)}
-            aria-pressed={zone === null}
-            className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
-              zone === null
-                ? "border-cop-cyan bg-cop-cyan text-cop-deep"
-                : "border-cop-line/40 text-cop-muted hover:border-cop-cyan/60 hover:text-cop-ink"
-            }`}
-          >
-            All
-            <span className="ml-1.5 tabular-nums opacity-70">
-              {sessions.length}
-            </span>
-          </button>
-
-          {zones.map(({ venue, count }) => {
-            const active = zone === venue.number;
-            return (
-              <button
-                key={venue.number}
-                type="button"
-                onClick={() => setZone(active ? null : venue.number)}
-                aria-pressed={active}
-                title={venue.rooms ?? venue.note ?? undefined}
-                className={`flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
-                  active
-                    ? "border-cop-cyan bg-cop-cyan text-cop-deep"
-                    : "border-cop-line/40 text-cop-muted hover:border-cop-cyan/60 hover:text-cop-ink"
-                }`}
-              >
-                <span
-                  className="size-2 rounded-full"
-                  style={{ backgroundColor: venue.color }}
-                  aria-hidden
-                />
-                {lang === "mn" ? venue.nameMn : (venue.mapLabel ?? venue.name)}
-                <span className="tabular-nums opacity-70">{count}</span>
-              </button>
-            );
-          })}
-        </div>
       </header>
+
+      {/* Zone filters sit below the header, so the sticky bar stays one row tall. */}
+      <nav
+        aria-label="Zones"
+        className="mx-auto flex w-full max-w-[1600px] flex-wrap items-center gap-1.5 px-4 pt-4 lg:px-6"
+      >
+        <span className="mr-1 text-[10px] font-semibold tracking-[0.14em] text-cop-muted uppercase">
+          Zones
+        </span>
+
+        <button
+          type="button"
+          onClick={() => setZone(null)}
+          aria-pressed={zone === null}
+          className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
+            zone === null
+              ? "border-cop-cyan bg-cop-cyan text-cop-deep"
+              : "border-cop-line/40 text-cop-muted hover:border-cop-cyan/60 hover:text-cop-ink"
+          }`}
+        >
+          All
+          <span className="ml-1.5 tabular-nums opacity-70">
+            {sessions.length}
+          </span>
+        </button>
+
+        {zones.map(({ venue, count }) => {
+          const active = zone === venue.number;
+          return (
+            <button
+              key={venue.number}
+              type="button"
+              onClick={() => setZone(active ? null : venue.number)}
+              aria-pressed={active}
+              title={venue.rooms ?? venue.note ?? undefined}
+              className={`flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                active
+                  ? "border-cop-cyan bg-cop-cyan text-cop-deep"
+                  : "border-cop-line/40 text-cop-muted hover:border-cop-cyan/60 hover:text-cop-ink"
+              }`}
+            >
+              <span
+                className="size-2 rounded-full"
+                style={{ backgroundColor: venue.color }}
+                aria-hidden
+              />
+              {lang === "mn" ? venue.nameMn : (venue.mapLabel ?? venue.name)}
+              <span className="tabular-nums opacity-70">{count}</span>
+            </button>
+          );
+        })}
+      </nav>
 
       <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-5 lg:px-6">
         <div className="flex flex-col gap-5 lg:flex-row">
-          <section className="lg:sticky lg:top-[6.5rem] lg:h-[calc(100vh-8.25rem)] lg:w-[420px] lg:shrink-0">
+          {/* The list scrolls inside its own box at every width — 61 sessions
+              would otherwise run far past the session detail beside it. */}
+          <section className="h-[70vh] lg:sticky lg:top-[5rem] lg:h-[calc(100vh-6.75rem)] lg:w-[420px] lg:shrink-0">
             <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-cop-line/30 bg-cop-base/60">
               <header className="border-b border-cop-line/30 px-4 py-3">
                 <div className="flex flex-wrap items-center gap-3">

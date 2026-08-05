@@ -706,6 +706,50 @@ export function SessionBody({
             saveMn={saveMn("theme")}
           />
         </p>
+
+        {/* Who is running the session belongs with its title, not below the
+            detail sections. */}
+        {(e.organizers?.length || mn?.organizers || enabled) && (
+          <div className="mt-3 border-t border-cop-line/25 pt-2.5">
+            <p className="text-[10px] font-semibold tracking-wide text-cop-muted uppercase">
+              Organizers
+            </p>
+            <div className="mt-1.5 text-sm">
+              {enabled ? (
+                <>
+                  <div className="flex items-start gap-1.5">
+                    <LangTag code="EN" />
+                    <div className="min-w-0 flex-1">
+                      <Bullets
+                        items={e.organizers ?? []}
+                        addLabel="organizer"
+                        onSave={saveEnList("organizers")}
+                      />
+                    </div>
+                  </div>
+                  <div className="mt-2 flex items-start gap-1.5 text-cop-muted">
+                    <LangTag code="MN" />
+                    <EditableText
+                      value={mn?.organizers}
+                      placeholder="+ Mongolian"
+                      multiline
+                      onSave={saveMn("organizers")}
+                      className="min-w-0 flex-1"
+                    />
+                  </div>
+                </>
+              ) : isMn && mn?.organizers ? (
+                <p>{mn.organizers}</p>
+              ) : (
+                <Bullets
+                  items={e.organizers ?? []}
+                  addLabel="organizer"
+                  onSave={saveEnList("organizers")}
+                />
+              )}
+            </div>
+          </div>
+        )}
       </header>
 
       <div className="px-5 py-4">
@@ -1168,43 +1212,6 @@ export function SessionBody({
             </Section>
           );
         })}
-
-        {(e.organizers?.length || mn?.organizers || enabled) && (
-          <Section title="Organizers">
-            {enabled ? (
-              <>
-                <div className="flex items-start gap-1.5">
-                  <LangTag code="EN" />
-                  <div className="min-w-0 flex-1">
-                    <Bullets
-                      items={e.organizers ?? []}
-                      addLabel="organizer"
-                      onSave={saveEnList("organizers")}
-                    />
-                  </div>
-                </div>
-                <div className="mt-2 flex items-start gap-1.5 text-sm text-cop-muted">
-                  <LangTag code="MN" />
-                  <EditableText
-                    value={mn?.organizers}
-                    placeholder="+ Mongolian"
-                    multiline
-                    onSave={saveMn("organizers")}
-                    className="min-w-0 flex-1"
-                  />
-                </div>
-              </>
-            ) : isMn && mn?.organizers ? (
-              <p className="text-sm">{mn.organizers}</p>
-            ) : (
-              <Bullets
-                items={e.organizers ?? []}
-                addLabel="organizer"
-                onSave={saveEnList("organizers")}
-              />
-            )}
-          </Section>
-        )}
 
         {e.supporting && e.supporting.length > 0 && (
           <Section title="Supporting">

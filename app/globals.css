@@ -32,8 +32,18 @@ html {
   color-scheme: dark;
 }
 
+/**
+ * The page sits on the printed map's own wave line, tiled large and faint:
+ * two rows a half-period apart so it reads as water rather than as a grid.
+ * Same path as `.cop-wave` below. Fixed to the viewport, so scrolling the
+ * agenda doesn't drag the pattern with it.
+ */
 body {
   background-color: var(--color-cop-deep);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='160' viewBox='0 0 64 40'%3E%3Cg fill='none' stroke='%237fd2de' stroke-opacity='.035' stroke-width='1.25'%3E%3Cpath d='M0 12c8 0 8-8 16-8s8 8 16 8 8-8 16-8 8 8 16 8'/%3E%3Cpath d='M-16 28c8 0 8-8 16-8s8 8 16 8 8-8 16-8 8 8 16 8 8-8 16-8 8 8 16 8'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 160px;
+  background-attachment: fixed;
   color: var(--color-cop-ink);
   font-family: var(--font-sans), system-ui, sans-serif;
 }

@@ -1,0 +1,571 @@
+{
+  "meta": {
+    "source_file": "зэрэгцээ арга хэмжээ (2).docx",
+    "label": "Parallel side events (зэрэгцээ арга хэмжээ)",
+    "extracted_on": "2026-08-05",
+    "date": "2026-08-25",
+    "note": "The source document lists room, submission number, organizers and title only. The date is not printed on it; the slots run 08:30-19:30, the same span as the Water Day programme, and it was confirmed as 25 August 2026. No Mongolian wording is supplied for these sessions, so none is recorded."
+  },
+  "rooms": [
+    {
+      "id": "met01",
+      "name_en": "MET 01",
+      "name_mn": "1 дүгээр өрөө",
+      "note": null,
+      "venue_number": 5
+    },
+    {
+      "id": "met02",
+      "name_en": "MET 02",
+      "name_mn": "2 дугаар өрөө",
+      "note": null,
+      "venue_number": 5
+    },
+    {
+      "id": "met03",
+      "name_en": "MET 03",
+      "name_mn": "3 дугаар өрөө",
+      "note": "Listed as MET-03 (CSO) in the side-event schedule.",
+      "venue_number": 5
+    },
+    {
+      "id": "met04",
+      "name_en": "MET 04",
+      "name_mn": "4 дүгээр өрөө",
+      "note": null,
+      "venue_number": 5
+    },
+    {
+      "id": "met05",
+      "name_en": "MET 05",
+      "name_mn": "5 дугаар өрөө",
+      "note": null,
+      "venue_number": 5
+    },
+    {
+      "id": "met06",
+      "name_en": "MET 06",
+      "name_mn": "6 дугаар өрөө",
+      "note": null,
+      "venue_number": 5
+    },
+    {
+      "id": "met07",
+      "name_en": "MET 07",
+      "name_mn": "7 дугаар өрөө",
+      "note": null,
+      "venue_number": 5
+    },
+    {
+      "id": "met14",
+      "name_en": "MET 14",
+      "name_mn": "14 дүгээр өрөө",
+      "note": null,
+      "venue_number": 6
+    },
+    {
+      "id": "met30",
+      "name_en": "MET 30",
+      "name_mn": "30 дугаар өрөө",
+      "note": null,
+      "venue_number": 8
+    }
+  ],
+  "events": [
+    {
+      "submission_id": 315,
+      "room_code": "MET-01",
+      "room_id": "met01",
+      "start_time": "08:30",
+      "end_time": "10:00",
+      "title": "Scaling Integrated Water and Land Resilience Solutions in Mongolia",
+      "organizers": [
+        "Ministry of Food, Agriculture and Light Industry of Mongolia (MOFALI)"
+      ],
+      "organizers_raw": "Ministry of Food, Agriculture and Light Industry of Mongolia (MOFALI)",
+      "theme": "Water",
+      "note": null
+    },
+    {
+      "submission_id": 330,
+      "room_code": "MET-02",
+      "room_id": "met02",
+      "start_time": "08:30",
+      "end_time": "10:00",
+      "title": "Dust Storms as a Transboundary Risk: Advancing Regional Action through the Water–Land Nexus",
+      "organizers": [
+        "International Water Management Institute (IWMI)"
+      ],
+      "organizers_raw": "International Water Management Institute (IWMI)",
+      "theme": "Sand and dust storms",
+      "note": null
+    },
+    {
+      "submission_id": 142,
+      "room_code": "MET-04",
+      "room_id": "met04",
+      "start_time": "08:30",
+      "end_time": "10:00",
+      "title": "Strengthen dryland research networks to advance land degradation neutrality and Rio Convention synergies",
+      "organizers": [
+        "French National Research Institute for Sustainable Development"
+      ],
+      "organizers_raw": "French National Research Institute for Sustainable Development",
+      "theme": "Land restoration",
+      "note": null
+    },
+    {
+      "submission_id": 258,
+      "room_code": "MET-05",
+      "room_id": "met05",
+      "start_time": "08:30",
+      "end_time": "10:00",
+      "title": "Beyond Extraction: SEA–Mongolia Connectivity Through Regenerative Trade and Creative Industries. (Cashmere, Women-Led Value Chains and Climate-Resilient Economies Across Fragile Lands)",
+      "organizers": [
+        "Southeast Asian chamber of commerce and industry in Mongolia"
+      ],
+      "organizers_raw": "Southeast Asian chamber of commerce and industry in Mongolia",
+      "theme": "Side event",
+      "note": null
+    },
+    {
+      "submission_id": 278,
+      "room_code": "MET-06",
+      "room_id": "met06",
+      "start_time": "08:30",
+      "end_time": "10:00",
+      "title": "Water as a Connector: From UNCCD COP17 to the UN 2026 Water Conference and Beyond",
+      "organizers": [
+        "UN-Water Expert Group on Water and Climate Change"
+      ],
+      "organizers_raw": "UN-Water Expert Group on Water and Climate Change",
+      "theme": "Water",
+      "note": "Possibly the same session as the programme event 'un-water-connector' (Water as a Connector: Building Momentum from UNCCD COP17 to the UN 2026 Water Conference, 11:30-13:00). The side-event schedule gives 08:30-10:00 in MET 06; both are recorded until someone confirms which slot stands."
+    },
+    {
+      "submission_id": 654,
+      "room_code": "MET-07",
+      "room_id": "met07",
+      "start_time": "08:30",
+      "end_time": "10:00",
+      "title": "Climate and Water Security in Landscapes",
+      "organizers": [
+        "The World Bank"
+      ],
+      "organizers_raw": "The World Bank",
+      "theme": "Water",
+      "note": null
+    },
+    {
+      "submission_id": 676,
+      "room_code": "MET-01",
+      "room_id": "met01",
+      "start_time": "10:30",
+      "end_time": "12:00",
+      "title": "One Billion Trees Presidential Greening Programme: Showcasing South Africa’s efforts in addressing environmental crisis including desertification, land degradation and drought (DLDD)",
+      "organizers": [
+        "Department of Forestry, Fisheries and the Environment"
+      ],
+      "organizers_raw": "Department of Forestry, Fisheries and the Environment",
+      "theme": "Land restoration",
+      "note": null
+    },
+    {
+      "submission_id": 652,
+      "room_code": "MET-02",
+      "room_id": "met02",
+      "start_time": "10:30",
+      "end_time": "12:00",
+      "title": "Proactive Ecosystem Restoration Legislation - From Concept to Implementation",
+      "organizers": [
+        "Society for Ecological Restoration, G20 Global Lands Initiative, & Deutsche Gesellschaft für Internationale Zusammenarbeit GIZ"
+      ],
+      "organizers_raw": "Society for Ecological Restoration, G20 Global Lands Initiative, & Deutsche Gesellschaft für Internationale Zusammenarbeit GIZ",
+      "theme": "Land restoration",
+      "note": null
+    },
+    {
+      "submission_id": 138,
+      "room_code": "MET-03",
+      "room_id": "met03",
+      "start_time": "10:30",
+      "end_time": "12:00",
+      "title": "Spotlight on Carbon Health of Global Rangelands: Applications of novel ecosystem assessments to support public and private sector land management",
+      "organizers": [
+        "Woodwell Climate Research Center"
+      ],
+      "organizers_raw": "Woodwell Climate Research Center",
+      "theme": "Land restoration",
+      "note": null
+    },
+    {
+      "submission_id": 451,
+      "room_code": "MET-05",
+      "room_id": "met05",
+      "start_time": "10:30",
+      "end_time": "12:00",
+      "title": "Nature at the Core: Transformation for Land and Climate Resilience",
+      "organizers": [
+        "ENACT Partnership (International Union for Conservation of Nature)"
+      ],
+      "organizers_raw": "ENACT Partnership (International Union for Conservation of Nature)",
+      "theme": "Side event",
+      "note": null
+    },
+    {
+      "submission_id": 723,
+      "room_code": "MET-06",
+      "room_id": "met06",
+      "start_time": "10:30",
+      "end_time": "12:00",
+      "title": "Faith Communities Call: Land for Life, Land for Food – Sustainable Agroecology & FMNR",
+      "organizers": [
+        "World Council of Churches"
+      ],
+      "organizers_raw": "World Council of Churches",
+      "theme": "Land restoration",
+      "note": null
+    },
+    {
+      "submission_id": 385,
+      "room_code": "MET-07",
+      "room_id": "met07",
+      "start_time": "10:30",
+      "end_time": "12:00",
+      "title": "Resilient Communities, Resilient Planet: Women at the Heart of Climate Solutions",
+      "organizers": [
+        "Vital Voices Global Partnership"
+      ],
+      "organizers_raw": "Vital Voices Global Partnership",
+      "theme": "Side event",
+      "note": null
+    },
+    {
+      "submission_id": 157,
+      "room_code": "MET-01",
+      "room_id": "met01",
+      "start_time": "13:00",
+      "end_time": "14:30",
+      "title": "From Commitments to Action: Strengthening Transboundary Cooperation for Sand and Dust Storms in North-East Asia",
+      "organizers": [
+        "Government of Mongolia (MECC and NANEM), ESCAP, Trilateral Cooperation Secretariat(TCS)"
+      ],
+      "organizers_raw": "Government of Mongolia (MECC and NANEM), ESCAP, Trilateral Cooperation Secretariat(TCS)",
+      "theme": "Sand and dust storms",
+      "note": null
+    },
+    {
+      "submission_id": 645,
+      "room_code": "MET-02",
+      "room_id": "met02",
+      "start_time": "13:00",
+      "end_time": "14:30",
+      "title": "From EthnoCaatinga to Productive Forests: Territorial Solutions for Land Restoration, Women's Leadership and Climate Resilience in Drylands",
+      "organizers": [
+        "Ministry of Agrarian Development and Family Farming (MDA)",
+        "Ministry of the Environment and Climate Change (MMA)",
+        "World Rural Forum (WRF)",
+        "Regional Institute of Appropriate Small Agriculture IRPAA"
+      ],
+      "organizers_raw": "Ministry of Agrarian Development and Family Farming (MDA); Ministry of the Environment and Climate Change (MMA); World Rural Forum (WRF); Regional Institute of Appropriate Small Agriculture IRPAA",
+      "theme": "Land restoration",
+      "note": null
+    },
+    {
+      "submission_id": 367,
+      "room_code": "MET-03",
+      "room_id": "met03",
+      "start_time": "13:00",
+      "end_time": "14:30",
+      "title": "Strengthening Resilience of Settlements to Hydrometeorological Disasters under Climate Change",
+      "organizers": [
+        "Republic of Türkiye Ministry of Environment, Urbanization and Climate Change – General Directorate of Combating Desertification and Erosion"
+      ],
+      "organizers_raw": "Republic of Türkiye Ministry of Environment, Urbanization and Climate Change – General Directorate of Combating Desertification and Erosion",
+      "theme": "Disaster risk reduction",
+      "note": null
+    },
+    {
+      "submission_id": 413,
+      "room_code": "MET-04",
+      "room_id": "met04",
+      "start_time": "13:00",
+      "end_time": "14:30",
+      "title": "From Commitments to Coordinated Action: Aligning Agricultural Landscapes to Deliver Land Degradation Neutrality",
+      "organizers": [
+        "IUCN, WFO, WBCSD, TNC, UNCCD Parties, WB, FAO"
+      ],
+      "organizers_raw": "IUCN, WFO, WBCSD, TNC, UNCCD Parties, WB, FAO",
+      "theme": "Land restoration",
+      "note": null
+    },
+    {
+      "submission_id": 365,
+      "room_code": "MET-05",
+      "room_id": "met05",
+      "start_time": "13:00",
+      "end_time": "14:30",
+      "title": "From Saudi Arabia to Mongolia - global drought resilience is not a matter of choice but a necessity",
+      "organizers": [
+        "Africa Union & Gov. of South Africa"
+      ],
+      "organizers_raw": "Africa Union & Gov. of South Africa",
+      "theme": "Drought resilience",
+      "note": null
+    },
+    {
+      "submission_id": 40,
+      "room_code": "MET-06",
+      "room_id": "met06",
+      "start_time": "13:00",
+      "end_time": "14:30",
+      "title": "Experiences and Partnerships in Advancing Forest Ecosystem Restoration in Asia and Beyond",
+      "organizers": [
+        "Korea Forest Service"
+      ],
+      "organizers_raw": "Korea Forest Service",
+      "theme": "Land restoration",
+      "note": null
+    },
+    {
+      "submission_id": 671,
+      "room_code": "MET-07",
+      "room_id": "met07",
+      "start_time": "13:00",
+      "end_time": "14:30",
+      "title": "Restoring Land, Restoring Hope: Early Warning and Anticipatory Action for Resilient Drylands",
+      "organizers": [
+        "National Drought Management Authority"
+      ],
+      "organizers_raw": "National Drought Management Authority",
+      "theme": "Land restoration",
+      "note": null
+    },
+    {
+      "submission_id": 444,
+      "room_code": "MET-01",
+      "room_id": "met01",
+      "start_time": "15:00",
+      "end_time": "16:30",
+      "title": "Restoring for Prosperity: The Caatinga, the Semiarid Region, and Climate Finance",
+      "organizers": [
+        "Northeast Consortium, Brazil (Consórcio Nordeste)"
+      ],
+      "organizers_raw": "Northeast Consortium, Brazil (Consórcio Nordeste)",
+      "theme": "Finance and investment",
+      "note": null
+    },
+    {
+      "submission_id": 127,
+      "room_code": "MET-02",
+      "room_id": "met02",
+      "start_time": "15:00",
+      "end_time": "16:30",
+      "title": "Drylands at Scale: Financing and Partnerships under the GEF-7 DSL Impact Programme",
+      "organizers": [
+        "IUCN"
+      ],
+      "organizers_raw": "IUCN",
+      "theme": "Finance and investment",
+      "note": null
+    },
+    {
+      "submission_id": 240,
+      "room_code": "MET-03",
+      "room_id": "met03",
+      "start_time": "15:00",
+      "end_time": "16:30",
+      "title": "Scaling LDN solutions for whole-of-island benefits in SIDS",
+      "organizers": [
+        "PISLM, APACHETA, UNDP"
+      ],
+      "organizers_raw": "PISLM, APACHETA, UNDP",
+      "theme": "Side event",
+      "note": "Source document reads 'whole-ofisland'; the hyphen was lost to a line break."
+    },
+    {
+      "submission_id": 134,
+      "room_code": "MET-04",
+      "room_id": "met04",
+      "start_time": "15:00",
+      "end_time": "16:30",
+      "title": "Nature for Resilient Infrastructure",
+      "organizers": [
+        "UNEP"
+      ],
+      "organizers_raw": "UNEP",
+      "theme": "Side event",
+      "note": null
+    },
+    {
+      "submission_id": 147,
+      "room_code": "MET-05",
+      "room_id": "met05",
+      "start_time": "15:00",
+      "end_time": "16:30",
+      "title": "Strengthening science diplomacy for dialogue, trust and collective action",
+      "organizers": [
+        "French Scientific Committee on Desertification"
+      ],
+      "organizers_raw": "French Scientific Committee on Desertification",
+      "theme": "Side event",
+      "note": null
+    },
+    {
+      "submission_id": 296,
+      "room_code": "MET-06",
+      "room_id": "met06",
+      "start_time": "15:00",
+      "end_time": "16:30",
+      "title": "Operationalising the Drought Nexus: Cross-sector Pathways for Resilience",
+      "organizers": [
+        "Deltares and UNCCD"
+      ],
+      "organizers_raw": "Deltares and UNCCD",
+      "theme": "Drought resilience",
+      "note": null
+    },
+    {
+      "submission_id": 539,
+      "room_code": "MET-07",
+      "room_id": "met07",
+      "start_time": "15:00",
+      "end_time": "16:30",
+      "title": "The peace dividend of investing in West Africa’s rangelands",
+      "organizers": [
+        "TMG Research"
+      ],
+      "organizers_raw": "TMG Research",
+      "theme": "Land restoration",
+      "note": null
+    },
+    {
+      "submission_id": 801,
+      "room_code": "MET-01",
+      "room_id": "met01",
+      "start_time": "18:00",
+      "end_time": "19:30",
+      "title": "Saudi Arabia’s Waste Management Transformation Toward a Circular Economy",
+      "organizers": [
+        "KSA"
+      ],
+      "organizers_raw": "KSA",
+      "theme": "Side event",
+      "note": null
+    },
+    {
+      "submission_id": 400,
+      "room_code": "MET-02",
+      "room_id": "met02",
+      "start_time": "18:00",
+      "end_time": "19:30",
+      "title": "Guarding the Source: Practical Solutions for Protecting Intertwined Ecosystems",
+      "organizers": [
+        "Russian Federation",
+        "The Ecumene Global Forum"
+      ],
+      "organizers_raw": "Russian Federation; The Ecumene Global Forum",
+      "theme": "Side event",
+      "note": null
+    },
+    {
+      "submission_id": 255,
+      "room_code": "MET-03",
+      "room_id": "met03",
+      "start_time": "18:00",
+      "end_time": "19:30",
+      "title": "Mobilizing public and private sectors for sustainable cotton production in Southern Chad",
+      "organizers": [
+        "Chadian Governemental Delegation"
+      ],
+      "organizers_raw": "Chadian Governemental Delegation",
+      "theme": "Side event",
+      "note": "Source document repeats the opening clause ('...cotton productionMobilizing public and private sectors for sustainable cotton production in Southern Chad'); recorded once."
+    },
+    {
+      "submission_id": 527,
+      "room_code": "MET-04",
+      "room_id": "met04",
+      "start_time": "18:00",
+      "end_time": "19:30",
+      "title": "From Istanbul to Abu Dhabi: Water-Land-Climate Nexus for Resilience",
+      "organizers": [
+        "Turkish Water Institute, General Directorate of Combating Desertification and Erosion, the Ministry of Environment, Urbanization and Climate change of Türkiye"
+      ],
+      "organizers_raw": "Turkish Water Institute, General Directorate of Combating Desertification and Erosion, the Ministry of Environment, Urbanization and Climate change of Türkiye",
+      "theme": "Water",
+      "note": null
+    },
+    {
+      "submission_id": 596,
+      "room_code": "MET-05",
+      "room_id": "met05",
+      "start_time": "18:00",
+      "end_time": "19:30",
+      "title": "Transitioning to Circular Water Management for Climate-Resilient Communities in Drylands",
+      "organizers": [
+        "Water Authority of Mongolia"
+      ],
+      "organizers_raw": "Water Authority of Mongolia",
+      "theme": "Water",
+      "note": null
+    },
+    {
+      "submission_id": 667,
+      "room_code": "MET-06",
+      "room_id": "met06",
+      "start_time": "18:00",
+      "end_time": "19:30",
+      "title": "The Freshwater Challenge: Accelerating drought resilience for a water secure world",
+      "organizers": [
+        "WWF"
+      ],
+      "organizers_raw": "WWF",
+      "theme": "Water",
+      "note": null
+    },
+    {
+      "submission_id": 579,
+      "room_code": "MET-07",
+      "room_id": "met07",
+      "start_time": "18:00",
+      "end_time": "19:30",
+      "title": "Begin with Water: Water Stewardship as the Foundation of Dryland Resilience",
+      "organizers": [
+        "Watershed Organisation Trust"
+      ],
+      "organizers_raw": "Watershed Organisation Trust",
+      "theme": "Water",
+      "note": null
+    },
+    {
+      "submission_id": 514,
+      "room_code": "MET-14",
+      "room_id": "met14",
+      "start_time": "18:00",
+      "end_time": "19:30",
+      "title": "Report launch: Drought Resilience Capacity indicator - Aligning monitoring, policy, implementation and investment",
+      "organizers": [
+        "UNEP",
+        "European Commission (EC), United Nations Office for Disaster Risk Reduction (UNDRR), UNCCD- IDRA"
+      ],
+      "organizers_raw": "UNEP; European Commission (EC), United Nations Office for Disaster Risk Reduction (UNDRR), UNCCD- IDRA",
+      "theme": "Report launch",
+      "note": null
+    },
+    {
+      "submission_id": 384,
+      "room_code": "MET-30",
+      "room_id": "met30",
+      "start_time": "18:00",
+      "end_time": "19:30",
+      "title": "Nature-Based Solutions for Water Security in Central Asia: From Rangeland Stewardship to Artificial Glaciers",
+      "organizers": [
+        "UNECE"
+      ],
+      "organizers_raw": "UNECE",
+      "theme": "Water",
+      "note": null
+    }
+  ]
+}

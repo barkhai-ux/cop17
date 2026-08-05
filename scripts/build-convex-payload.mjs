@@ -12,6 +12,12 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
+import {
+  sideEventBlocks,
+  sideEventDocs,
+  sideEventRooms,
+  sideEventSource,
+} from "./side-events.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
@@ -197,6 +203,11 @@ const merged = [
   ...overlay.new_events.map((e, i) =>
     buildEvent(e, true, program.events.length + i, now),
   ),
+  // The parallel side events stand on their own: one source, no overlay.
+  ...sideEventDocs(now).map((e, i) => ({
+    ...e,
+    order: program.events.length + overlay.new_events.length + i,
+  })),
 ].sort(
   (a, b) =>
     a.start_time.localeCompare(b.start_time) ||
@@ -220,18 +231,19 @@ const { MAP_VIEWBOX, CORRIDORS, VENUES, FACILITIES } = await importVenues();
 export const payload = {
   events: merged,
 
-  // The overlay's room list replaces the base one.
-  rooms: overlay.rooms.map((room, order) =>
-    clean({
+  // The overlay's room list replaces the base one; the side-event schedule
+  // adds the MET rooms only it uses.
+  rooms: [
+    ...overlay.rooms.map((room) => ({
       roomId: room.id,
-      order,
       name_en: room.name_en,
       name_mn: room.name_mn,
       layout: room.layout ?? null,
       capacity: room.capacity ?? null,
       venueNumber: ROOM_TO_VENUE[room.id] ?? null,
-    }),
-  ),
+    })),
+    ...sideEventRooms(),
+  ].map((room, order) => clean({ ...room, order })),
 
   venues: VENUES.map((venue, order) =>
     clean({
@@ -250,27 +262,30 @@ export const payload = {
     }),
   ),
 
-  timeBlocks: program.time_blocks.map((block, order) => ({
-    blockId: block.id,
-    order,
-    start: block.start,
-    end: block.end,
-    label: block.label,
-  })),
+  timeBlocks: [
+    ...program.time_blocks.map((block) => ({
+      blockId: block.id,
+      start: block.start,
+      end: block.end,
+      label: block.label,
+    })),
+    ...sideEventBlocks(),
+  ]
+    .sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end))
+    .map((block, order) => ({ ...block, order })),
 
-  sources: [...program.meta.sources, ...overlay.new_sources].map(
-    (source, order) =>
-      clean({
-        sourceId: source.id,
-        order,
-        label: source.label,
-        file: source.file,
-        type: source.type,
-        authority: source.authority,
-        significance: source.significance,
-        duplicate_of: source.duplicate_of,
-      }),
-  ),
+  sources: [
+    ...[...program.meta.sources, ...overlay.new_sources].map((source) => ({
+      sourceId: source.id,
+      label: source.label,
+      file: source.file,
+      type: source.type,
+      authority: source.authority,
+      significance: source.significance,
+      duplicate_of: source.duplicate_of,
+    })),
+    sideEventSource,
+  ].map((source, order) => clean({ ...source, order })),
 
   // The overlay's issue list replaces the base one.
   dataIssues: overlay.data_issues.map((issue, order) =>
