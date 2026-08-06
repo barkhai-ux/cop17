@@ -54,9 +54,15 @@ function SessionRow({
         onClick={(event) => onSelect(session.id, event.currentTarget)}
         aria-expanded={isSelected}
         aria-controls="session-detail"
-        className={`flex w-full gap-3 px-4 py-3 text-left transition-colors sm:gap-4 ${
-          isSelected ? "bg-cop-raised/50" : "hover:bg-cop-panel/50"
-        } ${status === "done" ? "opacity-60" : ""}`}
+        // Side events are set in, so a slot reads as one main session with its
+        // parallel events hanging off it rather than ten equal rows.
+        className={`flex w-full gap-3 py-3 pr-4 text-left transition-colors sm:gap-4 ${
+          session.isSideEvent
+            ? "border-l-2 border-cop-line/30 pl-6"
+            : "border-l-2 border-transparent pl-4"
+        } ${isSelected ? "bg-cop-raised/50" : "hover:bg-cop-panel/50"} ${
+          status === "done" ? "opacity-60" : ""
+        }`}
       >
         <span className="w-14 shrink-0 pt-0.5 text-right sm:w-16">
           <span className="block text-sm font-bold tabular-nums">
@@ -69,7 +75,7 @@ function SessionRow({
 
         <span
           className="w-1 shrink-0 rounded-full"
-          style={{ backgroundColor: session.color }}
+          style={{ backgroundColor: session.trackColor }}
           aria-hidden
         />
 
@@ -99,25 +105,43 @@ function SessionRow({
             )}
           </span>
 
-          <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-cop-muted">
+          {/* Where a session is beats every other line of meta here: nine of
+              them run at once, so the room and its zone are chips, not the
+              tail of a sentence in muted grey. */}
+          <span className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-cop-muted">
             <span
-              className="inline-flex items-center gap-1.5 font-semibold"
-              style={{ color: venue?.color ?? "#9dc2cb" }}
+              className="inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-bold text-cop-ink"
+              style={{
+                borderColor: `${session.trackColor}99`,
+                backgroundColor: `${session.trackColor}33`,
+              }}
             >
               <span
                 className="size-2 rounded-full"
-                style={{ backgroundColor: venue?.color ?? "#9dc2cb" }}
+                style={{ backgroundColor: session.trackColor }}
+                aria-hidden
               />
               {session.roomName}
             </span>
             {venue && (
-              <>
-                <span aria-hidden>·</span>
-                <span>{venue.name}</span>
-              </>
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-bold text-cop-ink"
+                style={{
+                  borderColor: `${venue.color}99`,
+                  backgroundColor: `${venue.color}2b`,
+                }}
+              >
+                <span
+                  className="size-2 rounded-full"
+                  style={{ backgroundColor: venue.color }}
+                  aria-hidden
+                />
+                {venue.name}
+              </span>
             )}
-            <span aria-hidden>·</span>
-            <span>{formatDuration(durationMinutes(session))}</span>
+            <span className="px-0.5">
+              {formatDuration(durationMinutes(session))}
+            </span>
           </span>
 
           <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-cop-muted/80">
@@ -216,14 +240,23 @@ export function AgendaList({
     );
   }
 
-  const groups: { id: string; label: string; items: Session[] }[] = [];
+  const groups: {
+    id: string;
+    label: string;
+    /** A block of side events is set in with the rows it heads. */
+    side: boolean;
+    items: Session[];
+  }[] = [];
   for (const session of sessions) {
     const last = groups.at(-1);
-    if (last && last.id === session.blockId) last.items.push(session);
-    else
+    if (last && last.id === session.blockId) {
+      last.items.push(session);
+      last.side &&= session.isSideEvent;
+    } else
       groups.push({
         id: session.blockId,
         label: session.blockLabel,
+        side: session.isSideEvent,
         items: [session],
       });
   }
@@ -245,7 +278,11 @@ export function AgendaList({
                 aria-controls={panelId}
                 // Fixed side columns rather than `auto`, so the times and
                 // counts line up down the list — each header is its own grid.
-                className="flex w-full items-center gap-3 px-4 py-1.5 text-left text-cop-cyan-soft transition-colors hover:bg-cop-raised/40"
+                className={`flex w-full items-center gap-3 py-1.5 pr-4 text-left text-cop-cyan-soft transition-colors hover:bg-cop-raised/40 ${
+                  group.side
+                    ? "border-l-2 border-cop-line/30 pl-6"
+                    : "border-l-2 border-transparent pl-4"
+                }`}
               >
                 <Chevron open={open} />
                 <span className="min-w-0 flex-1 text-xs font-bold tracking-wide uppercase">

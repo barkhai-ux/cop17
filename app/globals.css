@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  /* Surfaces — aqua blue, a step brighter than the poster's teal */
-  --color-cop-deep: #0d4a5e;
-  --color-cop-base: #12586e;
-  --color-cop-panel: #17667e;
-  --color-cop-raised: #1e7691;
-  --color-cop-line: #2c8ca9;
+  /* Surfaces — water blue. One hue (207°) down a fixed lightness ladder, so
+     the panels stack without any of them turning green next to the cyan. */
+  --color-cop-deep: #0d3a5e;
+  --color-cop-base: #12446e;
+  --color-cop-panel: #174f7d;
+  --color-cop-raised: #1d5c90;
+  --color-cop-line: #2c71aa;
 
   /* Brand */
   --color-cop-cyan: #4bb8c9;
@@ -22,7 +23,7 @@
 
   /* Text */
   --color-cop-ink: #eaf6f8;
-  --color-cop-muted: #9dc2cb;
+  --color-cop-muted: #a0b9ca;
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);

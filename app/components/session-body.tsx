@@ -511,7 +511,9 @@ export function SessionBody({
     setRevealed((current) => new Set(current).add(field));
     setJustOpened(field);
   };
-  const color = session.color;
+  // The row's bar carries the room's hue, so the pane it grows into wears the
+  // same one — the morph would otherwise change colour mid-flight.
+  const color = session.trackColor;
   const venue = session.venue;
   const room = session.room;
   const status = now ? sessionStatus(session, now) : "upcoming";
@@ -969,18 +971,35 @@ export function SessionBody({
             </div>
           </div>
 
+          {/* The one thing a delegate standing in the hall needs: the room, in
+              its own colour, with the zone that gets them to it. A rail down
+              the left carries the same hue as the row they came from. */}
           <div
-            className={`rounded-xl p-3 ${
-              venue
-                ? "bg-cop-panel/70"
-                : "border border-cop-sand/40 bg-cop-sand/10"
+            className={`rounded-xl p-3 pl-4 ${
+              room
+                ? ""
+                : venue
+                  ? "bg-cop-panel/70"
+                  : "border border-cop-sand/40 bg-cop-sand/10"
             }`}
+            style={
+              room
+                ? {
+                    backgroundColor: `${session.trackColor}2b`,
+                    boxShadow: `inset 4px 0 0 ${session.trackColor}`,
+                  }
+                : undefined
+            }
           >
             <p className="text-[10px] tracking-wide text-cop-muted uppercase">
               Room
             </p>
+            {/* White, not the room's hue: the rail and the dot carry the
+                colour, the name has to stay readable at a glance. */}
             <p
-              className={`text-sm font-semibold ${venue ? "" : "text-cop-sand"}`}
+              className={`text-lg leading-snug font-bold ${
+                room || venue ? "text-cop-ink" : "text-cop-sand"
+              }`}
             >
               <EditableCombo
                 value={e.venue_id}
@@ -993,15 +1012,34 @@ export function SessionBody({
                 {isMn ? (mn?.venue ?? session.roomName) : session.roomName}
               </EditableCombo>
             </p>
-            <p className="mt-0.5 text-xs text-cop-muted">
-              {[
-                venue?.name,
-                room?.layout,
-                room?.capacity ? `${room.capacity} seats` : null,
-              ]
-                .filter(Boolean)
-                .join(" · ")}
-            </p>
+            <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+              {venue && (
+                <span
+                  className="inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-bold text-cop-ink"
+                  style={{
+                    borderColor: `${venue.color}99`,
+                    backgroundColor: `${venue.color}2b`,
+                  }}
+                >
+                  <span
+                    className="size-2 rounded-full"
+                    style={{ backgroundColor: venue.color }}
+                    aria-hidden
+                  />
+                  {isMn ? venue.nameMn : venue.name}
+                </span>
+              )}
+              {room?.layout && (
+                <span className="rounded-full border border-cop-line/60 px-2 py-0.5 text-[11px] font-semibold text-cop-ink/80">
+                  {room.layout}
+                </span>
+              )}
+              {room?.capacity ? (
+                <span className="rounded-full border border-cop-line/60 px-2 py-0.5 text-[11px] font-semibold text-cop-ink/80 tabular-nums">
+                  {room.capacity} seats
+                </span>
+              ) : null}
+            </div>
           </div>
         </div>
 

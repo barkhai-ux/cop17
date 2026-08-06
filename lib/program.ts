@@ -114,6 +114,65 @@ export const CATEGORY_COLOR: Record<Category, string> = {
   Other: "#9dc2cb",
 };
 
+/**
+ * The `sources` entry every row of the parallel side-event grid carries. They
+ * are the programme's second tier: nine of them run alongside whatever the
+ * main hall is doing, so the list sets them in from the sessions they run
+ * beside rather than mixing them into the same column.
+ */
+export const SIDE_EVENT_SOURCE = "side_events";
+
+/* ------------------------------------------------------------------ *
+ * Track colours — one hue per room.
+ * ------------------------------------------------------------------ */
+
+/**
+ * As many as nine side events run at once, and they all sit in the same zone,
+ * so neither the theme nor the zone tells them apart — the room does. Each
+ * room keeps one hue for the whole day, and the order below walks the colour
+ * wheel in long strides, because the rooms a reader has to separate are the
+ * ones listed next to each other. Sixteen hues covers the fifteen rooms the
+ * day uses; past that the list repeats, and only rooms far apart in the list
+ * ever meet again.
+ */
+export const TRACK_COLORS = [
+  "#5cb9cc",
+  "#cc945c",
+  "#a683d8",
+  "#81cc5c",
+  "#cc5c81",
+  "#ccc25c",
+  "#5c8bcc",
+  "#5ccc8b",
+  "#cc5ccc",
+  "#cc785c",
+  "#5cccb9",
+  "#8383d8",
+  "#b0cc5c",
+  "#bf7bd5",
+  "#5ccc6f",
+  "#cc5ca6",
+] as const;
+
+/** Sessions whose room is still unknown get no hue of their own. */
+export const TRACK_FALLBACK = "#a0b9ca";
+
+/**
+ * The room order is what picks the hue, so a room keeps its colour as long as
+ * the rooms before it stay put — adding an event never reshuffles the list.
+ */
+export function trackColorByRoom(rooms: RoomDoc[]): Map<string, string> {
+  const ordered = [...rooms].sort(
+    (a, b) => a.order - b.order || a.roomId.localeCompare(b.roomId),
+  );
+  return new Map(
+    ordered.map((room, index) => [
+      room.roomId,
+      TRACK_COLORS[index % TRACK_COLORS.length],
+    ]),
+  );
+}
+
 /** First matching rule wins, so the list order is the priority order. */
 const CATEGORY_RULES: [RegExp, Category][] = [
   [/sand and dust|sds/i, "SDS"],
@@ -157,6 +216,10 @@ export type Session = {
   endAt: Date;
   category: Category;
   color: string;
+  /** The room's own hue — what separates sessions running side by side. */
+  trackColor: string;
+  /** True for the parallel side events, which the list indents. */
+  isSideEvent: boolean;
   room: RoomDoc | null;
   roomName: string;
   roomConfirmed: boolean;
@@ -216,6 +279,7 @@ export function buildSessions(
   const blockById = new Map(
     data.timeBlocks.map((block) => [block.blockId, block]),
   );
+  const trackColor = trackColorByRoom(data.rooms);
 
   /** Events created in the admin panel may not name a block. */
   const blockForTime = (start: string) =>
@@ -237,6 +301,10 @@ export function buildSessions(
       endAt: toDate(meta.date, event.end_time),
       category,
       color: colors[category] ?? CATEGORY_COLOR.Other,
+      trackColor: room
+        ? (trackColor.get(room.roomId) ?? TRACK_FALLBACK)
+        : TRACK_FALLBACK,
+      isSideEvent: event.sources?.includes(SIDE_EVENT_SOURCE) ?? false,
       room,
       roomName: roomLabel(event, roomById, lang),
       roomConfirmed: event.venue_confirmed,
