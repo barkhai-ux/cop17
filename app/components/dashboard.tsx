@@ -15,6 +15,7 @@ import {
 } from "@/lib/program";
 import { AgendaList } from "./agenda-list";
 import { SessionBody } from "./session-body";
+import { SiteMap } from "./site-map";
 import { useEdit } from "./edit-context";
 import { EditableText } from "./editable";
 
@@ -57,8 +58,8 @@ export function Dashboard({ data }: { data: ProgramData }) {
 
   const sessions = useMemo(() => buildSessions(data, lang), [data, lang]);
 
-  /** The parts of the venue sessions happen in, with how busy each one is. */
-  const zones = useMemo(() => {
+  /** How many sessions each site-map marker holds. */
+  const venueCounts = useMemo(() => {
     const counts = new Map<number, number>();
     for (const session of sessions) {
       if (!session.venue) continue;
@@ -67,10 +68,20 @@ export function Dashboard({ data }: { data: ProgramData }) {
         (counts.get(session.venue.number) ?? 0) + 1,
       );
     }
-    return data.venues
-      .filter((venue) => counts.has(venue.number))
-      .map((venue) => ({ venue, count: counts.get(venue.number) ?? 0 }));
-  }, [sessions, data.venues]);
+    return counts;
+  }, [sessions]);
+
+  /** The parts of the venue sessions happen in, with how busy each one is. */
+  const zones = useMemo(
+    () =>
+      data.venues
+        .filter((venue) => venueCounts.has(venue.number))
+        .map((venue) => ({
+          venue,
+          count: venueCounts.get(venue.number) ?? 0,
+        })),
+    [venueCounts, data.venues],
+  );
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -418,20 +429,22 @@ export function Dashboard({ data }: { data: ProgramData }) {
                 />
               </div>
             ) : (
-              /* An empty pane is a good place for the mark, not a blank box. */
-              <div className="flex min-h-64 flex-col items-center justify-center gap-5 px-6 text-center lg:min-h-[calc(100dvh-10.125rem)]">
-                <Image
-                  src="/cop17-logo-white.png"
-                  alt=""
-                  width={1256}
-                  height={443}
-                  className="h-16 w-auto opacity-35 sm:h-20"
+              /* With no session open, the pane shows the venue instead: the
+                 printed site map, wired to the same zone filter as the bar
+                 above it. */
+              <div className="flex flex-col gap-4">
+                {visible.length === 0 && (
+                  <p className="text-sm text-cop-muted">
+                    No session matches the current filters.
+                  </p>
+                )}
+                <SiteMap
+                  venues={data.venues}
+                  counts={venueCounts}
+                  activeZone={zone}
+                  onPick={setZone}
+                  lang={lang}
                 />
-                <p className="max-w-sm text-sm text-cop-muted">
-                  {visible.length === 0
-                    ? "No session matches the current filters."
-                    : "Pick a session on the left to see its details. Pick it again to close."}
-                </p>
               </div>
             )}
           </section>
