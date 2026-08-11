@@ -145,18 +145,21 @@ export type MapBlock = {
    * the English line; the Mongolian line under it runs at `sizeMn`. Both have
    * to be set per block — a circle and a 256-wide zone hold very different
    * amounts of text.
+   *
+   * Only the horizontal placement is given: the renderer stacks badge, label
+   * and icons down the middle of the block, so nothing can land on top of
+   * anything else however long a name turns out to be.
    */
   label: {
     x: number;
-    y: number;
     en: string[];
     mn: string[];
     size?: number;
     sizeMn?: number;
   };
-  badge: { x: number; y: number };
-  /** Service icons drawn inside the block. */
-  icons?: { kind: FacilityKind; x: number; y: number }[];
+  badge: { x: number };
+  /** Service icons drawn inside the block, left to right. */
+  icons?: { kind: FacilityKind; x: number }[];
 };
 
 export const MAP_BLOCKS: MapBlock[] = [
@@ -166,14 +169,13 @@ export const MAP_BLOCKS: MapBlock[] = [
     fill: "panel",
     label: {
       x: 235,
-      y: 246,
       en: ["Registration", "and Security"],
       mn: ["Бүртгэлийн хэсэг"],
       size: 12.5,
       sizeMn: 9,
     },
-    badge: { x: 235, y: 217 },
-    icons: [{ kind: "aid", x: 235, y: 288 }],
+    badge: { x: 235 },
+    icons: [{ kind: "aid", x: 235 }],
   },
   {
     number: 2,
@@ -181,13 +183,12 @@ export const MAP_BLOCKS: MapBlock[] = [
     fill: "dome",
     label: {
       x: 381,
-      y: 282,
       en: ["Host country house"],
       mn: ["Зохион байгуулагч", "орны танхим"],
       size: 10.5,
       sizeMn: 8,
     },
-    badge: { x: 381, y: 257 },
+    badge: { x: 381 },
   },
   {
     number: 3,
@@ -195,21 +196,20 @@ export const MAP_BLOCKS: MapBlock[] = [
     fill: "dome",
     label: {
       x: 565,
-      y: 282,
       en: ["Action dome"],
       mn: ["Хэлэлцүүлгийн", "өргөө"],
       size: 11,
       sizeMn: 8,
     },
-    badge: { x: 565, y: 257 },
+    badge: { x: 565 },
   },
   {
     number: 4,
     shape: { kind: "rect", x: 633, y: 227, w: 94, h: 88, r: 8 },
     fill: "amber",
-    label: { x: 680, y: 279, en: ["Food court"], mn: ["Хоолны заал"], size: 12, sizeMn: 8.5 },
-    badge: { x: 680, y: 255 },
-    icons: [{ kind: "eatery", x: 680, y: 301 }],
+    label: { x: 680, en: ["Food court"], mn: ["Хоолны заал"], size: 12, sizeMn: 8.5 },
+    badge: { x: 680 },
+    icons: [{ kind: "eatery", x: 680 }],
   },
   {
     number: 5,
@@ -217,16 +217,15 @@ export const MAP_BLOCKS: MapBlock[] = [
     fill: "zoneA",
     label: {
       x: 598,
-      y: 444,
       en: ["Zone A"],
       mn: ["Уулзалтын танхим - A"],
       size: 15,
       sizeMn: 10,
     },
-    badge: { x: 598, y: 419 },
+    badge: { x: 598 },
     icons: [
-      { kind: "aid", x: 589, y: 470 },
-      { kind: "computer", x: 608, y: 470 },
+      { kind: "aid", x: 589 },
+      { kind: "computer", x: 608 },
     ],
   },
   {
@@ -235,14 +234,13 @@ export const MAP_BLOCKS: MapBlock[] = [
     fill: "zoneB",
     label: {
       x: 1122,
-      y: 440,
       en: ["Zone B"],
       mn: ["Уулзалтын танхим - B"],
       size: 15,
       sizeMn: 10,
     },
-    badge: { x: 1122, y: 415 },
-    icons: [{ kind: "computer", x: 1122, y: 478 }],
+    badge: { x: 1122 },
+    icons: [{ kind: "computer", x: 1122 }],
   },
   {
     number: 7,
@@ -250,18 +248,17 @@ export const MAP_BLOCKS: MapBlock[] = [
     fill: "zoneC",
     label: {
       x: 1155,
-      y: 256,
       en: ["Zone C"],
       mn: ["Уулзалтын танхим - C"],
       size: 15,
       sizeMn: 10,
     },
-    badge: { x: 1155, y: 232 },
+    badge: { x: 1155 },
     icons: [
-      { kind: "media", x: 1130, y: 295 },
-      { kind: "computer", x: 1147, y: 295 },
-      { kind: "aid", x: 1164, y: 295 },
-      { kind: "meditation", x: 1181, y: 295 },
+      { kind: "media", x: 1130 },
+      { kind: "computer", x: 1147 },
+      { kind: "aid", x: 1164 },
+      { kind: "meditation", x: 1181 },
     ],
   },
   {
@@ -270,13 +267,12 @@ export const MAP_BLOCKS: MapBlock[] = [
     fill: "zoneD",
     label: {
       x: 892,
-      y: 256,
       en: ["Zone D"],
       mn: ["Уулзалтын танхим - D"],
       size: 15,
       sizeMn: 10,
     },
-    badge: { x: 892, y: 232 },
+    badge: { x: 892 },
   },
   {
     number: 9,
@@ -284,13 +280,12 @@ export const MAP_BLOCKS: MapBlock[] = [
     fill: "panel",
     label: {
       x: 1353,
-      y: 397,
       en: ["Plenary hall"],
       mn: ["Үндсэн хуралдааны танхим"],
-      size: 12,
-      sizeMn: 8,
+      size: 11.5,
+      sizeMn: 7,
     },
-    badge: { x: 1353, y: 372 },
+    badge: { x: 1353 },
   },
   {
     number: 10,
@@ -298,27 +293,26 @@ export const MAP_BLOCKS: MapBlock[] = [
     fill: "panel",
     label: {
       x: 1353,
-      y: 310,
       en: ["Main committee room"],
       mn: ["Үндсэн хорооны", "хурлын танхим"],
-      size: 11,
-      sizeMn: 8,
+      size: 9.5,
+      sizeMn: 7.5,
     },
-    badge: { x: 1353, y: 286 },
+    badge: { x: 1353 },
   },
   {
     number: 11,
     shape: { kind: "rect", x: 1225, y: 391, w: 60, h: 103, r: 14 },
     fill: "panel",
-    label: { x: 1255, y: 462, en: ["VIP lounge"], mn: ["VIP лоунж"], size: 10, sizeMn: 7 },
-    badge: { x: 1255, y: 432 },
+    label: { x: 1255, en: ["VIP lounge"], mn: ["VIP лоунж"], size: 10, sizeMn: 7 },
+    badge: { x: 1255 },
   },
   {
     number: 12,
     shape: { kind: "rect", x: 895, y: 394, w: 127, h: 61, r: 8 },
     fill: "amber",
-    label: { x: 958, y: 434, en: ["Buffet area"], mn: ["Буфет хоолны хэсэг"], size: 12, sizeMn: 8 },
-    badge: { x: 958, y: 413 },
+    label: { x: 958, en: ["Buffet area"], mn: ["Буфет хоолны хэсэг"], size: 12, sizeMn: 8 },
+    badge: { x: 958 },
   },
   {
     number: 13,
@@ -326,13 +320,12 @@ export const MAP_BLOCKS: MapBlock[] = [
     fill: "dome",
     label: {
       x: 856,
-      y: 518,
       en: ["Green zone", "entry"],
       mn: ["Ногоон бүс рүү", "нэвтрэх цэг"],
       size: 9.5,
       sizeMn: 7,
     },
-    badge: { x: 856, y: 492 },
+    badge: { x: 856 },
   },
   {
     number: 14,
@@ -340,13 +333,12 @@ export const MAP_BLOCKS: MapBlock[] = [
     fill: "panel",
     label: {
       x: 335,
-      y: 462,
       en: ["Delegation pavillion"],
       mn: ["Төлөөлөгчдийн павильон"],
       size: 12.5,
       sizeMn: 9,
     },
-    badge: { x: 335, y: 428 },
+    badge: { x: 335 },
   },
 ];
 

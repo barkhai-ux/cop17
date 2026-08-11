@@ -526,6 +526,57 @@ function BlockShape({
   );
 }
 
+/** Everything drawn inside a block, as one column down its middle. */
+type Stack = {
+  badgeR: number;
+  badgeY: number;
+  /** Baseline of the first English line; the rest follow at `size * 1.15`. */
+  enTop: number;
+  /** Baseline of the first Mongolian line. */
+  mnTop: number;
+  iconSize: number;
+  iconY: number;
+};
+
+/**
+ * Works out where the badge, the two labels and any service icons sit, given
+ * only how tall the block is. Stacking them rather than placing each by hand
+ * is what keeps a long Mongolian name off the marker number above it.
+ */
+function stackOf(block: MapBlock, size: number, sizeMn: number): Stack {
+  const { shape } = block;
+  const centre = shape.kind === "rect" ? shape.y + shape.h / 2 : shape.cy;
+  const room = shape.kind === "rect" ? shape.h : shape.r * 2;
+
+  const badgeR =
+    shape.kind === "circle"
+      ? Math.min(17, shape.r * 0.38)
+      : Math.min(17, shape.h * 0.22, shape.w * 0.22);
+
+  const iconSize = Math.min(17, room * 0.2);
+  const enH = block.label.en.length * size * 1.15;
+  const mnH = block.label.mn.length * sizeMn * 1.25;
+  const iconH = block.icons?.length ? iconSize + 1 : 0;
+
+  const total = badgeR * 2 + size * 0.25 + enH + (mnH ? mnH + 1 : 0) + iconH;
+  const top = centre - total / 2;
+
+  const enTop = top + badgeR * 2 + size * 0.25 + size * 0.85;
+  const mnTop = enTop + (block.label.en.length - 1) * size * 1.15 + sizeMn + 1;
+  return {
+    badgeR,
+    badgeY: top + badgeR,
+    enTop,
+    mnTop,
+    iconSize,
+    iconY:
+      mnTop +
+      Math.max(0, block.label.mn.length - 1) * sizeMn * 1.25 +
+      1 +
+      iconSize / 2,
+  };
+}
+
 /** One numbered building, with its badge, its label and its session count. */
 function Block({
   block,
@@ -556,17 +607,16 @@ function Block({
 
   const size = block.label.size ?? 13.5;
   const sizeMn = block.label.sizeMn ?? 9.5;
-  /** The Mongolian block starts a full English line below the last one. */
-  const mnTop =
-    block.label.y + (block.label.en.length - 1) * size * 1.15 + size * 1.05;
+  const layout = stackOf(block, size, sizeMn);
 
-  /* The count rides on the top-right corner of the block. */
+  /* The count rides on the top-right corner of the block, inside the arc on
+     the two round ones. */
   const corner =
     block.shape.kind === "rect"
       ? { x: block.shape.x + block.shape.w - 4, y: block.shape.y + 4 }
       : {
-          x: block.shape.cx + block.shape.r * 0.72,
-          y: block.shape.cy - block.shape.r * 0.72,
+          x: block.shape.cx + block.shape.r * 0.58,
+          y: block.shape.cy - block.shape.r * 0.62,
         };
 
   return (
@@ -617,12 +667,17 @@ function Block({
       )}
 
       {/* The marker badge, as printed: white disc, dark numeral. */}
-      <circle cx={block.badge.x} cy={block.badge.y} r={17} fill="#f2fafb" />
+      <circle
+        cx={block.badge.x}
+        cy={layout.badgeY}
+        r={layout.badgeR}
+        fill="#f2fafb"
+      />
       <text
         x={block.badge.x}
-        y={block.badge.y + 6}
+        y={layout.badgeY + layout.badgeR * 0.36}
         textAnchor="middle"
-        fontSize="17"
+        fontSize={layout.badgeR}
         fontWeight="700"
         fill="#0d3a5e"
       >
@@ -633,7 +688,7 @@ function Block({
         <text
           key={`en-${i}`}
           x={block.label.x}
-          y={block.label.y + i * size * 1.15}
+          y={layout.enTop + i * size * 1.15}
           textAnchor="middle"
           fontSize={size}
           fontWeight="700"
@@ -646,7 +701,7 @@ function Block({
         <text
           key={`mn-${i}`}
           x={block.label.x}
-          y={mnTop + i * sizeMn * 1.2}
+          y={layout.mnTop + i * sizeMn * 1.25}
           textAnchor="middle"
           fontSize={sizeMn}
           fill={labelFillMn}
@@ -656,7 +711,13 @@ function Block({
       ))}
 
       {block.icons?.map((icon, i) => (
-        <FacilityTile key={i} kind={icon.kind} x={icon.x} y={icon.y} size={17} />
+        <FacilityTile
+          key={i}
+          kind={icon.kind}
+          x={icon.x}
+          y={layout.iconY}
+          size={layout.iconSize}
+        />
       ))}
 
       {selectable && (
@@ -667,7 +728,7 @@ function Block({
             width={20}
             height={15}
             rx={7.5}
-            fill="#4bb8c9"
+            fill="#f2fafb"
           />
           <text
             x={-10}
