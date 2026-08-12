@@ -234,8 +234,8 @@ export type Story = {
   slug: string;
   kicker: Bilingual;
   title: Bilingual;
-  /** The standfirst under the headline. */
-  lead: Bilingual;
+  /** The standfirst under the headline, where a story has one. */
+  lead?: Bilingual;
   /** Body paragraphs, in order. */
   body: Bilingual[];
 };
@@ -261,14 +261,5 @@ export const PROGRAMME_STORY: Story = {
     mn: "Шадар сайд Н.Номтойбаярын COP17 дахь хөтөлбөр",
     en: "Deputy Prime Minister N.Nomtoibayar's COP17 programme",
   },
-  lead: {
-    mn: "Цэнхэр болон ногоон бүсийн нээлтээс эхлээд Усны өдрийн хаалт, хэвлэлийн бага хурал хүртэл — арван арга хэмжээ, дөрвөн өдөрт.",
-    en: "From the openings of the Blue and Green Zones to the close of Water Day and the press conference — ten appearances across four days.",
-  },
-  body: [
-    {
-      mn: "Доорх жагсаалт нь албан ёсны хөтөлбөрийн баримт бичигт байгаагаар нь орсон болно. Цаг, байрлал өөрчлөгдөж болзошгүй тул арга хэмжээ болохын өмнө хөтөлбөрийн хуудаснаас шалгана уу.",
-      en: "The list below follows the official programme document as written. Times and rooms may still change, so check the programme page before an event.",
-    },
-  ],
+  body: [],
 };

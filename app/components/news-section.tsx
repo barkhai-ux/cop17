@@ -9,7 +9,6 @@ import {
   EMERGENCY_STORY,
   PAVILION_IMAGES,
   PROGRAMME_STORY,
-  PROGRAMME_TITLE,
   TAG_COLOR,
   TAG_LABEL,
   entryStatus,
@@ -31,15 +30,6 @@ const UI = {
   next: { mn: "Дараах", en: "Next" },
   countName: { mn: "Нэгж", en: "Body" },
   countValue: { mn: "Тоо", en: "Count" },
-  source: { mn: "Эх сурвалж", en: "Source" },
-  sourceDoc: {
-    mn: "Шадар сайдын оролцох хөтөлбөрийн албан бичиг",
-    en: "Official programme document for the Deputy Prime Minister",
-  },
-  translated: {
-    mn: "",
-    en: "Translated from the Mongolian original — not a second official text.",
-  },
 } satisfies Record<string, { mn: string; en: string }>;
 
 /* ------------------------------------------------------------------ *
@@ -285,9 +275,11 @@ function StoryHead({ story, lang }: { story: Story; lang: NewsLanguage }) {
       <h2 className="text-2xl leading-tight font-bold text-balance lg:text-3xl">
         {pick(story.title, lang)}
       </h2>
-      <p className="max-w-3xl text-base text-cop-muted">
-        {pick(story.lead, lang)}
-      </p>
+      {story.lead && (
+        <p className="max-w-3xl text-base text-cop-muted">
+          {pick(story.lead, lang)}
+        </p>
+      )}
     </header>
   );
 }
@@ -312,12 +304,6 @@ export function NewsSection({ lang }: { lang: NewsLanguage }) {
         {/* The delegation programme, as the document has it. */}
         <article className="flex flex-col gap-5 rounded-2xl border border-cop-line/30 bg-cop-base/60 p-4 lg:p-6">
           <StoryHead story={PROGRAMME_STORY} lang={lang} />
-
-          <div className="flex max-w-3xl flex-col gap-3 text-sm leading-relaxed">
-            {PROGRAMME_STORY.body.map((paragraph) => (
-              <p key={paragraph.en}>{pick(paragraph, lang)}</p>
-            ))}
-          </div>
 
           <div className="flex flex-col gap-4">
             {days.map((day) => {
@@ -365,13 +351,6 @@ export function NewsSection({ lang }: { lang: NewsLanguage }) {
             })}
           </div>
 
-          <footer className="flex flex-col gap-1 border-t border-cop-line/20 pt-3 text-xs text-cop-muted">
-            <p>
-              <span className="font-semibold">{pick(UI.source, lang)}:</span>{" "}
-              {pick(UI.sourceDoc, lang)} — {pick(PROGRAMME_TITLE, lang)}
-            </p>
-            {lang === "en" && <p>{UI.translated.en}</p>}
-          </footer>
         </article>
 
         {/* The venue's own emergency plan — the drawing, and the counts that
