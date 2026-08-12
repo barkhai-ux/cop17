@@ -3,8 +3,14 @@
 import { useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { Dashboard } from "./dashboard";
+import type { Section } from "./site-nav";
 
-export function PublicDashboard() {
+export function PublicDashboard({
+  initialSection,
+}: {
+  /** `/news` opens the same dashboard with the newsroom showing. */
+  initialSection?: Section;
+}) {
   const data = useQuery(api.public.getProgram);
 
   if (!data) {
@@ -15,5 +21,5 @@ export function PublicDashboard() {
     );
   }
 
-  return <Dashboard data={data} />;
+  return <Dashboard data={data} initialSection={initialSection} />;
 }

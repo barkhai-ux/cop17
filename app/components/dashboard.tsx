@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import Image from "next/image";
 import { useNow } from "@/lib/use-now";
@@ -18,6 +18,8 @@ import { SessionBody } from "./session-body";
 import { SiteMap } from "./site-map";
 import { useEdit } from "./edit-context";
 import { EditableText } from "./editable";
+import { NewsSection } from "./news-section";
+import { SiteNav, type Section } from "./site-nav";
 
 /**
  * The one name the row and the detail pane share while the browser animates
@@ -35,7 +37,15 @@ type ViewTransitionDocument = Document & {
  * admin route; under /admin an `EditProvider` turns every string on screen
  * into an editable one.
  */
-export function Dashboard({ data }: { data: ProgramData }) {
+export function Dashboard({
+  data,
+  initialSection = "programme",
+}: {
+  data: ProgramData;
+  /** Which section the page opened on — `/news` opens on the newsroom. */
+  initialSection?: Section;
+}) {
+  const [section, setSection] = useState<Section>(initialSection);
   const [query, setQuery] = useState("");
   const [pickedId, setPickedId] = useState<string | null>(null);
   /** The session on its way out, held until the closing animation ends. */
@@ -43,6 +53,13 @@ export function Dashboard({ data }: { data: ProgramData }) {
   /** True when the browser is morphing the row into the pane for us. */
   const [morphing, setMorphing] = useState(false);
   const paneRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  /**
+   * How tall the sticky bar is. The agenda list hangs off it, and the bar's
+   * own height moves — the section tabs, the zone filters and the wrapping
+   * of the header all change it — so it is measured rather than guessed.
+   */
+  const [barHeight, setBarHeight] = useState<number | null>(null);
   /** The row currently holding the shared name, if any. */
   const namedRow = useRef<HTMLElement | null>(null);
   const [pickedLang, setPickedLang] = useState<Language | null>(null);
@@ -51,6 +68,16 @@ export function Dashboard({ data }: { data: ProgramData }) {
   const now = useNow();
   const { enabled, patchEvent, patchSetting, createEvent, deleteEvent } =
     useEdit();
+
+  useEffect(() => {
+    const bar = barRef.current;
+    if (!bar) return;
+    const observer = new ResizeObserver(() =>
+      setBarHeight(bar.getBoundingClientRect().height),
+    );
+    observer.observe(bar);
+    return () => observer.disconnect();
+  }, []);
 
   const settings = dashboardSettingsOf(data);
   const meta = metaOf(data);
@@ -192,11 +219,23 @@ export function Dashboard({ data }: { data: ProgramData }) {
   };
 
   return (
-    <div className="flex min-h-full flex-col">
-      {/* Header and zone filters travel together: the filters are how you get
-          back to the rest of the programme, so they stay reachable while a
-          long session scrolls past. */}
-      <div className="sticky top-0 z-30 border-b border-cop-line/30 bg-cop-deep/95 backdrop-blur">
+    <div
+      className="flex min-h-full flex-col"
+      // Measured on the client; until then the bar is assumed to be the
+      // height it has with both rows showing.
+      style={
+        {
+          "--cop-bar": barHeight != null ? `${barHeight}px` : "10.1875rem",
+        } as React.CSSProperties
+      }
+    >
+      {/* Header, section tabs and zone filters travel together: the filters
+          are how you get back to the rest of the programme, so they stay
+          reachable while a long session scrolls past. */}
+      <div
+        ref={barRef}
+        className="sticky top-0 z-30 border-b border-cop-line/30 bg-cop-deep/95 backdrop-blur"
+      >
         <header className="border-b border-cop-line/20">
           <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 lg:px-6">
             <div className="flex items-center gap-3">
@@ -255,15 +294,18 @@ export function Dashboard({ data }: { data: ProgramData }) {
                 </div>
               )}
 
-              <label className="relative">
-                <span className="sr-only">Search the programme</span>
-                <input
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder={settings.searchPlaceholder}
-                  className="w-56 rounded-full border border-cop-line/40 bg-cop-base px-4 py-2 text-sm placeholder:text-cop-muted/70 focus:border-cop-cyan focus:outline-none md:w-72"
-                />
-              </label>
+              {/* The search reads the programme only, so it leaves with it. */}
+              {section === "programme" && (
+                <label className="relative">
+                  <span className="sr-only">Search the programme</span>
+                  <input
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder={settings.searchPlaceholder}
+                    className="w-56 rounded-full border border-cop-line/40 bg-cop-base px-4 py-2 text-sm placeholder:text-cop-muted/70 focus:border-cop-cyan focus:outline-none md:w-72"
+                  />
+                </label>
+              )}
               {settings.showClock && (
                 <p className="hidden text-right text-sm leading-tight sm:block">
                   <span className="block font-bold tabular-nums">
@@ -283,9 +325,15 @@ export function Dashboard({ data }: { data: ProgramData }) {
           </div>
         </header>
 
+        <SiteNav lang={lang} section={section} onSelect={setSection} />
+
+        {/* The zone filters belong to the programme; the newsroom has no
+            zones to filter, so they leave with it. */}
         <nav
           aria-label="Zones"
-          className="mx-auto flex w-full max-w-[1600px] flex-wrap items-center gap-1.5 px-4 py-3 lg:px-6"
+          className={`mx-auto w-full max-w-[1600px] flex-wrap items-center gap-1.5 px-4 py-3 lg:px-6 ${
+            section === "programme" ? "flex" : "hidden"
+          }`}
         >
           <span className="mr-1 text-[10px] font-semibold tracking-[0.14em] text-cop-muted uppercase">
             Zones
@@ -336,13 +384,19 @@ export function Dashboard({ data }: { data: ProgramData }) {
       </div>
 
       <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-5 lg:px-6">
-        <div className="flex flex-col gap-5 lg:flex-row">
+        {section === "news" && <NewsSection lang={lang} />}
+
+        <div
+          className={`flex-col gap-5 lg:flex-row ${
+            section === "programme" ? "flex" : "hidden"
+          }`}
+        >
           {/* The list scrolls inside its own box at every width — 61 sessions
-              would otherwise run far past the session detail beside it. */}
-          {/* 10.125rem is what sits above and below the list at rest: the
-              sticky bar (122px) and this main's own padding (40px). Any less
-              and the page picks up a stray scrollbar of its own. */}
-          <section className="h-[70vh] lg:sticky lg:top-[8.125rem] lg:h-[calc(100dvh-10.125rem)] lg:w-[420px] lg:shrink-0">
+              would otherwise run far past the session detail beside it. It
+              starts where the sticky bar ends and stops 2.5rem short of the
+              viewport: this main's own padding. Any less and the page picks
+              up a stray scrollbar of its own. */}
+          <section className="h-[70vh] lg:sticky lg:top-[var(--cop-bar)] lg:h-[calc(100dvh-var(--cop-bar)-2.5rem)] lg:w-[420px] lg:shrink-0">
             <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-cop-line/30 bg-cop-base/60">
               <header className="border-b border-cop-line/30 px-4 py-3">
                 <div className="flex flex-wrap items-center gap-3">
