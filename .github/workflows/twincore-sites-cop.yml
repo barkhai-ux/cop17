@@ -1,0 +1,135 @@
+name: Deploy to TwinCore Sites
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: twincore-cop-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TWINCORE_API: "https://build-api.sites.twincore.mn/v1/projects/cop"
+
+jobs:
+  build:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Fetch build settings
+        env:
+          TWINCORE_TOKEN: ${{ secrets.TWINCORE_SITES_COP }}
+        run: |
+          curl --fail --silent --show-error --retry 2 --max-time 30 \
+            --header "Authorization: Bearer $TWINCORE_TOKEN" \
+            --header "X-GitHub-Repository: $GITHUB_REPOSITORY" \
+            --header "X-GitHub-Ref: $GITHUB_REF" \
+            "$TWINCORE_API/configuration" --output "$RUNNER_TEMP/twincore-settings.json"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - name: Build and package site
+        run: |
+          python3 - <<'PYTHON'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import zipfile
+
+          workspace = Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+          temporary = Path(os.environ["RUNNER_TEMP"])
+          config_path = temporary / "twincore-settings.json"
+          config = json.loads(config_path.read_text())
+          config_path.unlink()
+
+          for value in config["variables"].values():
+              for line in value.splitlines():
+                  if line:
+                      print("::add-mask::" + line.replace("%", "%25"), flush=True)
+
+          working = (workspace / config["working_directory"]).resolve()
+          if not working.is_relative_to(workspace) or not (working / "package.json").is_file():
+              raise SystemExit("Set the working directory to the folder with package.json.")
+
+          env = dict(os.environ, **config["variables"])
+          if (working / "pnpm-lock.yaml").is_file():
+              subprocess.run(["corepack", "pnpm", "install", "--frozen-lockfile"], cwd=working, env=env, check=True)
+              run = ["corepack", "pnpm", "run"]
+          elif (working / "yarn.lock").is_file():
+              yarn = subprocess.check_output(["corepack", "yarn", "--version"], cwd=working, env=env, text=True)
+              lock = "--frozen-lockfile" if yarn.startswith("1.") else "--immutable"
+              subprocess.run(["corepack", "yarn", "install", lock], cwd=working, env=env, check=True)
+              run = ["corepack", "yarn", "run"]
+          else:
+              install = "ci" if (working / "package-lock.json").is_file() or (working / "npm-shrinkwrap.json").is_file() else "install"
+              subprocess.run(["npm", install], cwd=working, env=env, check=True)
+              run = ["npm", "run"]
+          subprocess.run([*run, config["build_script"]], cwd=working, env=env, check=True)
+
+          output = (working / config["output_directory"]).resolve()
+          if not output.is_relative_to(working) or not (output / "index.html").is_file():
+              raise SystemExit("The output folder must contain a built index.html. Enable static export for apps that require it.")
+
+          zip_path = temporary / "twincore-site.zip"
+          file_count = 0
+          size = 0
+          with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as package:
+              for path in output.rglob("*"):
+                  name = path.relative_to(output)
+                  if any(part.startswith(".") for part in name.parts):
+                      continue
+                  if path.is_symlink():
+                      raise SystemExit(f"Symbolic links are not supported in site output: {name}")
+                  if path.is_file():
+                      file_count += 1
+                      size += path.stat().st_size
+                      if file_count > 4000 or size > 150 * 1024 * 1024:
+                          raise SystemExit("The build output exceeds TwinCore Sites' file count or size limit.")
+                      package.write(path, name.as_posix())
+          if zip_path.stat().st_size > 30 * 1024 * 1024:
+              raise SystemExit("The compressed build exceeds TwinCore Sites' 30 MiB upload limit.")
+          PYTHON
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: twincore-site
+          path: ${{ runner.temp }}/twincore-site.zip
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+          overwrite: true
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: twincore-site
+      - name: Publish static files
+        env:
+          TWINCORE_TOKEN: ${{ secrets.TWINCORE_SITES_COP }}
+        run: |
+          curl --fail-with-body --silent --show-error --max-time 90 \
+            --header "Authorization: Bearer $TWINCORE_TOKEN" \
+            --header "X-GitHub-Repository: $GITHUB_REPOSITORY" \
+            --header "X-GitHub-Ref: $GITHUB_REF" \
+            --header "X-GitHub-Sha: $GITHUB_SHA" \
+            --header "X-GitHub-Run-Id: $GITHUB_RUN_ID" \
+            --header "X-GitHub-Run-Number: $GITHUB_RUN_NUMBER" \
+            --header "X-GitHub-Run-Attempt: $GITHUB_RUN_ATTEMPT" \
+            --form "archive=@twincore-site.zip;type=application/zip" \
+            "$TWINCORE_API/deployments"
